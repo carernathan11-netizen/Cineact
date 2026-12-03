@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CinéActe, CinéAttest & CinéInfo</title>
+  <title>CinéActe • CinéAttest • CinéInfo • CinéPass</title>
   <style>
     :root {
       --bg: #0b1120;
@@ -17,6 +17,7 @@
       --gold: #d4a428;
       --gold-bright: #f5c542;
       --accent: #3b82f6;
+      --emerald: #10b981;
     }
 
     * {
@@ -42,7 +43,7 @@
     }
 
     .topbar-inner {
-      max-width: 1240px;
+      max-width: 1260px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -69,8 +70,8 @@
 
     .brand-title h1 {
       margin: 0;
-      font-size: 18px;
-      letter-spacing: 0.5px;
+      font-size: 17px;
+      letter-spacing: 0.4px;
       color: #fff;
     }
 
@@ -94,7 +95,7 @@
       border: none;
       background: transparent;
       color: var(--muted);
-      padding: 9px 14px;
+      padding: 9px 13px;
       border-radius: 7px;
       font-size: 13px;
       font-weight: 700;
@@ -109,7 +110,7 @@
 
     /* --- Contenu principal --- */
     .container {
-      max-width: 1240px;
+      max-width: 1260px;
       margin: 20px auto 50px;
       padding: 0 16px;
     }
@@ -180,21 +181,29 @@
     }
 
     .field textarea {
-      min-height: 72px;
+      min-height: 68px;
       resize: vertical;
     }
 
-    .field input::placeholder,
-    .field textarea::placeholder {
-      color: #64748b;
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-top: 8px;
     }
 
-    .field input:focus,
-    .field select:focus,
-    .field textarea:focus {
-      outline: none;
-      border-color: var(--gold);
-      box-shadow: 0 0 0 2px rgba(212, 164, 40, 0.2);
+    .checkbox-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--gold);
+      cursor: pointer;
+    }
+
+    .checkbox-row label {
+      margin: 0 !important;
+      text-transform: none !important;
+      font-size: 13.5px !important;
+      cursor: pointer;
     }
 
     .actions {
@@ -207,8 +216,8 @@
     .btn {
       border: none;
       border-radius: 8px;
-      padding: 11px 18px;
-      font-size: 14px;
+      padding: 11px 16px;
+      font-size: 13.5px;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
@@ -229,6 +238,11 @@
     .btn-blue {
       background: var(--accent);
       color: #fff;
+    }
+
+    .btn-green {
+      background: var(--emerald);
+      color: #062016;
     }
 
     .btn-ghost {
@@ -258,18 +272,18 @@
     }
 
     /* =========================================================
-       DOCUMENT 1 : CONTRAT (CINÉACTE - A4 PORTRAIT CALIBRÉ)
+       1. CONTRAT (CINÉACTE - PLEINE PAGE A4 PORTRAIT)
        ========================================================= */
     .doc-contract {
       width: 794px;
-      min-height: 1100px;
+      min-height: 1120px;
       margin: 0 auto;
       background: #ffffff;
       color: #111827;
-      padding: 32px 42px;
+      padding: 36px 46px;
       font-family: Arial, Helvetica, sans-serif;
-      font-size: 10pt;
-      line-height: 1.4;
+      font-size: 10.3pt;
+      line-height: 1.45;
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
       display: flex;
       flex-direction: column;
@@ -280,23 +294,23 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 2px solid #0f2342;
-      padding-bottom: 7px;
-      margin-bottom: 10px;
+      border-bottom: 2.5px solid #0f2342;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
     }
 
     .contract-top .tag {
       background: #0f2342;
       color: #f5c542;
-      font-size: 9pt;
+      font-size: 9.2pt;
       font-weight: bold;
       letter-spacing: 1.2px;
-      padding: 4px 9px;
+      padding: 4px 10px;
       text-transform: uppercase;
     }
 
     .contract-top .prod-label {
-      font-size: 10pt;
+      font-size: 10.2pt;
       font-weight: bold;
       color: #334155;
       text-transform: uppercase;
@@ -304,54 +318,54 @@
 
     .doc-contract h1 {
       text-align: center;
-      font-size: 14.5pt;
+      font-size: 15.5pt;
       text-transform: uppercase;
       letter-spacing: 0.8px;
       color: #0f2342;
-      margin: 4px 0 12px;
+      margin: 6px 0 14px;
     }
 
     .contract-meta {
       background: #f8fafc;
       border: 1px solid #cbd5e1;
       border-left: 4px solid #0f2342;
-      padding: 9px 13px;
-      margin-bottom: 11px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
     }
 
     .contract-meta p {
-      margin: 2.5px 0;
+      margin: 3.5px 0;
     }
 
     .doc-contract h3 {
-      font-size: 10pt;
+      font-size: 10.3pt;
       text-transform: uppercase;
       color: #0f2342;
       border-bottom: 1px solid #e2e8f0;
       padding-bottom: 3px;
-      margin: 11px 0 5px;
+      margin: 14px 0 6px;
     }
 
     .doc-contract p {
-      margin: 3.5px 0;
+      margin: 4.5px 0;
     }
 
     .contract-footer-block {
-      margin-top: 10px;
+      margin-top: 14px;
     }
 
     .contract-sigs {
       display: flex;
       justify-content: space-between;
-      gap: 18px;
+      gap: 14px;
       margin-top: 10px;
     }
 
     .contract-sig-box {
       flex: 1;
       border: 1px solid #94a3b8;
-      padding: 9px 12px;
-      min-height: 88px;
+      padding: 10px 12px;
+      min-height: 96px;
       background: #fcfcfd;
     }
 
@@ -366,14 +380,14 @@
     }
 
     .contract-sig-box .mention {
-      margin-top: 6px;
+      margin-top: 8px;
       font-size: 8.5pt;
       font-style: italic;
       color: #64748b;
     }
 
     /* =========================================================
-       DOCUMENT 2 : ATTESTATION (CINÉATTEST - A4 PAYSAGE)
+       2. ATTESTATION (CINÉATTEST - PAYSAGE A4)
        ========================================================= */
     .doc-attest {
       width: 1040px;
@@ -550,7 +564,7 @@
     }
 
     /* =========================================================
-       DOCUMENT 3 : COURRIER OFFICIEL (CINÉINFO - A4 PORTRAIT)
+       3. COURRIER OFFICIEL (CINÉINFO - A4 PORTRAIT)
        ========================================================= */
     .doc-letter {
       width: 794px;
@@ -685,6 +699,160 @@
       font-style: italic;
     }
 
+    /* =========================================================
+       4. PASS TOURNAGE TAILLE CARTE BANCAIRE (CINÉPASS)
+       Format CB standard : 85.6mm x 54mm
+       ========================================================= */
+    .pass-sheet-wrap {
+      background: #1e293b;
+      border: 1px dashed #64748b;
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .pass-sheet {
+      width: 794px;
+      min-height: 420px;
+      margin: 0 auto;
+      background: #ffffff;
+      color: #0f172a;
+      padding: 12mm;
+      display: grid;
+      grid-template-columns: repeat(2, 85.6mm);
+      gap: 8mm;
+      justify-content: center;
+      align-content: start;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .cb-card {
+      width: 85.6mm;
+      height: 54mm;
+      border-radius: 3.5mm;
+      background: linear-gradient(135deg, #0b1930 0%, #152c52 58%, #0d1d38 100%);
+      border: 0.6mm solid #d4a428;
+      color: #ffffff;
+      padding: 3.2mm 4mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .cb-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 0.35mm solid rgba(245, 197, 66, 0.5);
+      padding-bottom: 1.5mm;
+    }
+
+    .cb-brand {
+      font-size: 7.5pt;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #f5c542;
+      text-transform: uppercase;
+    }
+
+    .cb-zone {
+      background: #f5c542;
+      color: #0b1930;
+      font-size: 6.2pt;
+      font-weight: 800;
+      padding: 0.8mm 2mm;
+      border-radius: 1.2mm;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .cb-mid {
+      margin: 1.5mm 0;
+    }
+
+    .cb-project {
+      font-size: 6.8pt;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #cbd5e1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cb-person {
+      font-size: 11.5pt;
+      font-weight: 800;
+      color: #ffffff;
+      margin: 0.8mm 0 0.5mm;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cb-role {
+      font-size: 7.8pt;
+      font-weight: 700;
+      color: #f5c542;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cb-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-top: 0.35mm solid rgba(255, 255, 255, 0.16);
+      padding-top: 1.5mm;
+      font-size: 6.3pt;
+      color: #cbd5e1;
+    }
+
+    .cb-meta-left strong {
+      color: #ffffff;
+      display: block;
+      font-size: 6.8pt;
+    }
+
+    .cb-code {
+      text-align: right;
+      font-family: "Courier New", monospace;
+      font-size: 6.8pt;
+      color: #f5c542;
+      font-weight: bold;
+    }
+
+    .queue-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .queue-chip {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #e2e8f0;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .queue-chip button {
+      border: none;
+      background: transparent;
+      color: #f87171;
+      font-weight: bold;
+      cursor: pointer;
+      padding: 0 2px;
+    }
+
     .footer-note {
       text-align: center;
       font-size: 12px;
@@ -693,7 +861,7 @@
     }
 
     /* =========================================================
-       IMPRESSION A4 CALIBRÉE (ZÉRO DÉBORDEMENT)
+       IMPRESSION CALIBRÉE (A4 PLEINE PAGE / MULTI-PASS)
        ========================================================= */
     @media print {
       body {
@@ -707,50 +875,57 @@
         display: none !important;
       }
       .container,
-      .preview-scroll {
+      .preview-scroll,
+      .pass-sheet-wrap {
         margin: 0 !important;
         padding: 0 !important;
+        border: none !important;
+        background: #fff !important;
         max-width: none !important;
         width: 100% !important;
         overflow: visible !important;
       }
-      .doc-contract,
+      .doc-contract {
+        box-shadow: none !important;
+        margin: 0 !important;
+        width: 100% !important;
+        min-height: 271mm !important;
+        height: 271mm !important;
+        padding: 4mm 6mm !important;
+        font-size: 10.2pt !important;
+        line-height: 1.44 !important;
+        page-break-inside: avoid;
+      }
       .doc-letter {
         box-shadow: none !important;
         margin: 0 !important;
         width: 100% !important;
         min-height: auto !important;
-        height: auto !important;
         padding: 4mm 6mm !important;
-        font-size: 9.6pt !important;
-        line-height: 1.35 !important;
+        font-size: 9.8pt !important;
+        line-height: 1.38 !important;
         page-break-inside: avoid;
-      }
-      .doc-contract h1 {
-        font-size: 13.5pt !important;
-        margin: 2px 0 8px !important;
-      }
-      .doc-contract h3 {
-        font-size: 9.6pt !important;
-        margin: 8px 0 4px !important;
-      }
-      .contract-meta {
-        padding: 7px 11px !important;
-        margin-bottom: 8px !important;
-      }
-      .contract-sigs {
-        margin-top: 8px !important;
-        gap: 14px !important;
-      }
-      .contract-sig-box {
-        min-height: 76px !important;
-        padding: 7px 10px !important;
       }
       .doc-attest {
         box-shadow: none !important;
         margin: 0 !important;
         width: 100% !important;
         min-height: 184mm !important;
+        page-break-inside: avoid;
+      }
+      .pass-sheet {
+        box-shadow: none !important;
+        margin: 0 !important;
+        width: 100% !important;
+        min-height: auto !important;
+        padding: 6mm !important;
+        grid-template-columns: repeat(2, 85.6mm) !important;
+        gap: 6mm !important;
+        justify-content: center !important;
+      }
+      .cb-card {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
         page-break-inside: avoid;
       }
     }
@@ -768,8 +943,8 @@
       <div class="brand">
         <span class="brand-badge">STUDIO</span>
         <div class="brand-title">
-          <h1>CinéActe • CinéAttest • CinéInfo</h1>
-          <p>Contrats, attestations &amp; courriers officiels • Signé Nathan CARER</p>
+          <h1>CinéActe • CinéAttest • CinéInfo • CinéPass</h1>
+          <p>Contrats, attestations, courriers &amp; badges CB • Signé Nathan CARER</p>
         </div>
       </div>
 
@@ -781,7 +956,10 @@
           CinéAttest (Attestation)
         </button>
         <button id="tabInfo" class="tab-btn" type="button" onclick="switchMode('info')">
-          CinéInfo (Courrier officiel)
+          CinéInfo (Courrier)
+        </button>
+        <button id="tabPass" class="tab-btn" type="button" onclick="switchMode('pass')">
+          CinéPass (Badge CB)
         </button>
       </nav>
     </div>
@@ -791,7 +969,7 @@
     <section class="card">
       <div class="card-header">
         <h2 id="formTitle">CinéActe — Nouveau contrat de tournage</h2>
-        <span id="formHint">Format A4 Portrait • Tient sur 1 page</span>
+        <span id="formHint">Format A4 Portrait • Pleine page</span>
       </div>
 
       <div class="form-grid">
@@ -846,13 +1024,13 @@
         </div>
 
         <div class="field">
-          <label for="nom">Nom / Organisation destinataire</label>
+          <label for="nom">Nom / Destinataire</label>
           <input id="nom" type="text" placeholder="NOM ou Destinataire" />
         </div>
 
         <div class="field contrat-attest-only">
           <label for="naissance">Date de naissance</label>
-          <input id="naissance" type="text" placeholder="Ex. : 15/04/2009" />
+          <input id="naissance" type="text" placeholder="Ex. : 15/04/2011" />
         </div>
 
         <div class="field contrat-info-only">
@@ -866,8 +1044,16 @@
         </div>
 
         <div class="field contrat-only">
-          <label for="representant">Représentant légal (si mineur)</label>
-          <input id="representant" type="text" placeholder="Nom et prénom du parent / tuteur" />
+          <label>Mineur / Représentant légal</label>
+          <div class="checkbox-row">
+            <input id="isMinor" type="checkbox" />
+            <label for="isMinor">Participant mineur (ajouter signature représentant légal)</label>
+          </div>
+        </div>
+
+        <div class="field contrat-only full-width">
+          <label for="representant">Nom et prénom du représentant légal</label>
+          <input id="representant" type="text" placeholder="Ex. : Manuella WETZELS" />
         </div>
 
         <div class="field contrat-only">
@@ -883,6 +1069,23 @@
               Rémunération / cachet à définir
             </option>
           </select>
+        </div>
+
+        <div class="field pass-only hidden">
+          <label for="passZone">Accès / Zone sur le badge</label>
+          <select id="passZone">
+            <option value="CAST / ACTEUR">CAST / ACTEUR</option>
+            <option value="PLATEAU">PLATEAU</option>
+            <option value="RÉGIE">RÉGIE</option>
+            <option value="CAMÉRA / IMAGE">CAMÉRA / IMAGE</option>
+            <option value="ÉQUIPE TECH">ÉQUIPE TECH</option>
+            <option value="ALL ACCESS">ALL ACCESS</option>
+          </select>
+        </div>
+
+        <div class="field pass-only hidden">
+          <label for="passCode">Numéro de badge</label>
+          <input id="passCode" type="text" value="PASS-001" />
         </div>
 
         <div class="field info-only hidden full-width">
@@ -911,12 +1114,28 @@
         </div>
       </div>
 
+      <!-- Gestion de la planche multi-cartes pour CinéPass -->
+      <div id="passQueueBox" class="hidden" style="margin-top: 16px;">
+        <label style="display:block; font-size:11.5px; font-weight:700; text-transform:uppercase; color:#cbd5e1; margin-bottom:6px;">
+          Planche d'impression multi-cartes (plusieurs badges sur une même feuille A4)
+        </label>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button class="btn btn-green" type="button" onclick="ajouterCartePlanche()">
+            + Ajouter cette carte à la planche
+          </button>
+          <button class="btn btn-ghost" type="button" onclick="viderPlanche()">
+            Vider la planche
+          </button>
+        </div>
+        <div id="queueList" class="queue-bar"></div>
+      </div>
+
       <div class="actions">
         <button class="btn btn-gold" type="button" onclick="imprimerDocument()">
           Imprimer / Enregistrer en PDF
         </button>
         <button class="btn btn-blue" type="button" onclick="nouvellePersonne()">
-          Personne / Destinataire suivant
+          Personne suivante (garder le projet)
         </button>
         <button class="btn btn-ghost" type="button" onclick="toutEffacer()">
           Tout effacer
@@ -982,9 +1201,15 @@
             </div>
 
             <div class="contract-sig-box">
-              <strong>Le participant (ou représentant légal)</strong><br />
+              <strong>Le participant</strong><br />
               <span class="sub" id="cParticipantSig">Prénom NOM</span>
-              <div class="mention">Signature précédée de la mention « Lu et approuvé » :</div>
+              <div class="mention">Signature (« Lu et approuvé ») :</div>
+            </div>
+
+            <div id="cLegalSigBox" class="contract-sig-box hidden">
+              <strong>Représentant légal</strong><br />
+              <span class="sub" id="cLegalSigName">Parent / Tuteur</span>
+              <div class="mention">Signature du représentant légal :</div>
             </div>
           </div>
         </div>
@@ -1099,10 +1324,15 @@
           </div>
         </div>
       </article>
+
+      <!-- ==================== 4. PLANCHE BADGES CB (CINÉPASS) ==================== -->
+      <section id="viewPass" class="pass-sheet-wrap hidden">
+        <div id="passSheet" class="pass-sheet"></div>
+      </section>
     </div>
 
     <p class="footer-note">
-      CinéActe • CinéAttest • CinéInfo — Outil de production &amp; réalisation.
+      CinéActe • CinéAttest • CinéInfo • CinéPass — Outil de production &amp; réalisation.
     </p>
   </main>
 
@@ -1156,21 +1386,15 @@
     };
 
     const LETTER_PRESETS = {
-      convocation: {
-        objet: "Convocation officielle de tournage"
-      },
-      autorisation: {
-        objet: "Demande d'autorisation de tournage / Accès aux lieux"
-      },
-      parents: {
-        objet: "Information officielle relative à la participation au tournage"
-      },
-      note_equipe: {
-        objet: "Note d'information officielle — Organisation du tournage"
-      }
+      convocation: { objet: "Convocation officielle de tournage" },
+      autorisation: { objet: "Demande d'autorisation de tournage / Accès aux lieux" },
+      parents: { objet: "Information officielle relative à la participation au tournage" },
+      note_equipe: { objet: "Note d'information officielle — Organisation du tournage" }
     };
 
     let currentMode = "contrat";
+    let passQueue = [];
+    let passCounter = 1;
 
     function formatToday() {
       const d = new Date();
@@ -1203,28 +1427,35 @@
       document.getElementById("tabContrat").classList.toggle("active", mode === "contrat");
       document.getElementById("tabAttest").classList.toggle("active", mode === "attest");
       document.getElementById("tabInfo").classList.toggle("active", mode === "info");
+      document.getElementById("tabPass").classList.toggle("active", mode === "pass");
 
       document.getElementById("viewContrat").classList.toggle("hidden", mode !== "contrat");
       document.getElementById("viewAttest").classList.toggle("hidden", mode !== "attest");
       document.getElementById("viewInfo").classList.toggle("hidden", mode !== "info");
+      document.getElementById("viewPass").classList.toggle("hidden", mode !== "pass");
 
       document.querySelectorAll(".contrat-only").forEach((el) => {
         el.classList.toggle("hidden", mode !== "contrat");
       });
       document.querySelectorAll(".contrat-attest-only").forEach((el) => {
-        el.classList.toggle("hidden", mode === "info");
+        el.classList.toggle("hidden", mode === "info" || mode === "pass");
       });
       document.querySelectorAll(".contrat-info-only").forEach((el) => {
-        el.classList.toggle("hidden", mode === "attest");
+        el.classList.toggle("hidden", mode === "attest" || mode === "pass");
       });
       document.querySelectorAll(".info-only").forEach((el) => {
         el.classList.toggle("hidden", mode !== "info");
       });
+      document.querySelectorAll(".pass-only").forEach((el) => {
+        el.classList.toggle("hidden", mode !== "pass");
+      });
+
+      document.getElementById("passQueueBox").classList.toggle("hidden", mode !== "pass");
 
       if (mode === "contrat") {
         document.getElementById("formTitle").textContent = "CinéActe — Nouveau contrat de tournage";
-        document.getElementById("formHint").textContent = "Format A4 Portrait • Tient sur 1 page";
-        document.getElementById("previewInfo").textContent = "Aperçu en direct — Contrat calibré A4 Portrait";
+        document.getElementById("formHint").textContent = "Format A4 Portrait • Pleine page";
+        document.getElementById("previewInfo").textContent = "Aperçu en direct — Contrat pleine page A4 Portrait";
         document.getElementById("dynamic-page-style").textContent =
           "@page { size: A4 portrait; margin: 10mm; }";
       } else if (mode === "attest") {
@@ -1233,12 +1464,19 @@
         document.getElementById("previewInfo").textContent = "Aperçu en direct — Attestation A4 Paysage";
         document.getElementById("dynamic-page-style").textContent =
           "@page { size: A4 landscape; margin: 8mm; }";
-      } else {
+      } else if (mode === "info") {
         document.getElementById("formTitle").textContent = "CinéInfo — Nouveau courrier officiel prérempli";
-        document.getElementById("formHint").textContent = "Format A4 Portrait • Convocation / Autorisation / Info";
+        document.getElementById("formHint").textContent = "Format A4 Portrait • Courriers tournage";
         document.getElementById("previewInfo").textContent = "Aperçu en direct — Courrier officiel A4 Portrait";
         document.getElementById("dynamic-page-style").textContent =
           "@page { size: A4 portrait; margin: 10mm; }";
+      } else {
+        document.getElementById("formTitle").textContent = "CinéPass — Badges d'identification taille CB";
+        document.getElementById("formHint").textContent = "85,6 × 54 mm • Planche multi-cartes A4";
+        document.getElementById("previewInfo").textContent =
+          "Aperçu planche — Cartes taille carte bancaire (plusieurs par feuille)";
+        document.getElementById("dynamic-page-style").textContent =
+          "@page { size: A4 portrait; margin: 8mm; }";
       }
     }
 
@@ -1316,7 +1554,6 @@
         `;
       }
 
-      // Par défaut : convocation officielle de tournage
       return `
         <p>Bonjour ${pDest},</p>
         <p>
@@ -1338,6 +1575,92 @@
       `;
     }
 
+    function getCurrentCardData() {
+      const projet = document.getElementById("projet").value.trim() || "PROJET TOURNAGE";
+      const roleKey = document.getElementById("poste").value;
+      const roleObj = ROLES[roleKey];
+      const precision = document.getElementById("precision").value.trim();
+      const prenom = document.getElementById("prenom").value.trim();
+      const nom = document.getElementById("nom").value.trim().toUpperCase();
+      const production = document.getElementById("production").value.trim() || "La Production";
+      const datesLieux = document.getElementById("datesLieux").value.trim() || "Tournage en cours";
+      const zone = document.getElementById("passZone").value;
+      const code = document.getElementById("passCode").value.trim() || "PASS-001";
+
+      const personName = prenom || nom ? `${prenom} ${nom}`.trim() : "Prénom NOM";
+      const roleText = precision ? `${roleObj.texteInfo} • ${precision}` : roleObj.texteInfo;
+
+      return { projet, personName, roleText, production, datesLieux, zone, code };
+    }
+
+    function renderCardHtml(card) {
+      return `
+        <div class="cb-card">
+          <div class="cb-top">
+            <span class="cb-brand">CINÉPASS • ${escapeHtml(card.production)}</span>
+            <span class="cb-zone">${escapeHtml(card.zone)}</span>
+          </div>
+          <div class="cb-mid">
+            <div class="cb-project">${escapeHtml(card.projet)}</div>
+            <div class="cb-person">${escapeHtml(card.personName)}</div>
+            <div class="cb-role">${escapeHtml(card.roleText)}</div>
+          </div>
+          <div class="cb-bottom">
+            <div class="cb-meta-left">
+              <strong>Dir. Nathan CARER</strong>
+              <span>${escapeHtml(card.datesLieux)}</span>
+            </div>
+            <div class="cb-code">${escapeHtml(card.code)}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPassSheet() {
+      const currentCard = getCurrentCardData();
+      const cardsToRender = passQueue.length > 0 ? passQueue : [currentCard];
+
+      document.getElementById("passSheet").innerHTML = cardsToRender.map(renderCardHtml).join("");
+
+      const queueList = document.getElementById("queueList");
+      if (passQueue.length === 0) {
+        queueList.innerHTML =
+          "<span style='font-size:12px; color:#94a3b8;'>Aperçu d'une carte unique — clique sur « + Ajouter cette carte à la planche » pour en regrouper plusieurs sur la même feuille.</span>";
+      } else {
+        queueList.innerHTML = passQueue
+          .map(
+            (item, idx) => `
+          <span class="queue-chip">
+            ${escapeHtml(item.code)} — ${escapeHtml(item.personName)} (${escapeHtml(item.zone)})
+            <button type="button" title="Retirer" onclick="retirerCartePlanche(${idx})">×</button>
+          </span>
+        `
+          )
+          .join("");
+      }
+    }
+
+    function ajouterCartePlanche() {
+      const card = getCurrentCardData();
+      passQueue.push(card);
+      passCounter += 1;
+      document.getElementById("passCode").value = `PASS-${String(passCounter).padStart(3, "0")}`;
+      ["precision", "prenom", "nom"].forEach((id) => {
+        document.getElementById(id).value = "";
+      });
+      renderPassSheet();
+    }
+
+    function retirerCartePlanche(index) {
+      passQueue.splice(index, 1);
+      renderPassSheet();
+    }
+
+    function viderPlanche() {
+      passQueue = [];
+      renderPassSheet();
+    }
+
     function updateDocuments() {
       const projet = document.getElementById("projet").value.trim();
       const roleKey = document.getElementById("poste").value;
@@ -1350,6 +1673,7 @@
       const naissance = document.getElementById("naissance").value.trim();
       const adresse = document.getElementById("adresse").value.trim();
       const contact = document.getElementById("contact").value.trim();
+      const isMinor = document.getElementById("isMinor").checked;
       const representant = document.getElementById("representant").value.trim();
       const cadre = document.getElementById("cadre").value;
       const production = document.getElementById("production").value.trim() || "La Production";
@@ -1368,7 +1692,7 @@
       const fullPrenomNom = prenom || nomUpper ? `${prenom} ${nomUpper}`.trim() : "Prénom NOM";
       const destinataireTexte = prenom || nom ? `${prenom} ${nom}`.trim() : "Destinataire";
 
-      // 1. Mise à jour Contrat (CinéActe)
+      // 1. Contrat (CinéActe)
       document.getElementById("cProdTop").textContent = production.toUpperCase();
       document.getElementById("cProdSig").textContent = production;
       document.getElementById("cProjet").textContent = projet || "À renseigner";
@@ -1382,13 +1706,21 @@
       document.getElementById("cAdresse").textContent = adresse || "Non renseignée";
       document.getElementById("cContact").textContent = contact || "Non renseigné";
 
+      const showLegal = isMinor || Boolean(representant);
       const repRow = document.getElementById("cRepRow");
+      const legalBox = document.getElementById("cLegalSigBox");
+      const legalName = document.getElementById("cLegalSigName");
+
       if (representant) {
         document.getElementById("cRepresentant").textContent = representant;
         repRow.classList.remove("hidden");
+        legalName.textContent = representant;
       } else {
         repRow.classList.add("hidden");
+        legalName.textContent = isMinor ? "Parent / Tuteur légal" : "";
       }
+
+      legalBox.classList.toggle("hidden", !showLegal);
 
       document.getElementById("cMission").textContent = roleObj.mission;
       document.getElementById("cCadre").textContent = cadre;
@@ -1396,7 +1728,7 @@
       document.getElementById("cLieu").textContent = lieuFait;
       document.getElementById("cDate").textContent = dateFait;
 
-      // 2. Mise à jour Attestation (CinéAttest)
+      // 2. Attestation (CinéAttest)
       document.getElementById("aProdTop").textContent = production.toUpperCase();
       document.getElementById("aProdSig").textContent = production;
       document.getElementById("aNomPrenom").textContent = fullPrenomNom;
@@ -1418,10 +1750,8 @@
       document.getElementById("aLieu").textContent = lieuFait;
       document.getElementById("aDate").textContent = dateFait;
 
-      // 3. Mise à jour Courrier officiel (CinéInfo)
-      const posteInfo = precision
-        ? `${roleObj.texteInfo} (${precision})`
-        : roleObj.texteInfo;
+      // 3. Courrier officiel (CinéInfo)
+      const posteInfo = precision ? `${roleObj.texteInfo} (${precision})` : roleObj.texteInfo;
 
       document.getElementById("lProdTop").textContent = production;
       document.getElementById("lProdExp").textContent = production;
@@ -1446,6 +1776,9 @@
         production,
         messagePerso
       });
+
+      // 4. Planche CinéPass
+      renderPassSheet();
     }
 
     function imprimerDocument() {
@@ -1466,6 +1799,7 @@
       ].forEach((id) => {
         document.getElementById(id).value = "";
       });
+      document.getElementById("isMinor").checked = false;
       updateDocuments();
     }
 
@@ -1484,9 +1818,13 @@
       ].forEach((id) => {
         document.getElementById(id).value = "";
       });
+      document.getElementById("isMinor").checked = false;
       document.getElementById("poste").selectedIndex = 0;
       document.getElementById("cadre").selectedIndex = 0;
       document.getElementById("modeleCourrier").selectedIndex = 0;
+      document.getElementById("passZone").selectedIndex = 0;
+      passCounter = 1;
+      document.getElementById("passCode").value = "PASS-001";
       applyLetterPreset();
     }
 
