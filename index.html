@@ -147,7 +147,7 @@
     }
 
     /* =========================================================
-       EN-TÊTE & NAVIGATION STRUCTURÉE
+       EN-TÊTE & NAVIGATION STRUCTURÉE PAR FAMILLES
        ========================================================= */
     .topbar {
       background: rgba(9, 16, 32, 0.95);
@@ -160,13 +160,13 @@
     }
 
     .topbar-inner {
-      max-width: 1340px;
+      max-width: 1380px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
     }
 
     .brand {
@@ -202,7 +202,7 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
     .nav-group {
@@ -213,7 +213,7 @@
       padding: 4px 6px;
       border-radius: 11px;
       border: 1px solid var(--border);
-      gap: 4px;
+      gap: 3px;
     }
 
     .group-tag {
@@ -229,9 +229,9 @@
       border: none;
       background: transparent;
       color: #cbd5e1;
-      padding: 7px 11px;
+      padding: 7px 10px;
       border-radius: 8px;
-      font-size: 12.5px;
+      font-size: 12.2px;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.15s ease;
@@ -264,12 +264,58 @@
     }
 
     /* =========================================================
-       CONTENEUR & FORMULAIRE
+       CONTENEUR, BANDEAU PROJET RAPIDE & FORMULAIRE
        ========================================================= */
     .container {
-      max-width: 1340px;
+      max-width: 1380px;
       margin: 20px auto 54px;
       padding: 0 16px;
+    }
+
+    .quick-project-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--emerald);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .quick-project-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .quick-project-left label {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #6ee7b7;
+    }
+
+    .quick-project-left select {
+      min-width: 240px;
+      max-width: 420px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: #fff;
+      font-size: 13.5px;
+    }
+
+    .quick-project-status {
+      font-size: 12px;
+      color: var(--muted);
     }
 
     .card {
@@ -353,7 +399,7 @@
     }
 
     .field textarea {
-      min-height: 68px;
+      min-height: 70px;
       resize: vertical;
     }
 
@@ -389,6 +435,106 @@
       text-transform: none !important;
       font-size: 13px !important;
       cursor: pointer;
+    }
+
+    /* =========================================================
+       BIBLIOTHÈQUE DES PROJETS ENREGISTRÉS (CINÉPROJET)
+       ========================================================= */
+    .saved-projects-box {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .saved-projects-box h3 {
+      margin: 0 0 10px;
+      font-size: 13.5px;
+      color: #e2e8f0;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 12px;
+    }
+
+    .project-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.15s ease;
+    }
+
+    .project-item.selected {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 1px rgba(245, 197, 66, 0.35);
+    }
+
+    .project-item-format {
+      display: inline-block;
+      background: rgba(59, 130, 246, 0.18);
+      color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .project-item-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #fff;
+      margin: 0 0 4px;
+    }
+
+    .project-item-meta {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .project-item-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 7px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-load {
+      background: var(--emerald);
+      color: #052015;
+    }
+
+    .btn-del {
+      background: rgba(239, 68, 68, 0.18);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+    }
+
+    .btn-del:hover {
+      background: var(--rose);
+      color: #fff;
     }
 
     .actions {
@@ -452,6 +598,109 @@
     .preview-scroll {
       overflow-x: auto;
       padding-bottom: 12px;
+    }
+
+    /* =========================================================
+       0. COURRIER OFFICIEL COMPLET DE PROJET (CINÉPROJET — 18 PARAGRAPHES)
+       ========================================================= */
+    .doc-project-letter {
+      width: 794px;
+      min-height: 1120px;
+      margin: 0 auto;
+      background: #ffffff;
+      color: #111827;
+      padding: 36px 46px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 9.8pt;
+      line-height: 1.46;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .proj-letter-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2.5px solid #0f2342;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .proj-letter-badge {
+      background: #0f2342;
+      color: #f5c542;
+      font-size: 9pt;
+      font-weight: bold;
+      letter-spacing: 1.2px;
+      padding: 5px 10px;
+      text-transform: uppercase;
+    }
+
+    .proj-letter-meta {
+      text-align: right;
+      font-size: 9pt;
+      color: #475569;
+    }
+
+    .proj-letter-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 14px;
+      font-size: 9.5pt;
+    }
+
+    .proj-letter-box {
+      flex: 1;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #d4a428;
+      padding: 9px 12px;
+    }
+
+    .proj-letter-subject {
+      background: #f1f5f9;
+      border-left: 4px solid #0f2342;
+      padding: 9px 14px;
+      margin-bottom: 14px;
+      font-size: 10pt;
+    }
+
+    .proj-letter-paragraphs p {
+      margin: 0 0 9px;
+      text-align: justify;
+    }
+
+    .proj-letter-sign {
+      margin-top: 20px;
+      padding-top: 12px;
+      border-top: 1px solid #cbd5e1;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+    }
+
+    .proj-sig-card {
+      min-width: 250px;
+      border: 1px solid #94a3b8;
+      background: #fcfcfd;
+      padding: 10px 14px;
+      text-align: center;
+    }
+
+    .proj-sig-card strong {
+      color: #0f2342;
+      font-size: 10.5pt;
+    }
+
+    .proj-sig-space {
+      height: 56px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      font-size: 8.8pt;
+      font-style: italic;
+      color: #64748b;
     }
 
     /* =========================================================
@@ -1235,6 +1484,7 @@
       }
       .lock-screen,
       .topbar,
+      .quick-project-bar,
       .card,
       .preview-label,
       .footer-note,
@@ -1251,6 +1501,15 @@
         max-width: none !important;
         width: 100% !important;
         overflow: visible !important;
+      }
+      .doc-project-letter {
+        box-shadow: none !important;
+        margin: 0 !important;
+        width: 100% !important;
+        min-height: auto !important;
+        padding: 4mm 6mm !important;
+        font-size: 9.3pt !important;
+        line-height: 1.4 !important;
       }
       .doc-contract {
         box-shadow: none !important;
@@ -1313,7 +1572,7 @@
     <form class="lock-card" onsubmit="verifierMotDePasse(event)">
       <span class="lock-badge">Accès sécurisé</span>
       <h1>CinéActe Studio</h1>
-      <p>Entre le mot de passe pour accéder à tes outils de tournage (contrats, attestations, courriers, badges et organisation plateau).</p>
+      <p>Entre le mot de passe pour accéder à tes projets, documents de tournage et fiches plateau.</p>
 
       <input
         id="passInput"
@@ -1345,14 +1604,21 @@
           <span class="brand-badge">STUDIO</span>
           <div class="brand-title">
             <h1>CinéActe Studio</h1>
-            <p>Réalisation : Nathan CARER • Contrats, attestations, courriers &amp; plateau</p>
+            <p>Réalisation : Nathan CARER • Projets, documents &amp; organisation plateau</p>
           </div>
         </div>
 
         <div class="nav-groups">
+          <nav class="nav-group" aria-label="Projets">
+            <span class="group-tag">Projets</span>
+            <button id="tabProjet" class="tab-btn active" type="button" onclick="switchMode('projet')">
+              CinéProjet
+            </button>
+          </nav>
+
           <nav class="nav-group" aria-label="Documents et badges">
             <span class="group-tag">Documents</span>
-            <button id="tabContrat" class="tab-btn active" type="button" onclick="switchMode('contrat')">
+            <button id="tabContrat" class="tab-btn" type="button" onclick="switchMode('contrat')">
               CinéActe
             </button>
             <button id="tabAttest" class="tab-btn" type="button" onclick="switchMode('attest')">
@@ -1387,18 +1653,46 @@
     </header>
 
     <main class="container">
+      <!-- ==================== SÉLECTEUR RAPIDE DE PROJET ENREGISTRÉ ==================== -->
+      <div class="quick-project-bar">
+        <div class="quick-project-left">
+          <label for="quickProjectSelect">Projet enregistré :</label>
+          <select id="quickProjectSelect" onchange="selectionnerProjetDepuisListe(this.value)">
+            <option value="">— Choisir un projet enregistré pour préremplir —</option>
+          </select>
+          <button class="btn-sm btn-load" type="button" onclick="switchMode('projet')">
+            Gérer / Créer (CinéProjet)
+          </button>
+        </div>
+        <div id="quickProjectStatus" class="quick-project-status">
+          Aucun projet sélectionné
+        </div>
+      </div>
+
       <section class="card">
         <div class="card-header">
-          <h2 id="formTitle">CinéActe — Nouveau contrat de tournage</h2>
-          <span id="formHint" class="pill-info">Format A4 Portrait • Pleine page</span>
+          <h2 id="formTitle">CinéProjet — Enregistrer &amp; gérer un projet</h2>
+          <span id="formHint" class="pill-info">Sauvegarde permanente • Courrier officiel 18 paragraphes</span>
         </div>
 
         <div class="form-grid">
-          <div class="section-subtitle">1. Projet &amp; Émission</div>
+          <div class="section-subtitle">1. Projet &amp; Format</div>
 
           <div class="field">
-            <label for="projet">Nom du projet (court métrage / film)</label>
+            <label for="projet">Nom du projet</label>
             <input id="projet" type="text" placeholder="Ex. : Ce qu'il en reste" />
+          </div>
+
+          <div class="field projet-only">
+            <label for="formatProjet">Format / Type d'œuvre</label>
+            <select id="formatProjet">
+              <option value="Court métrage">Court métrage</option>
+              <option value="Film (Long métrage)">Film (Long métrage)</option>
+              <option value="Moyen métrage">Moyen métrage</option>
+              <option value="Dessin animé">Dessin animé</option>
+              <option value="Série / Pilote">Série / Pilote</option>
+              <option value="Clip / Documentaire">Clip / Documentaire</option>
+            </select>
           </div>
 
           <div class="field">
@@ -1416,9 +1710,25 @@
             <input id="dateFait" type="text" />
           </div>
 
-          <div class="section-subtitle core-person-subtitle">2. Personne / Rôle / Tournage</div>
+          <div class="field projet-only">
+            <label for="dureeEstimee">Durée estimée / Format cible</label>
+            <input id="dureeEstimee" type="text" placeholder="Ex. : 3 min • Format festival / 16:9" />
+          </div>
 
-          <div class="field core-person-field">
+          <div class="field projet-only">
+            <label for="destinataireProjet">Destinataire du courrier projet</label>
+            <input id="destinataireProjet" type="text" placeholder="Ex. : Partenaire, lieu, équipe, festival..." />
+          </div>
+
+          <div class="field projet-only full-width">
+            <label for="synopsisProjet">Synopsis / Intention artistique &amp; notes de projet</label>
+            <textarea id="synopsisProjet" placeholder="Résume l'histoire, l'ambiance visuelle et les objectifs du projet..."></textarea>
+          </div>
+
+          <!-- Champs Personne / Rôle / Tournage (pour Contrat, Attestation, Courrier, Badge) -->
+          <div class="section-subtitle core-person-subtitle hidden">2. Personne / Rôle / Tournage</div>
+
+          <div class="field core-person-field hidden">
             <label for="poste">Poste / Métier / Fonction</label>
             <select id="poste">
               <option value="acteur">Acteur / Comédien</option>
@@ -1429,7 +1739,7 @@
             </select>
           </div>
 
-          <div class="field core-person-field">
+          <div class="field core-person-field hidden">
             <label for="precision">Précision rôle / personnage / poste</label>
             <input id="precision" type="text" placeholder="Ex. : Rôle principal, régie plateau..." />
           </div>
@@ -1439,32 +1749,32 @@
             <input id="datesLieux" type="text" placeholder="Ex. : 14/12 à 9h — Lorient" />
           </div>
 
-          <div class="field core-person-field">
+          <div class="field core-person-field hidden">
             <label for="prenom">Prénom</label>
             <input id="prenom" type="text" placeholder="Prénom" />
           </div>
 
-          <div class="field core-person-field">
+          <div class="field core-person-field hidden">
             <label for="nom">Nom / Destinataire</label>
             <input id="nom" type="text" placeholder="NOM ou Destinataire" />
           </div>
 
-          <div class="field contrat-attest-only">
+          <div class="field contrat-attest-only hidden">
             <label for="naissance">Date de naissance</label>
             <input id="naissance" type="text" placeholder="Ex. : 15/04/2011" />
           </div>
 
-          <div class="field contrat-info-only">
+          <div class="field contrat-info-only hidden">
             <label for="adresse">Adresse postale / Coordonnées</label>
             <input id="adresse" type="text" placeholder="Adresse ou coordonnées" />
           </div>
 
-          <div class="field contrat-only">
+          <div class="field contrat-only hidden">
             <label for="contact">Téléphone / E-mail</label>
             <input id="contact" type="text" placeholder="06... / mail@..." />
           </div>
 
-          <div class="field contrat-only">
+          <div class="field contrat-only hidden">
             <label>Mineur / Représentant légal</label>
             <div class="checkbox-row">
               <input id="isMinor" type="checkbox" />
@@ -1472,12 +1782,12 @@
             </div>
           </div>
 
-          <div class="field contrat-only full-width">
+          <div class="field contrat-only hidden full-width">
             <label for="representant">Nom et prénom du représentant légal</label>
             <input id="representant" type="text" placeholder="Nom et prénom du parent / tuteur" />
           </div>
 
-          <div class="field contrat-only">
+          <div class="field contrat-only hidden">
             <label for="cadre">Cadre de participation</label>
             <select id="cadre">
               <option value="Participation bénévole dans le cadre d'un projet indépendant">
@@ -1637,6 +1947,19 @@
           </div>
         </div>
 
+        <!-- Zone dédiée à CinéProjet : Enregistrer + Liste & Suppression -->
+        <div id="projetManageBox" class="saved-projects-box">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
+            <button class="btn btn-green" type="button" onclick="enregistrerProjet()">
+              Enregistrer / Mettre à jour ce projet
+            </button>
+            <span id="projetSaveFeedback" style="font-size:12.5px; color:#6ee7b7;"></span>
+          </div>
+
+          <h3>Projets enregistrés (conservés même après fermeture du site)</h3>
+          <div id="projectsGrid" class="projects-grid"></div>
+        </div>
+
         <div id="passQueueBox" class="hidden" style="margin-top: 16px;">
           <label style="display:block; font-size:11.5px; font-weight:700; text-transform:uppercase; color:#cbd5e1; margin-bottom:6px;">
             Planche multi-cartes (regrouper plusieurs cartes CB sur une feuille A4)
@@ -1684,13 +2007,58 @@
       </section>
 
       <div class="preview-label">
-        <span id="previewInfo">Aperçu en direct — Contrat pleine page A4 Portrait</span>
+        <span id="previewInfo">Aperçu en direct — Courrier officiel détaillé de présentation du projet (18 paragraphes)</span>
         <span>Astuce : choisis « Enregistrer au format PDF » dans le menu d'impression</span>
       </div>
 
       <div class="preview-scroll">
+        <!-- 0. COURRIER OFFICIEL COMPLET DE PROJET (CINÉPROJET — 18 PARAGRAPHES) -->
+        <article id="viewProjet" class="doc-project-letter">
+          <div class="proj-letter-banner">
+            <span class="proj-letter-badge">CinéProjet • Courrier officiel de présentation</span>
+            <div class="proj-letter-meta">
+              <strong>Réalisation : Nathan CARER</strong><br />
+              Cadre : <span id="pProdTop">Projet indépendant — Nathan CARER</span>
+            </div>
+          </div>
+
+          <div class="proj-letter-head">
+            <div class="proj-letter-box">
+              <strong>Expéditeur :</strong><br />
+              Nathan CARER — Réalisateur / Créateur du projet<br />
+              Cadre : <span id="pProdExp">Projet indépendant — Nathan CARER</span><br />
+              Fait à : <span id="pLieuExp">Lorient</span>
+            </div>
+            <div class="proj-letter-box">
+              <strong>Destinataire :</strong><br />
+              <span id="pDest">Destinataire / Partenaire / Équipe</span><br />
+              <strong>Format :</strong> <span id="pFormatBadge">Court métrage</span><br />
+              <strong>Date :</strong> <span id="pDate"></span>
+            </div>
+          </div>
+
+          <div class="proj-letter-subject">
+            <strong>Objet :</strong> Présentation officielle du projet <strong id="pObjetTitre">« À renseigner »</strong>
+            (<span id="pObjetFormat">Court métrage</span>)
+          </div>
+
+          <div id="pParagraphs" class="proj-letter-paragraphs"></div>
+
+          <div class="proj-letter-sign">
+            <div style="font-size:8.8pt; color:#64748b; max-width:390px;">
+              Courrier officiel établi pour la présentation et l'organisation du projet
+              <strong id="pFootProjet">« À renseigner »</strong>.
+            </div>
+            <div class="proj-sig-card">
+              <strong>Nathan CARER</strong><br />
+              <span style="font-size:9pt; color:#475569;">Réalisation &amp; Direction de projet</span>
+              <div class="proj-sig-space">Signature : Nathan CARER</div>
+            </div>
+          </div>
+        </article>
+
         <!-- 1. CONTRAT (CINÉACTE) -->
-        <article id="viewContrat" class="doc-contract">
+        <article id="viewContrat" class="doc-contract hidden">
           <div>
             <div class="contract-top">
               <span class="tag">CinéActe • Contrat de tournage</span>
@@ -2013,7 +2381,7 @@
       </div>
 
       <p class="footer-note">
-        CinéActe Studio — Réalisation : Nathan CARER • Contrats, attestations, courriers, badges &amp; organisation.
+        CinéActe Studio — Réalisation : Nathan CARER • Projets, contrats, attestations, courriers, badges &amp; organisation.
       </p>
     </main>
   </div>
@@ -2021,6 +2389,8 @@
   <script>
     const STUDIO_PASS = "Cineact2026PassWord01";
     const AUTH_KEY = "cineacte_studio_unlocked_2026";
+    const PROJECTS_STORAGE_KEY = "cineacte_saved_projects_v1";
+    const SELECTED_PROJECT_KEY = "cineacte_selected_project_id_v1";
 
     function verifierMotDePasse(event) {
       event.preventDefault();
@@ -2112,6 +2482,12 @@
     };
 
     const MODE_META = {
+      projet: {
+        title: "CinéProjet — Enregistrer & gérer un projet",
+        hint: "Sauvegarde permanente • Courrier officiel 18 paragraphes",
+        preview: "Aperçu en direct — Courrier officiel détaillé de présentation du projet (18 paragraphes)",
+        pageCss: "@page { size: A4 portrait; margin: 10mm; }"
+      },
       contrat: {
         title: "CinéActe — Nouveau contrat de tournage",
         hint: "Format A4 Portrait • Pleine page",
@@ -2156,7 +2532,9 @@
       }
     };
 
-    let currentMode = "contrat";
+    let currentMode = "projet";
+    let savedProjects = [];
+    let selectedProjectId = "";
     let passQueue = [];
     let passCounter = 1;
 
@@ -2186,6 +2564,226 @@
         .replace(/"/g, "&quot;");
     }
 
+    function loadProjectsFromStorage() {
+      try {
+        const raw = localStorage.getItem(PROJECTS_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) savedProjects = parsed;
+        }
+        selectedProjectId = localStorage.getItem(SELECTED_PROJECT_KEY) || "";
+      } catch (e) {
+        savedProjects = [];
+      }
+    }
+
+    function saveProjectsToStorage() {
+      try {
+        localStorage.setItem(PROJECTS_STORAGE_KEY, JSON.stringify(savedProjects));
+        localStorage.setItem(SELECTED_PROJECT_KEY, selectedProjectId || "");
+      } catch (e) {}
+    }
+
+    function renderProjectsUI() {
+      const select = document.getElementById("quickProjectSelect");
+      const statusEl = document.getElementById("quickProjectStatus");
+      const gridEl = document.getElementById("projectsGrid");
+
+      const currentOptions = ['<option value="">— Choisir un projet enregistré pour préremplir —</option>'];
+      savedProjects.forEach((p) => {
+        const sel = p.id === selectedProjectId ? " selected" : "";
+        currentOptions.push(
+          `<option value="${escapeHtml(p.id)}"${sel}>${escapeHtml(p.nom)} (${escapeHtml(p.format)})</option>`
+        );
+      });
+      select.innerHTML = currentOptions.join("");
+
+      const activeProj = savedProjects.find((p) => p.id === selectedProjectId);
+      if (activeProj) {
+        statusEl.textContent = `Actif : ${activeProj.nom} • ${activeProj.format} (${savedProjects.length} enregistré(s))`;
+      } else {
+        statusEl.textContent = `${savedProjects.length} projet(s) enregistré(s) sur cet appareil`;
+      }
+
+      if (savedProjects.length === 0) {
+        gridEl.innerHTML =
+          "<p style='color:#94a3b8; font-size:13px; margin:0;'>Aucun projet enregistré pour le moment. Remplis les champs ci-dessus et clique sur « Enregistrer / Mettre à jour ce projet ».</p>";
+        return;
+      }
+
+      gridEl.innerHTML = savedProjects
+        .map((p) => {
+          const isSel = p.id === selectedProjectId;
+          return `
+            <div class="project-item ${isSel ? "selected" : ""}">
+              <div>
+                <span class="project-item-format">${escapeHtml(p.format)}</span>
+                <h4 class="project-item-title">${escapeHtml(p.nom)}</h4>
+                <div class="project-item-meta">
+                  <strong>Cadre :</strong> ${escapeHtml(p.production || "Projet indépendant — Nathan CARER")}<br />
+                  <strong>Lieux / Dates :</strong> ${escapeHtml(p.datesLieux || "À préciser")}<br />
+                  <strong>Ville :</strong> ${escapeHtml(p.lieuFait || "Lorient")}
+                </div>
+              </div>
+              <div class="project-item-actions">
+                <button class="btn-sm btn-load" type="button" onclick="chargerProjet('${escapeHtml(p.id)}')">
+                  Utiliser / Préremplir
+                </button>
+                <button class="btn-sm btn-del" type="button" onclick="supprimerProjet('${escapeHtml(p.id)}')">
+                  Supprimer
+                </button>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function enregistrerProjet() {
+      const nom = document.getElementById("projet").value.trim();
+      if (!nom) {
+        document.getElementById("projetSaveFeedback").textContent =
+          "Indique d'abord un nom de projet avant d'enregistrer.";
+        document.getElementById("projet").focus();
+        return;
+      }
+
+      const format = document.getElementById("formatProjet").value;
+      const production =
+        document.getElementById("production").value.trim() || "Projet indépendant — Nathan CARER";
+      const lieuFait = document.getElementById("lieuFait").value.trim() || "Lorient";
+      const dateFait = document.getElementById("dateFait").value.trim() || formatToday();
+      const dureeEstimee = document.getElementById("dureeEstimee").value.trim();
+      const destinataire = document.getElementById("destinataireProjet").value.trim();
+      const synopsis = document.getElementById("synopsisProjet").value.trim();
+      const datesLieux = document.getElementById("datesLieux").value.trim();
+
+      const existingIndex = savedProjects.findIndex(
+        (p) => p.id === selectedProjectId || p.nom.toLowerCase() === nom.toLowerCase()
+      );
+
+      const projectObj = {
+        id: existingIndex >= 0 ? savedProjects[existingIndex].id : `proj_${Date.now()}`,
+        nom,
+        format,
+        production,
+        lieuFait,
+        dateFait,
+        dureeEstimee,
+        destinataire,
+        synopsis,
+        datesLieux
+      };
+
+      if (existingIndex >= 0) {
+        savedProjects[existingIndex] = projectObj;
+      } else {
+        savedProjects.unshift(projectObj);
+      }
+
+      selectedProjectId = projectObj.id;
+      saveProjectsToStorage();
+      renderProjectsUI();
+      updateDocuments();
+
+      document.getElementById("projetSaveFeedback").textContent =
+        `Projet « ${nom} » enregistré et prêt pour tous les documents et fiches plateau.`;
+    }
+
+    function chargerProjet(id) {
+      const proj = savedProjects.find((p) => p.id === id);
+      if (!proj) return;
+
+      selectedProjectId = proj.id;
+      saveProjectsToStorage();
+
+      document.getElementById("projet").value = proj.nom || "";
+      document.getElementById("formatProjet").value = proj.format || "Court métrage";
+      document.getElementById("production").value =
+        proj.production || "Projet indépendant — Nathan CARER";
+      document.getElementById("lieuFait").value = proj.lieuFait || "Lorient";
+      if (proj.dateFait) document.getElementById("dateFait").value = proj.dateFait;
+      document.getElementById("dureeEstimee").value = proj.dureeEstimee || "";
+      document.getElementById("destinataireProjet").value = proj.destinataire || "";
+      document.getElementById("synopsisProjet").value = proj.synopsis || "";
+      document.getElementById("datesLieux").value = proj.datesLieux || "";
+
+      if (proj.datesLieux && !document.getElementById("callLieu").value.trim()) {
+        document.getElementById("callLieu").value = proj.datesLieux;
+      }
+      if (proj.datesLieux && !document.getElementById("locCreneaux").value.trim()) {
+        document.getElementById("locCreneaux").value = proj.datesLieux;
+      }
+
+      renderProjectsUI();
+      updateDocuments();
+      document.getElementById("projetSaveFeedback").textContent =
+        `Projet « ${proj.nom} » chargé : les formulaires sont préremplis.`;
+    }
+
+    function selectionnerProjetDepuisListe(id) {
+      if (!id) {
+        selectedProjectId = "";
+        saveProjectsToStorage();
+        renderProjectsUI();
+        return;
+      }
+      chargerProjet(id);
+    }
+
+    function supprimerProjet(id) {
+      const proj = savedProjects.find((p) => p.id === id);
+      if (!proj) return;
+      if (!confirm(`Supprimer définitivement le projet « ${proj.nom} » ?`)) return;
+
+      savedProjects = savedProjects.filter((p) => p.id !== id);
+      if (selectedProjectId === id) {
+        selectedProjectId = savedProjects.length > 0 ? savedProjects[0].id : "";
+      }
+      saveProjectsToStorage();
+      renderProjectsUI();
+      updateDocuments();
+      document.getElementById("projetSaveFeedback").textContent =
+        `Projet « ${proj.nom} » supprimé.`;
+    }
+
+    // Génère un courrier officiel détaillé de 18 paragraphes (entre 15 et 25 paragraphes) signé Nathan CARER
+    function buildProjectOfficialLetterParagraphs(ctx) {
+      const titre = `« ${escapeHtml(ctx.projet)} »`;
+      const fmt = `<strong>${escapeHtml(ctx.format)}</strong>`;
+      const prod = `<strong>${escapeHtml(ctx.production)}</strong>`;
+      const lieu = `<strong>${escapeHtml(ctx.lieuFait)}</strong>`;
+      const dates = `<strong>${escapeHtml(ctx.datesLieux)}</strong>`;
+      const duree = `<strong>${escapeHtml(ctx.dureeEstimee)}</strong>`;
+      const dest = `<strong>${escapeHtml(ctx.destinataire)}</strong>`;
+      const syn = ctx.synopsis ? escapeHtml(ctx.synopsis) : "";
+
+      const paragraphs = [
+        `Madame, Monsieur ${dest},`,
+        `Par le présent courrier officiel, je vous adresse la présentation complète et structurée du projet audiovisuel intitulé ${titre}, conçu sous la forme d'un ${fmt} et porté sous la responsabilité de ${prod}.`,
+        `Ce projet s'inscrit dans une démarche artistique exigeante, pensée dès l'écriture pour offrir une identité visuelle, narrative et sonore claire, cohérente et attentive à chaque détail de mise en scène.`,
+        `Le choix du format ${fmt} répond directement aux besoins dramatiques et esthétiques de l'œuvre, avec une durée et un cadre technique envisagés comme suit : ${duree}.`,
+        `L'ancrage territorial constitue un repère essentiel de cette démarche, avec une rédaction, une préparation et une organisation établies depuis ${lieu}, tout en intégrant les éléments de planning et de localisation suivants : ${dates}.`,
+        syn
+          ? `Sur le plan de l'histoire et de l'intention générale, le projet repose sur la trame suivante : ${syn}.`
+          : `Sur le plan narratif, le projet développe une intrigue construite autour de situations humaines concrètes, de moments de tension et d'une progression dramatique lisible pour le spectateur.`,
+        `Chaque scène a été envisagée en lien étroit avec les intentions de réalisation, afin que le rythme des séquences, les dialogues ou les choix visuels servent pleinement le propos de l'œuvre.`,
+        `La préparation artistique accorde une attention particulière au jeu des interprètes, à la justesse des attitudes et à la crédibilité des situations, qu'il s'agisse de scènes dialoguées, de plans d'observation ou d'animation selon le format retenu.`,
+        `Sur le plan visuel, le travail de cadrage, de lumière et de composition recherche un équilibre constant entre lisibilité de l'action, atmosphère et expressivité de l'image.`,
+        `La dimension sonore fait l'objet d'une réflexion dédiée dès la préparation, qu'il s'agisse des voix, des ambiances naturelles, des bruitages ou de l'accompagnement musical destiné à renforcer l'émotion.`,
+        `L'organisation du tournage ou de la production repose sur une planification rigoureuse, une répartition claire des rôles et une communication transparente entre l'ensemble des personnes impliquées.`,
+        `Chaque journée de travail fait l'objet d'une préparation en amont précisant les horaires, les lieux, les besoins matériels et les consignes de déroulement afin d'éviter toute improvisation inutile sur le terrain.`,
+        `La sécurité des personnes, le respect des lieux d'accueil ou de travail et la bienveillance collective figurent parmi les priorités absolues de la direction de projet à chaque étape.`,
+        `La confidentialité des textes, des visuels préparatoires et des images captées est encadrée afin de préserver la surprise et l'intégrité du projet jusqu'à sa finalisation et sa diffusion.`,
+        `Ce courrier a également vocation à faciliter les échanges avec les partenaires, lieux, intervenants, familles ou structures accompagnant la réalisation de ${titre}.`,
+        `Je demeure pleinement disponible pour apporter toute précision complémentaire, échanger sur les modalités pratiques ou adapter certains points d'organisation si cela s'avère nécessaire.`,
+        `Je vous remercie sincèrement pour l'attention portée à ce projet ${titre} et pour le soutien ou l'intérêt que vous pourrez lui accorder.`,
+        `Je vous prie d'agréer, Madame, Monsieur, l'expression de mes salutations les plus respectueuses — Nathan CARER, Réalisation.`
+      ];
+
+      return paragraphs.map((p) => `<p>${p}</p>`).join("");
+    }
+
     function applyLetterPreset() {
       const key = document.getElementById("modeleCourrier").value;
       const preset = LETTER_PRESETS[key];
@@ -2199,6 +2797,7 @@
       currentMode = mode;
 
       const tabsMap = {
+        projet: "tabProjet",
         contrat: "tabContrat",
         attest: "tabAttest",
         info: "tabInfo",
@@ -2209,6 +2808,7 @@
       };
 
       const viewsMap = {
+        projet: "viewProjet",
         contrat: "viewContrat",
         attest: "viewAttest",
         info: "viewInfo",
@@ -2226,10 +2826,15 @@
         document.getElementById(id).classList.toggle("hidden", k !== mode);
       });
 
-      const showCorePerson = ["contrat", "attest", "info", "pass"].includes(mode);
-      document.querySelector(".core-person-subtitle").classList.toggle("hidden", !showCorePerson);
+      document.querySelectorAll(".projet-only").forEach((el) => {
+        el.classList.toggle("hidden", mode !== "projet");
+      });
+
+      const showPersonBlock = ["contrat", "attest", "info", "pass"].includes(mode);
+      document.querySelector(".core-person-subtitle").classList.toggle("hidden", !showPersonBlock);
       document.querySelectorAll(".core-person-field").forEach((el) => {
-        el.classList.toggle("hidden", !showCorePerson);
+        const keepVisibleInProjet = mode === "projet" && el.querySelector("#datesLieux");
+        el.classList.toggle("hidden", !showPersonBlock && !keepVisibleInProjet);
       });
 
       document.querySelectorAll(".contrat-only").forEach((el) => {
@@ -2264,6 +2869,7 @@
         el.classList.toggle("hidden", mode !== "matos");
       });
 
+      document.getElementById("projetManageBox").classList.toggle("hidden", mode !== "projet");
       document.getElementById("passQueueBox").classList.toggle("hidden", mode !== "pass");
       document.getElementById("callAddBox").classList.toggle("hidden", mode !== "call");
       document.getElementById("matosAddBox").classList.toggle("hidden", mode !== "matos");
@@ -2536,6 +3142,11 @@
 
     function updateDocuments() {
       const projet = document.getElementById("projet").value.trim();
+      const formatProjet = document.getElementById("formatProjet").value;
+      const dureeEstimee = document.getElementById("dureeEstimee").value.trim();
+      const destinataireProjet = document.getElementById("destinataireProjet").value.trim();
+      const synopsisProjet = document.getElementById("synopsisProjet").value.trim();
+
       const roleKey = document.getElementById("poste").value;
       const roleObj = ROLES[roleKey];
       const precision = document.getElementById("precision").value.trim();
@@ -2549,7 +3160,8 @@
       const isMinor = document.getElementById("isMinor").checked;
       const representant = document.getElementById("representant").value.trim();
       const cadre = document.getElementById("cadre").value;
-      const production = document.getElementById("production").value.trim() || "Projet indépendant — Nathan CARER";
+      const production =
+        document.getElementById("production").value.trim() || "Projet indépendant — Nathan CARER";
       const lieuFait = document.getElementById("lieuFait").value.trim() || "Lorient";
       const dateFait = document.getElementById("dateFait").value.trim() || formatToday();
       const modeleCourrier = document.getElementById("modeleCourrier").value;
@@ -2564,6 +3176,28 @@
       const fullNomPrenom = nomUpper || prenom ? `${nomUpper} ${prenom}`.trim() : "NOM Prénom";
       const fullPrenomNom = prenom || nomUpper ? `${prenom} ${nomUpper}`.trim() : "Prénom NOM";
       const destinataireTexte = prenom || nom ? `${prenom} ${nom}`.trim() : "Destinataire";
+
+      // 0. Courrier officiel détaillé de projet (CinéProjet — 18 paragraphes)
+      document.getElementById("pProdTop").textContent = production;
+      document.getElementById("pProdExp").textContent = production;
+      document.getElementById("pLieuExp").textContent = lieuFait;
+      document.getElementById("pDest").textContent =
+        destinataireProjet || destinataireTexte || "Destinataire";
+      document.getElementById("pFormatBadge").textContent = formatProjet;
+      document.getElementById("pDate").textContent = dateFait;
+      document.getElementById("pObjetTitre").textContent = `« ${projet || "À renseigner"} »`;
+      document.getElementById("pObjetFormat").textContent = formatProjet;
+      document.getElementById("pFootProjet").textContent = `« ${projet || "À renseigner"} »`;
+      document.getElementById("pParagraphs").innerHTML = buildProjectOfficialLetterParagraphs({
+        projet: projet || "À renseigner",
+        format: formatProjet,
+        production,
+        lieuFait,
+        datesLieux: datesLieux || "selon calendrier à confirmer",
+        dureeEstimee: dureeEstimee || "format et durée en cours de définition",
+        destinataire: destinataireProjet || destinataireTexte || "",
+        synopsis: synopsisProjet
+      });
 
       // 1. Contrat (CinéActe)
       document.getElementById("cProdTop").textContent = production.toUpperCase();
@@ -2736,6 +3370,9 @@
     function toutEffacer() {
       [
         "projet",
+        "dureeEstimee",
+        "destinataireProjet",
+        "synopsisProjet",
         "precision",
         "datesLieux",
         "prenom",
@@ -2763,7 +3400,10 @@
         const el = document.getElementById(id);
         if (el) el.value = "";
       });
+      selectedProjectId = "";
+      saveProjectsToStorage();
       document.getElementById("isMinor").checked = false;
+      document.getElementById("formatProjet").selectedIndex = 0;
       document.getElementById("poste").selectedIndex = 0;
       document.getElementById("cadre").selectedIndex = 0;
       document.getElementById("modeleCourrier").selectedIndex = 0;
@@ -2772,11 +3412,14 @@
       document.getElementById("matosEtat").selectedIndex = 0;
       passCounter = 1;
       document.getElementById("passCode").value = "PASS-001";
+      renderProjectsUI();
       applyLetterPreset();
     }
 
     (function init() {
       document.getElementById("dateFait").value = formatToday();
+      loadProjectsFromStorage();
+
       try {
         const savedProd = localStorage.getItem("cine_production");
         const savedLieu = localStorage.getItem("cine_lieu");
@@ -2784,6 +3427,22 @@
         if (savedLieu) document.getElementById("lieuFait").value = savedLieu;
       } catch (e) {}
 
+      if (selectedProjectId) {
+        const active = savedProjects.find((p) => p.id === selectedProjectId);
+        if (active) {
+          document.getElementById("projet").value = active.nom || "";
+          document.getElementById("formatProjet").value = active.format || "Court métrage";
+          document.getElementById("production").value =
+            active.production || "Projet indépendant — Nathan CARER";
+          document.getElementById("lieuFait").value = active.lieuFait || "Lorient";
+          document.getElementById("dureeEstimee").value = active.dureeEstimee || "";
+          document.getElementById("destinataireProjet").value = active.destinataire || "";
+          document.getElementById("synopsisProjet").value = active.synopsis || "";
+          document.getElementById("datesLieux").value = active.datesLieux || "";
+        }
+      }
+
+      renderProjectsUI();
       applyLetterPreset();
 
       document.querySelectorAll("input, select, textarea").forEach((el) => {
@@ -2791,7 +3450,7 @@
         el.addEventListener("change", updateDocuments);
       });
 
-      switchMode("contrat");
+      switchMode("projet");
 
       let alreadyUnlocked = false;
       try {
