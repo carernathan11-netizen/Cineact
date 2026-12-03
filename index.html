@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Studio Ciné — Acte, Attest, Info, Pass, Call, Lieux & Matos</title>
+  <title>CinéActe Studio — Espace Protégé</title>
   <style>
     :root {
       --bg: #070d19;
@@ -19,7 +19,6 @@
       --gold-bright: #f5c542;
       --accent: #3b82f6;
       --emerald: #10b981;
-      --amber: #f59e0b;
       --rose: #ef4444;
     }
 
@@ -38,9 +37,120 @@
       min-height: 100vh;
     }
 
-    /* --- Barre supérieure & navigation --- */
+    .hidden {
+      display: none !important;
+    }
+
+    /* =========================================================
+       ÉCRAN DE VERROUILLAGE (MOT DE PASSE)
+       ========================================================= */
+    .lock-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lock-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--gold);
+      border-radius: 16px;
+      padding: 28px 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .lock-badge {
+      display: inline-block;
+      background: rgba(245, 197, 66, 0.14);
+      color: var(--gold-bright);
+      border: 1px solid rgba(245, 197, 66, 0.35);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .lock-card h1 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      color: #fff;
+    }
+
+    .lock-card p {
+      margin: 0 0 18px;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .lock-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: #fff;
+      font-size: 15px;
+      margin-bottom: 12px;
+    }
+
+    .lock-input:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(212, 164, 40, 0.22);
+    }
+
+    .lock-remember {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: #cbd5e1;
+      margin-bottom: 16px;
+      cursor: pointer;
+    }
+
+    .lock-remember input {
+      accent-color: var(--gold);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    .lock-btn {
+      width: 100%;
+      border: none;
+      border-radius: 9px;
+      padding: 12px 16px;
+      font-size: 14.5px;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #091020;
+      cursor: pointer;
+    }
+
+    .lock-error {
+      margin-top: 12px;
+      font-size: 13px;
+      color: #fca5a5;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      padding: 9px 12px;
+      border-radius: 8px;
+    }
+
+    /* =========================================================
+       EN-TÊTE & NAVIGATION STRUCTURÉE
+       ========================================================= */
     .topbar {
-      background: rgba(9, 16, 32, 0.94);
+      background: rgba(9, 16, 32, 0.95);
       backdrop-filter: blur(10px);
       border-bottom: 2px solid var(--gold);
       padding: 12px 18px;
@@ -50,13 +160,13 @@
     }
 
     .topbar-inner {
-      max-width: 1320px;
+      max-width: 1340px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
     }
 
     .brand {
@@ -79,7 +189,6 @@
     .brand-title h1 {
       margin: 0;
       font-size: 17px;
-      letter-spacing: 0.4px;
       color: #fff;
     }
 
@@ -89,21 +198,38 @@
       color: var(--muted);
     }
 
-    .tabs {
+    .nav-groups {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
       background: var(--surface);
-      padding: 4px;
+      padding: 4px 6px;
       border-radius: 11px;
       border: 1px solid var(--border);
       gap: 4px;
     }
 
+    .group-tag {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--muted);
+      padding: 0 6px;
+    }
+
     .tab-btn {
       border: none;
       background: transparent;
-      color: var(--muted);
-      padding: 8px 12px;
+      color: #cbd5e1;
+      padding: 7px 11px;
       border-radius: 8px;
       font-size: 12.5px;
       font-weight: 700;
@@ -121,9 +247,27 @@
       color: #091020;
     }
 
-    /* --- Conteneur --- */
+    .btn-lock-top {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: #e2e8f0;
+      padding: 8px 12px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-lock-top:hover {
+      border-color: var(--gold);
+      color: var(--gold-bright);
+    }
+
+    /* =========================================================
+       CONTENEUR & FORMULAIRE
+       ========================================================= */
     .container {
-      max-width: 1320px;
+      max-width: 1340px;
       margin: 20px auto 54px;
       padding: 0 16px;
     }
@@ -152,7 +296,6 @@
       margin: 0;
       font-size: 16px;
       color: var(--gold-bright);
-      letter-spacing: 0.3px;
     }
 
     .pill-info {
@@ -166,7 +309,7 @@
 
     .section-subtitle {
       grid-column: 1 / -1;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.8px;
@@ -267,7 +410,7 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      transition: transform 0.06s ease, opacity 0.15s ease;
+      transition: transform 0.06s ease;
     }
 
     .btn:active {
@@ -309,10 +452,6 @@
     .preview-scroll {
       overflow-x: auto;
       padding-bottom: 12px;
-    }
-
-    .hidden {
-      display: none !important;
     }
 
     /* =========================================================
@@ -745,7 +884,6 @@
 
     /* =========================================================
        4. PASS TOURNAGE TAILLE CARTE BANCAIRE (CINÉPASS)
-       Format CB standard : 85.6mm x 54mm
        ========================================================= */
     .pass-sheet-wrap {
       background: #182338;
@@ -898,9 +1036,11 @@
     }
 
     /* =========================================================
-       5. FEUILLE DE SERVICE DU JOUR (CINÉCALL - CALL SHEET)
+       5, 6, 7. CALL SHEET, LIEUX & MATOS
        ========================================================= */
-    .doc-call {
+    .doc-call,
+    .doc-location,
+    .doc-gear {
       width: 794px;
       min-height: 1080px;
       margin: 0 auto;
@@ -911,6 +1051,13 @@
       font-size: 10pt;
       line-height: 1.42;
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .doc-location,
+    .doc-gear {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
     .call-header {
@@ -994,25 +1141,6 @@
       font-size: 9.6pt;
     }
 
-    /* =========================================================
-       6. FICHE & AUTORISATION DE LIEU (CINÉLIEUX)
-       ========================================================= */
-    .doc-location {
-      width: 794px;
-      min-height: 1080px;
-      margin: 0 auto;
-      background: #ffffff;
-      color: #0f172a;
-      padding: 36px 44px;
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: 10.2pt;
-      line-height: 1.46;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
     .loc-banner {
       display: flex;
       justify-content: space-between;
@@ -1032,7 +1160,8 @@
       text-transform: uppercase;
     }
 
-    .doc-location h2 {
+    .doc-location h2,
+    .doc-gear h2 {
       text-align: center;
       font-size: 15pt;
       text-transform: uppercase;
@@ -1064,25 +1193,6 @@
       padding: 10px 14px;
       min-height: 95px;
       background: #fcfcfd;
-    }
-
-    /* =========================================================
-       7. SORTIE & RETOUR MATÉRIEL (CINÉMATOS)
-       ========================================================= */
-    .doc-gear {
-      width: 794px;
-      min-height: 1080px;
-      margin: 0 auto;
-      background: #ffffff;
-      color: #0f172a;
-      padding: 36px 44px;
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: 10pt;
-      line-height: 1.42;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
     }
 
     .gear-status {
@@ -1123,6 +1233,7 @@
       body {
         background: #fff !important;
       }
+      .lock-screen,
       .topbar,
       .card,
       .preview-label,
@@ -1197,679 +1308,754 @@
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <span class="brand-badge">CINÉ STUDIO</span>
-        <div class="brand-title">
-          <h1>Suite de Production &amp; Tournage</h1>
-          <p>Contrats, attestations, courriers, badges CB, call sheet, lieux &amp; matos • Nathan CARER</p>
-        </div>
+  <!-- ==================== ÉCRAN DE CONNEXION ==================== -->
+  <div id="lockScreen" class="lock-screen">
+    <form class="lock-card" onsubmit="verifierMotDePasse(event)">
+      <span class="lock-badge">Accès sécurisé</span>
+      <h1>CinéActe Studio</h1>
+      <p>Entre le mot de passe pour accéder à tes outils de tournage (contrats, attestations, courriers, badges et organisation plateau).</p>
+
+      <input
+        id="passInput"
+        class="lock-input"
+        type="password"
+        placeholder="Mot de passe"
+        autocomplete="current-password"
+        required
+      />
+
+      <label class="lock-remember">
+        <input id="rememberDevice" type="checkbox" checked />
+        <span>Garder l'accès sur cet appareil</span>
+      </label>
+
+      <button class="lock-btn" type="submit">Déverrouiller le studio</button>
+
+      <div id="lockError" class="lock-error hidden">
+        Mot de passe incorrect. Réessaie.
       </div>
+    </form>
+  </div>
 
-      <nav class="tabs" aria-label="Modules du studio">
-        <button id="tabContrat" class="tab-btn active" type="button" onclick="switchMode('contrat')">
-          CinéActe
-        </button>
-        <button id="tabAttest" class="tab-btn" type="button" onclick="switchMode('attest')">
-          CinéAttest
-        </button>
-        <button id="tabInfo" class="tab-btn" type="button" onclick="switchMode('info')">
-          CinéInfo
-        </button>
-        <button id="tabPass" class="tab-btn" type="button" onclick="switchMode('pass')">
-          CinéPass
-        </button>
-        <button id="tabCall" class="tab-btn" type="button" onclick="switchMode('call')">
-          CinéCall
-        </button>
-        <button id="tabLieux" class="tab-btn" type="button" onclick="switchMode('lieux')">
-          CinéLieux
-        </button>
-        <button id="tabMatos" class="tab-btn" type="button" onclick="switchMode('matos')">
-          CinéMatos
-        </button>
-      </nav>
-    </div>
-  </header>
-
-  <main class="container">
-    <section class="card">
-      <div class="card-header">
-        <h2 id="formTitle">CinéActe — Nouveau contrat de tournage</h2>
-        <span id="formHint" class="pill-info">Format A4 Portrait • Pleine page</span>
-      </div>
-
-      <div class="form-grid">
-        <div class="section-subtitle">Projet &amp; Informations générales</div>
-
-        <div class="field">
-          <label for="projet">Nom du projet (court métrage / film)</label>
-          <input id="projet" type="text" placeholder="Ex. : Ce qu'il en reste" />
-        </div>
-
-        <div class="field">
-          <label for="production">Nom de la production</label>
-          <input id="production" type="text" value="La Production" />
-        </div>
-
-        <div class="field">
-          <label for="lieuFait">Fait à (ville)</label>
-          <input id="lieuFait" type="text" value="Lorient" />
-        </div>
-
-        <div class="field">
-          <label for="dateFait">Date du document</label>
-          <input id="dateFait" type="text" />
-        </div>
-
-        <!-- Champs communs Contrat / Attestation / Info / Pass -->
-        <div class="field core-person-field">
-          <label for="poste">Poste / Métier / Fonction</label>
-          <select id="poste">
-            <option value="acteur">Acteur / Comédien</option>
-            <option value="figurant">Figurant / Silhouette</option>
-            <option value="regisseur">Régisseur</option>
-            <option value="cameraman">Caméraman / Cadreur</option>
-            <option value="technique">Équipe technique (Son, Lumière, Déco...)</option>
-          </select>
-        </div>
-
-        <div class="field core-person-field">
-          <label for="precision">Précision rôle / personnage / poste</label>
-          <input id="precision" type="text" placeholder="Ex. : Rôle principal, régie plateau..." />
-        </div>
-
-        <div class="field core-person-field">
-          <label for="datesLieux">Dates, heures et lieux de tournage</label>
-          <input id="datesLieux" type="text" placeholder="Ex. : 14/12 à 9h — Lorient" />
-        </div>
-
-        <div class="field core-person-field">
-          <label for="prenom">Prénom</label>
-          <input id="prenom" type="text" placeholder="Prénom" />
-        </div>
-
-        <div class="field core-person-field">
-          <label for="nom">Nom / Destinataire</label>
-          <input id="nom" type="text" placeholder="NOM ou Destinataire" />
-        </div>
-
-        <!-- Spécifique CinéActe & CinéAttest -->
-        <div class="field contrat-attest-only">
-          <label for="naissance">Date de naissance</label>
-          <input id="naissance" type="text" placeholder="Ex. : 15/04/2011" />
-        </div>
-
-        <!-- Spécifique CinéActe & CinéInfo -->
-        <div class="field contrat-info-only">
-          <label for="adresse">Adresse postale / Coordonnées</label>
-          <input id="adresse" type="text" placeholder="Adresse ou coordonnées" />
-        </div>
-
-        <!-- Spécifique CinéActe -->
-        <div class="field contrat-only">
-          <label for="contact">Téléphone / E-mail</label>
-          <input id="contact" type="text" placeholder="06... / mail@..." />
-        </div>
-
-        <div class="field contrat-only">
-          <label>Mineur / Représentant légal</label>
-          <div class="checkbox-row">
-            <input id="isMinor" type="checkbox" />
-            <label for="isMinor">Participant mineur (signature représentant légal)</label>
+  <!-- ==================== APPLICATION PRINCIPALE ==================== -->
+  <div id="appContent" class="hidden">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <span class="brand-badge">STUDIO</span>
+          <div class="brand-title">
+            <h1>CinéActe Studio</h1>
+            <p>Réalisation : Nathan CARER • Contrats, attestations, courriers &amp; plateau</p>
           </div>
         </div>
 
-        <div class="field contrat-only full-width">
-          <label for="representant">Nom et prénom du représentant légal</label>
-          <input id="representant" type="text" placeholder="Nom et prénom du parent / tuteur" />
-        </div>
+        <div class="nav-groups">
+          <nav class="nav-group" aria-label="Documents et badges">
+            <span class="group-tag">Documents</span>
+            <button id="tabContrat" class="tab-btn active" type="button" onclick="switchMode('contrat')">
+              CinéActe
+            </button>
+            <button id="tabAttest" class="tab-btn" type="button" onclick="switchMode('attest')">
+              CinéAttest
+            </button>
+            <button id="tabInfo" class="tab-btn" type="button" onclick="switchMode('info')">
+              CinéInfo
+            </button>
+            <button id="tabPass" class="tab-btn" type="button" onclick="switchMode('pass')">
+              CinéPass
+            </button>
+          </nav>
 
-        <div class="field contrat-only">
-          <label for="cadre">Cadre de participation</label>
-          <select id="cadre">
-            <option value="Participation bénévole dans le cadre d'un projet indépendant">
-              Participation bénévole (projet indépendant)
-            </option>
-            <option value="Participation bénévole avec défraiement (repas / transport)">
-              Bénévole avec défraiement
-            </option>
-            <option value="Rémunération / cachet selon accord particulier">
-              Rémunération / cachet à définir
-            </option>
-          </select>
-        </div>
+          <nav class="nav-group" aria-label="Organisation du tournage">
+            <span class="group-tag">Plateau</span>
+            <button id="tabCall" class="tab-btn" type="button" onclick="switchMode('call')">
+              CinéCall
+            </button>
+            <button id="tabLieux" class="tab-btn" type="button" onclick="switchMode('lieux')">
+              CinéLieux
+            </button>
+            <button id="tabMatos" class="tab-btn" type="button" onclick="switchMode('matos')">
+              CinéMatos
+            </button>
+          </nav>
 
-        <!-- Spécifique CinéInfo -->
-        <div class="field info-only hidden full-width">
-          <label for="modeleCourrier">Modèle de courrier officiel prérempli</label>
-          <select id="modeleCourrier" onchange="applyLetterPreset()">
-            <option value="convocation">
-              1. Convocation / Avis officiel de tournage (dates, heures, lieu, rôle)
-            </option>
-            <option value="autorisation">
-              2. Demande d'autorisation de tournage / Accès à un lieu
-            </option>
-            <option value="parents">
-              3. Note d'information aux parents / représentant légal (mineur)
-            </option>
-            <option value="note_equipe">
-              4. Note d'information officielle équipe / partenaires
-            </option>
-          </select>
-        </div>
-
-        <div class="field info-only hidden full-width">
-          <label for="objetCourrier">Objet du courrier</label>
-          <input id="objetCourrier" type="text" />
-        </div>
-
-        <div class="field info-only hidden full-width">
-          <label for="messagePerso">Informations complémentaires / Consignes (optionnel)</label>
-          <textarea id="messagePerso" placeholder="Ex. : Tenue sombre demandée, rendez-vous à l'entrée..."></textarea>
-        </div>
-
-        <!-- Spécifique CinéPass -->
-        <div class="field pass-only hidden">
-          <label for="passZone">Accès / Zone sur le badge</label>
-          <select id="passZone">
-            <option value="CAST / ACTEUR">CAST / ACTEUR</option>
-            <option value="PLATEAU">PLATEAU</option>
-            <option value="RÉGIE">RÉGIE</option>
-            <option value="CAMÉRA / IMAGE">CAMÉRA / IMAGE</option>
-            <option value="ÉQUIPE TECH">ÉQUIPE TECH</option>
-            <option value="ALL ACCESS">ALL ACCESS</option>
-          </select>
-        </div>
-
-        <div class="field pass-only hidden">
-          <label for="passCode">Numéro de badge</label>
-          <input id="passCode" type="text" value="PASS-001" />
-        </div>
-
-        <!-- Spécifique CinéCall -->
-        <div class="field call-only hidden">
-          <label for="callDate">Date de la journée de tournage</label>
-          <input id="callDate" type="text" placeholder="Ex. : Samedi 12 décembre 2026" />
-        </div>
-
-        <div class="field call-only hidden">
-          <label for="callHeureGen">Heure d'appel général</label>
-          <input id="callHeureGen" type="text" value="08h30" />
-        </div>
-
-        <div class="field call-only hidden">
-          <label for="callLieu">Lieu principal du jour</label>
-          <input id="callLieu" type="text" placeholder="Ex. : Port-Louis / Lorient" />
-        </div>
-
-        <div class="field call-only hidden">
-          <label for="callRepli">Lieu de repli / Contact régie</label>
-          <input id="callRepli" type="text" placeholder="Ex. : Repli intérieur + téléphone" />
-        </div>
-
-        <div class="field call-only hidden">
-          <label for="callPersonne">Personne convoquée (à ajouter au tableau)</label>
-          <input id="callPersonne" type="text" placeholder="Prénom NOM" />
-        </div>
-
-        <div class="field call-only hidden">
-          <label for="callRole">Rôle / Poste</label>
-          <input id="callRole" type="text" placeholder="Ex. : Acteur principal / Caméraman" />
-        </div>
-
-        <div class="field call-only hidden">
-          <label for="callHeurePers">Heure d'arrivée</label>
-          <input id="callHeurePers" type="text" value="08h30" />
-        </div>
-
-        <div class="field call-only hidden">
-          <label for="callTenue">Tenue / Note</label>
-          <input id="callTenue" type="text" placeholder="Ex. : Veste sombre, prévoir chaussures" />
-        </div>
-
-        <div class="field call-only hidden full-width">
-          <label for="callConsignes">Consignes générales &amp; sécurité du jour</label>
-          <textarea id="callConsignes" placeholder="Ex. : Briefing général à 8h45, respect des zones de tournage, pause déjeuner prévue..."></textarea>
-        </div>
-
-        <!-- Spécifique CinéLieux -->
-        <div class="field lieux-only hidden">
-          <label for="locNom">Nom du lieu / décor</label>
-          <input id="locNom" type="text" placeholder="Ex. : Salle municipale / Façade / Café" />
-        </div>
-
-        <div class="field lieux-only hidden">
-          <label for="locAdresse">Adresse exacte du lieu</label>
-          <input id="locAdresse" type="text" placeholder="Rue, code postal, ville" />
-        </div>
-
-        <div class="field lieux-only hidden">
-          <label for="locProprio">Propriétaire / Gestionnaire / Contact</label>
-          <input id="locProprio" type="text" placeholder="Nom ou organisme + téléphone" />
-        </div>
-
-        <div class="field lieux-only hidden">
-          <label for="locCreneaux">Dates &amp; créneaux horaires autorisés</label>
-          <input id="locCreneaux" type="text" placeholder="Ex. : 12/12 de 8h à 18h" />
-        </div>
-
-        <div class="field lieux-only hidden full-width">
-          <label for="locZones">Zones autorisées &amp; conditions d'accès</label>
-          <textarea id="locZones" placeholder="Ex. : Accès salle et cour intérieure, stationnement matériel devant l'entrée, remise en état identique."></textarea>
-        </div>
-
-        <!-- Spécifique CinéMatos -->
-        <div class="field matos-only hidden">
-          <label for="matosItem">Équipement / Accessoire</label>
-          <input id="matosItem" type="text" placeholder="Ex. : Caméra, stabilisateur, micro, batterie..." />
-        </div>
-
-        <div class="field matos-only hidden">
-          <label for="matosQte">Quantité</label>
-          <input id="matosQte" type="text" value="1" />
-        </div>
-
-        <div class="field matos-only hidden">
-          <label for="matosEtat">État / Mouvement</label>
-          <select id="matosEtat">
-            <option value="Sorti plateau (OK)">Sorti plateau (OK)</option>
-            <option value="Retourné complet (OK)">Retourné complet (OK)</option>
-            <option value="À vérifier / recharger">À vérifier / recharger</option>
-          </select>
-        </div>
-
-        <div class="field matos-only hidden">
-          <label for="matosRemarque">Responsable / Remarque</label>
-          <input id="matosRemarque" type="text" placeholder="Ex. : Batterie pleine, sac n°2" />
-        </div>
-      </div>
-
-      <!-- Barre spécifique planche multi-cartes CinéPass -->
-      <div id="passQueueBox" class="hidden" style="margin-top: 16px;">
-        <label style="display:block; font-size:11.5px; font-weight:700; text-transform:uppercase; color:#cbd5e1; margin-bottom:6px;">
-          Planche multi-cartes (regrouper plusieurs cartes CB sur une feuille A4)
-        </label>
-        <div style="display:flex; flex-wrap:wrap; gap:8px;">
-          <button class="btn btn-green" type="button" onclick="ajouterCartePlanche()">
-            + Ajouter cette carte à la planche
-          </button>
-          <button class="btn btn-ghost" type="button" onclick="viderPlanche()">
-            Vider la planche
+          <button class="btn-lock-top" type="button" onclick="verrouillerSession()">
+            Verrouiller
           </button>
         </div>
-        <div id="queueList" class="queue-bar"></div>
       </div>
+    </header>
 
-      <!-- Actions supplémentaires pour CinéCall -->
-      <div id="callAddBox" class="hidden" style="margin-top: 14px;">
-        <button class="btn btn-green" type="button" onclick="ajouterLigneCall()">
-          + Ajouter cette personne à la feuille de service
-        </button>
-        <button class="btn btn-ghost" type="button" onclick="reinitialiserCallListe()">
-          Réinitialiser la liste d'appel
-        </button>
-      </div>
-
-      <!-- Actions supplémentaires pour CinéMatos -->
-      <div id="matosAddBox" class="hidden" style="margin-top: 14px;">
-        <button class="btn btn-green" type="button" onclick="ajouterLigneMatos()">
-          + Ajouter cet équipement à la fiche matos
-        </button>
-        <button class="btn btn-ghost" type="button" onclick="reinitialiserMatosListe()">
-          Réinitialiser la liste matos
-        </button>
-      </div>
-
-      <div class="actions">
-        <button class="btn btn-gold" type="button" onclick="imprimerDocument()">
-          Imprimer / Enregistrer en PDF
-        </button>
-        <button class="btn btn-blue" type="button" onclick="nouvellePersonne()">
-          Nouvelle fiche (garder le projet)
-        </button>
-        <button class="btn btn-ghost" type="button" onclick="toutEffacer()">
-          Tout effacer
-        </button>
-      </div>
-    </section>
-
-    <div class="preview-label">
-      <span id="previewInfo">Aperçu en direct — Contrat pleine page A4 Portrait</span>
-      <span>Astuce : choisis « Enregistrer au format PDF » dans le menu d'impression</span>
-    </div>
-
-    <div class="preview-scroll">
-      <!-- ==================== 1. CONTRAT (CINÉACTE) ==================== -->
-      <article id="viewContrat" class="doc-contract">
-        <div>
-          <div class="contract-top">
-            <span class="tag">CinéActe • Contrat de tournage</span>
-            <span class="prod-label" id="cProdTop">LA PRODUCTION</span>
-          </div>
-
-          <h1>Contrat de participation au tournage</h1>
-
-          <div class="contract-meta">
-            <p><strong>Projet audiovisuel :</strong> <span id="cProjet">À renseigner</span></p>
-            <p><strong>Poste / Fonction :</strong> <span id="cPoste">Acteur / Comédien</span></p>
-            <p><strong>Dates, heures et lieux :</strong> <span id="cDates">À définir selon planning de tournage</span></p>
-          </div>
-
-          <h3>1. Identité du participant</h3>
-          <p><strong>Nom et prénom :</strong> <span id="cNomPrenom">NOM Prénom</span></p>
-          <p><strong>Date de naissance :</strong> <span id="cNaissance">Non renseignée</span></p>
-          <p><strong>Adresse :</strong> <span id="cAdresse">Non renseignée</span></p>
-          <p><strong>Contact :</strong> <span id="cContact">Non renseigné</span></p>
-          <p id="cRepRow" class="hidden">
-            <strong>Représentant légal :</strong> <span id="cRepresentant"></span>
-          </p>
-
-          <h3>2. Missions et engagements</h3>
-          <p id="cMission"></p>
-          <p>
-            Le participant s'engage à respecter les horaires convenus, les consignes de sécurité
-            sur le plateau ainsi que la confidentialité autour du scénario et des images avant leur
-            diffusion officielle.
-          </p>
-
-          <h3>3. Cadre et autorisation de droit à l'image</h3>
-          <p><strong>Cadre :</strong> <span id="cCadre"></span>.</p>
-          <p id="cDroits"></p>
+    <main class="container">
+      <section class="card">
+        <div class="card-header">
+          <h2 id="formTitle">CinéActe — Nouveau contrat de tournage</h2>
+          <span id="formHint" class="pill-info">Format A4 Portrait • Pleine page</span>
         </div>
 
-        <div class="contract-footer-block">
-          <p style="margin-bottom: 8px;">
-            Fait à <strong id="cLieu">Lorient</strong>, le <strong id="cDate"></strong>,
-            en deux exemplaires originaux.
-          </p>
+        <div class="form-grid">
+          <div class="section-subtitle">1. Projet &amp; Émission</div>
 
-          <div class="contract-sigs">
-            <div class="contract-sig-box">
-              <strong>Pour la réalisation / production</strong><br />
-              <span class="sub">Nathan CARER — <span id="cProdSig">La Production</span></span>
-              <div class="mention">Signature :</div>
-            </div>
+          <div class="field">
+            <label for="projet">Nom du projet (court métrage / film)</label>
+            <input id="projet" type="text" placeholder="Ex. : Ce qu'il en reste" />
+          </div>
 
-            <div class="contract-sig-box">
-              <strong>Le participant</strong><br />
-              <span class="sub" id="cParticipantSig">Prénom NOM</span>
-              <div class="mention">Signature (« Lu et approuvé ») :</div>
-            </div>
+          <div class="field">
+            <label for="production">Cadre / Production</label>
+            <input id="production" type="text" value="Projet indépendant — Nathan CARER" />
+          </div>
 
-            <div id="cLegalSigBox" class="contract-sig-box hidden">
-              <strong>Représentant légal</strong><br />
-              <span class="sub" id="cLegalSigName">Parent / Tuteur</span>
-              <div class="mention">Signature du représentant légal :</div>
+          <div class="field">
+            <label for="lieuFait">Fait à (ville)</label>
+            <input id="lieuFait" type="text" value="Lorient" />
+          </div>
+
+          <div class="field">
+            <label for="dateFait">Date du document</label>
+            <input id="dateFait" type="text" />
+          </div>
+
+          <div class="section-subtitle core-person-subtitle">2. Personne / Rôle / Tournage</div>
+
+          <div class="field core-person-field">
+            <label for="poste">Poste / Métier / Fonction</label>
+            <select id="poste">
+              <option value="acteur">Acteur / Comédien</option>
+              <option value="figurant">Figurant / Silhouette</option>
+              <option value="regisseur">Régisseur</option>
+              <option value="cameraman">Caméraman / Cadreur</option>
+              <option value="technique">Équipe technique (Son, Lumière, Déco...)</option>
+            </select>
+          </div>
+
+          <div class="field core-person-field">
+            <label for="precision">Précision rôle / personnage / poste</label>
+            <input id="precision" type="text" placeholder="Ex. : Rôle principal, régie plateau..." />
+          </div>
+
+          <div class="field core-person-field">
+            <label for="datesLieux">Dates, heures et lieux de tournage</label>
+            <input id="datesLieux" type="text" placeholder="Ex. : 14/12 à 9h — Lorient" />
+          </div>
+
+          <div class="field core-person-field">
+            <label for="prenom">Prénom</label>
+            <input id="prenom" type="text" placeholder="Prénom" />
+          </div>
+
+          <div class="field core-person-field">
+            <label for="nom">Nom / Destinataire</label>
+            <input id="nom" type="text" placeholder="NOM ou Destinataire" />
+          </div>
+
+          <div class="field contrat-attest-only">
+            <label for="naissance">Date de naissance</label>
+            <input id="naissance" type="text" placeholder="Ex. : 15/04/2011" />
+          </div>
+
+          <div class="field contrat-info-only">
+            <label for="adresse">Adresse postale / Coordonnées</label>
+            <input id="adresse" type="text" placeholder="Adresse ou coordonnées" />
+          </div>
+
+          <div class="field contrat-only">
+            <label for="contact">Téléphone / E-mail</label>
+            <input id="contact" type="text" placeholder="06... / mail@..." />
+          </div>
+
+          <div class="field contrat-only">
+            <label>Mineur / Représentant légal</label>
+            <div class="checkbox-row">
+              <input id="isMinor" type="checkbox" />
+              <label for="isMinor">Participant mineur (signature représentant légal)</label>
             </div>
+          </div>
+
+          <div class="field contrat-only full-width">
+            <label for="representant">Nom et prénom du représentant légal</label>
+            <input id="representant" type="text" placeholder="Nom et prénom du parent / tuteur" />
+          </div>
+
+          <div class="field contrat-only">
+            <label for="cadre">Cadre de participation</label>
+            <select id="cadre">
+              <option value="Participation bénévole dans le cadre d'un projet indépendant">
+                Participation bénévole (projet indépendant)
+              </option>
+              <option value="Participation bénévole avec défraiement (repas / transport)">
+                Bénévole avec défraiement
+              </option>
+              <option value="Rémunération / cachet selon accord particulier">
+                Rémunération / cachet à définir
+              </option>
+            </select>
+          </div>
+
+          <!-- CinéInfo -->
+          <div class="field info-only hidden full-width">
+            <label for="modeleCourrier">Modèle de courrier officiel prérempli</label>
+            <select id="modeleCourrier" onchange="applyLetterPreset()">
+              <option value="convocation">
+                1. Convocation / Avis officiel de tournage (dates, heures, lieu, rôle)
+              </option>
+              <option value="autorisation">
+                2. Demande d'autorisation de tournage / Accès à un lieu
+              </option>
+              <option value="parents">
+                3. Note d'information aux parents / représentant légal (mineur)
+              </option>
+              <option value="note_equipe">
+                4. Note d'information officielle équipe / partenaires
+              </option>
+            </select>
+          </div>
+
+          <div class="field info-only hidden full-width">
+            <label for="objetCourrier">Objet du courrier</label>
+            <input id="objetCourrier" type="text" />
+          </div>
+
+          <div class="field info-only hidden full-width">
+            <label for="messagePerso">Informations complémentaires / Consignes (optionnel)</label>
+            <textarea id="messagePerso" placeholder="Ex. : Tenue sombre demandée, rendez-vous à l'entrée..."></textarea>
+          </div>
+
+          <!-- CinéPass -->
+          <div class="field pass-only hidden">
+            <label for="passZone">Accès / Zone sur le badge</label>
+            <select id="passZone">
+              <option value="CAST / ACTEUR">CAST / ACTEUR</option>
+              <option value="PLATEAU">PLATEAU</option>
+              <option value="RÉGIE">RÉGIE</option>
+              <option value="CAMÉRA / IMAGE">CAMÉRA / IMAGE</option>
+              <option value="ÉQUIPE TECH">ÉQUIPE TECH</option>
+              <option value="ALL ACCESS">ALL ACCESS</option>
+            </select>
+          </div>
+
+          <div class="field pass-only hidden">
+            <label for="passCode">Numéro de badge</label>
+            <input id="passCode" type="text" value="PASS-001" />
+          </div>
+
+          <!-- CinéCall -->
+          <div class="field call-only hidden">
+            <label for="callDate">Date de la journée de tournage</label>
+            <input id="callDate" type="text" placeholder="Ex. : Samedi 12 décembre 2026" />
+          </div>
+
+          <div class="field call-only hidden">
+            <label for="callHeureGen">Heure d'appel général</label>
+            <input id="callHeureGen" type="text" value="08h30" />
+          </div>
+
+          <div class="field call-only hidden">
+            <label for="callLieu">Lieu principal du jour</label>
+            <input id="callLieu" type="text" placeholder="Ex. : Port-Louis / Lorient" />
+          </div>
+
+          <div class="field call-only hidden">
+            <label for="callRepli">Lieu de repli / Contact régie</label>
+            <input id="callRepli" type="text" placeholder="Ex. : Repli intérieur + téléphone" />
+          </div>
+
+          <div class="field call-only hidden">
+            <label for="callPersonne">Personne convoquée (à ajouter)</label>
+            <input id="callPersonne" type="text" placeholder="Prénom NOM" />
+          </div>
+
+          <div class="field call-only hidden">
+            <label for="callRole">Rôle / Poste</label>
+            <input id="callRole" type="text" placeholder="Ex. : Acteur principal / Caméraman" />
+          </div>
+
+          <div class="field call-only hidden">
+            <label for="callHeurePers">Heure d'arrivée</label>
+            <input id="callHeurePers" type="text" value="08h30" />
+          </div>
+
+          <div class="field call-only hidden">
+            <label for="callTenue">Tenue / Note</label>
+            <input id="callTenue" type="text" placeholder="Ex. : Veste sombre" />
+          </div>
+
+          <div class="field call-only hidden full-width">
+            <label for="callConsignes">Consignes générales &amp; sécurité du jour</label>
+            <textarea id="callConsignes" placeholder="Ex. : Briefing général à 8h45, respect des zones..."></textarea>
+          </div>
+
+          <!-- CinéLieux -->
+          <div class="field lieux-only hidden">
+            <label for="locNom">Nom du lieu / décor</label>
+            <input id="locNom" type="text" placeholder="Ex. : Salle / Façade / Café" />
+          </div>
+
+          <div class="field lieux-only hidden">
+            <label for="locAdresse">Adresse exacte du lieu</label>
+            <input id="locAdresse" type="text" placeholder="Rue, code postal, ville" />
+          </div>
+
+          <div class="field lieux-only hidden">
+            <label for="locProprio">Propriétaire / Gestionnaire / Contact</label>
+            <input id="locProprio" type="text" placeholder="Nom ou organisme + téléphone" />
+          </div>
+
+          <div class="field lieux-only hidden">
+            <label for="locCreneaux">Dates &amp; créneaux horaires autorisés</label>
+            <input id="locCreneaux" type="text" placeholder="Ex. : 12/12 de 8h à 18h" />
+          </div>
+
+          <div class="field lieux-only hidden full-width">
+            <label for="locZones">Zones autorisées &amp; conditions d'accès</label>
+            <textarea id="locZones" placeholder="Ex. : Accès salle et cour, stationnement, remise en état..."></textarea>
+          </div>
+
+          <!-- CinéMatos -->
+          <div class="field matos-only hidden">
+            <label for="matosItem">Équipement / Accessoire</label>
+            <input id="matosItem" type="text" placeholder="Ex. : Caméra, stabilisateur, micro..." />
+          </div>
+
+          <div class="field matos-only hidden">
+            <label for="matosQte">Quantité</label>
+            <input id="matosQte" type="text" value="1" />
+          </div>
+
+          <div class="field matos-only hidden">
+            <label for="matosEtat">État / Mouvement</label>
+            <select id="matosEtat">
+              <option value="Sorti plateau (OK)">Sorti plateau (OK)</option>
+              <option value="Retourné complet (OK)">Retourné complet (OK)</option>
+              <option value="À vérifier / recharger">À vérifier / recharger</option>
+            </select>
+          </div>
+
+          <div class="field matos-only hidden">
+            <label for="matosRemarque">Responsable / Remarque</label>
+            <input id="matosRemarque" type="text" placeholder="Ex. : Batterie pleine, sac n°2" />
           </div>
         </div>
-      </article>
 
-      <!-- ==================== 2. ATTESTATION (CINÉATTEST) ==================== -->
-      <article id="viewAttest" class="doc-attest hidden">
-        <div>
-          <div class="cert-top">
-            <span class="cert-badge">Document officiel de tournage</span>
-            <span class="cert-prod" id="aProdTop">LA PRODUCTION</span>
+        <div id="passQueueBox" class="hidden" style="margin-top: 16px;">
+          <label style="display:block; font-size:11.5px; font-weight:700; text-transform:uppercase; color:#cbd5e1; margin-bottom:6px;">
+            Planche multi-cartes (regrouper plusieurs cartes CB sur une feuille A4)
+          </label>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button class="btn btn-green" type="button" onclick="ajouterCartePlanche()">
+              + Ajouter cette carte à la planche
+            </button>
+            <button class="btn btn-ghost" type="button" onclick="viderPlanche()">
+              Vider la planche
+            </button>
           </div>
-
-          <div class="cert-title">
-            <h2>Attestation de participation</h2>
-            <div class="cert-subtitle">Cinéma • Court métrage &amp; Production audiovisuelle</div>
-          </div>
-
-          <div class="cert-person">
-            <div class="intro">Il est attesté que</div>
-            <div class="fullname" id="aNomPrenom">Prénom NOM</div>
-            <div class="birth hidden" id="aNaissance"></div>
-          </div>
-
-          <p class="cert-body">
-            a effectivement participé au tournage
-            <strong id="aRole">en qualité d'Acteur / Comédien</strong>
-            pour le projet audiovisuel suivant :
-          </p>
-
-          <div class="cert-project">
-            <div class="proj-name" id="aProjet">« NOM DU PROJET »</div>
-            <div class="proj-dates" id="aDates">Tournage effectué : À renseigner</div>
-          </div>
+          <div id="queueList" class="queue-bar"></div>
         </div>
 
-        <div>
-          <div class="cert-issued">
-            Fait à <strong id="aLieu">Lorient</strong>, le <strong id="aDate"></strong>.
-          </div>
-
-          <div class="cert-sigs">
-            <div class="sig-box">
-              <div class="role">Réalisation / Direction</div>
-              <div class="signer">Nathan CARER</div>
-              <div class="hint">Signature</div>
-            </div>
-            <div class="sig-box">
-              <div class="role">La Production</div>
-              <div class="signer" id="aProdSig">La Production</div>
-              <div class="hint">Cachet &amp; Signature</div>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <!-- ==================== 3. COURRIER OFFICIEL (CINÉINFO) ==================== -->
-      <article id="viewInfo" class="doc-letter hidden">
-        <div>
-          <div class="letter-banner">
-            <span class="brand-pill">CinéInfo • Courrier officiel</span>
-            <div class="ref-info">
-              <strong id="lProdTop">La Production</strong><br />
-              Réalisation : Nathan CARER
-            </div>
-          </div>
-
-          <div class="letter-addresses">
-            <div class="sender-box">
-              <strong>Expéditeur :</strong><br />
-              Nathan CARER — Réalisation / Direction<br />
-              Production : <span id="lProdExp">La Production</span><br />
-              Lieu d'émission : <span id="lLieuExp">Lorient</span>
-            </div>
-
-            <div class="recipient-box">
-              <strong>À l'attention de :</strong><br />
-              <span id="lDestNom">Prénom NOM / Destinataire</span><br />
-              <span id="lDestAdresse" style="color:#475569; font-size:9.3pt;"></span>
-            </div>
-          </div>
-
-          <div class="letter-date-place">
-            Fait à <strong id="lLieu">Lorient</strong>, le <strong id="lDate"></strong>.
-          </div>
-
-          <div class="letter-subject">
-            <strong>Objet :</strong> <span id="lObjet">Convocation officielle de tournage</span>
-          </div>
-
-          <div class="letter-recap">
-            <div><strong>Projet :</strong> <span id="lProjet">À renseigner</span></div>
-            <div><strong>Poste / Fonction :</strong> <span id="lPoste">Acteur / Comédien</span></div>
-            <div style="grid-column: 1 / -1;">
-              <strong>Dates, horaires et lieux :</strong> <span id="lDates">À préciser</span>
-            </div>
-          </div>
-
-          <div class="letter-body" id="lCorps"></div>
+        <div id="callAddBox" class="hidden" style="margin-top: 14px;">
+          <button class="btn btn-green" type="button" onclick="ajouterLigneCall()">
+            + Ajouter cette personne à la feuille de service
+          </button>
+          <button class="btn btn-ghost" type="button" onclick="reinitialiserCallListe()">
+            Réinitialiser la liste d'appel
+          </button>
         </div>
 
-        <div class="letter-sign">
-          <div class="note-box">
-            Document officiel d'information établi pour l'organisation du tournage du projet
-            <strong id="lProjetFoot">« À renseigner »</strong>.
-          </div>
-
-          <div class="sig-zone">
-            <strong>Nathan CARER</strong><br />
-            <span style="font-size:9pt; color:#475569;">Réalisation — <span id="lProdSig">La Production</span></span>
-            <div class="sig-space">Signature &amp; cachet</div>
-          </div>
+        <div id="matosAddBox" class="hidden" style="margin-top: 14px;">
+          <button class="btn btn-green" type="button" onclick="ajouterLigneMatos()">
+            + Ajouter cet équipement à la fiche matos
+          </button>
+          <button class="btn btn-ghost" type="button" onclick="reinitialiserMatosListe()">
+            Réinitialiser la liste matos
+          </button>
         </div>
-      </article>
 
-      <!-- ==================== 4. PLANCHE BADGES CB (CINÉPASS) ==================== -->
-      <section id="viewPass" class="pass-sheet-wrap hidden">
-        <div id="passSheet" class="pass-sheet"></div>
+        <div class="actions">
+          <button class="btn btn-gold" type="button" onclick="imprimerDocument()">
+            Imprimer / Enregistrer en PDF
+          </button>
+          <button class="btn btn-blue" type="button" onclick="nouvellePersonne()">
+            Nouvelle fiche (garder le projet)
+          </button>
+          <button class="btn btn-ghost" type="button" onclick="toutEffacer()">
+            Tout effacer
+          </button>
+        </div>
       </section>
 
-      <!-- ==================== 5. FEUILLE DE SERVICE (CINÉCALL) ==================== -->
-      <article id="viewCall" class="doc-call hidden">
-        <div class="call-header">
+      <div class="preview-label">
+        <span id="previewInfo">Aperçu en direct — Contrat pleine page A4 Portrait</span>
+        <span>Astuce : choisis « Enregistrer au format PDF » dans le menu d'impression</span>
+      </div>
+
+      <div class="preview-scroll">
+        <!-- 1. CONTRAT (CINÉACTE) -->
+        <article id="viewContrat" class="doc-contract">
           <div>
-            <h2>CinéCall • Feuille de service</h2>
-            <div class="sub">Projet : <strong id="callOutProjet">À renseigner</strong> • Réalisation : Nathan CARER</div>
-          </div>
-          <div style="text-align:right; font-size:9.5pt;">
-            <div><strong>Date :</strong> <span id="callOutDate">À préciser</span></div>
-            <div><strong>Appel général :</strong> <span id="callOutHeure">08h30</span></div>
-          </div>
-        </div>
-
-        <div class="call-grid">
-          <div class="call-box">
-            <strong>Lieu principal de tournage</strong>
-            <span id="callOutLieu">À renseigner</span>
-          </div>
-          <div class="call-box">
-            <strong>Repli / Contact régie</strong>
-            <span id="callOutRepli">À renseigner</span>
-          </div>
-          <div class="call-box">
-            <strong>Production</strong>
-            <span id="callOutProd">La Production</span>
-          </div>
-          <div class="call-box">
-            <strong>Émis à</strong>
-            <span id="callOutFait">Lorient</span>
-          </div>
-        </div>
-
-        <table class="call-table">
-          <thead>
-            <tr>
-              <th>Arrivée</th>
-              <th>Personne</th>
-              <th>Poste / Rôle</th>
-              <th>Tenue / Note</th>
-            </tr>
-          </thead>
-          <tbody id="callTbody"></tbody>
-        </table>
-
-        <div class="call-notes">
-          <strong>Consignes &amp; sécurité du jour :</strong><br />
-          <span id="callOutConsignes">Respect des horaires, consignes de sécurité sur le plateau et discrétion autour du tournage.</span>
-        </div>
-
-        <div style="display:flex; justify-content:space-between; font-size:9pt; color:#475569; margin-top:14px;">
-          <span>Document édité par <strong>Nathan CARER</strong></span>
-          <span>Fait à <strong id="callOutLieuBas">Lorient</strong>, le <strong id="callOutDateBas"></strong></span>
-        </div>
-      </article>
-
-      <!-- ==================== 6. FICHE & AUTORISATION LIEU (CINÉLIEUX) ==================== -->
-      <article id="viewLieux" class="doc-location hidden">
-        <div>
-          <div class="loc-banner">
-            <span class="badge">CinéLieux • Fiche &amp; Autorisation de lieu</span>
-            <strong id="locOutProd" style="color:#0f2342; font-size:10pt;">LA PRODUCTION</strong>
-          </div>
-
-          <h2>Autorisation &amp; fiche d'accueil de tournage</h2>
-
-          <div class="loc-card">
-            <p><strong>Projet audiovisuel :</strong> <span id="locOutProjet">À renseigner</span></p>
-            <p><strong>Lieu / Décor :</strong> <span id="locOutNom">À renseigner</span></p>
-            <p><strong>Adresse :</strong> <span id="locOutAdresse">À renseigner</span></p>
-            <p><strong>Dates &amp; créneaux horaires :</strong> <span id="locOutCreneaux">À préciser</span></p>
-            <p><strong>Propriétaire / Gestionnaire :</strong> <span id="locOutProprio">À renseigner</span></p>
-          </div>
-
-          <h3 style="font-size:10.5pt; text-transform:uppercase; color:#0f2342; border-bottom:1px solid #e2e8f0; padding-bottom:4px;">
-            Conditions d'utilisation des lieux
-          </h3>
-          <p id="locOutZones">
-            L'équipe de tournage s'engage à respecter les zones autorisées, les horaires convenus,
-            la sécurité des personnes et la remise en état des lieux à l'issue des prises de vues.
-          </p>
-        </div>
-
-        <div>
-          <p style="margin-bottom:12px;">
-            Fait à <strong id="locOutFait">Lorient</strong>, le <strong id="locOutDate"></strong>.
-          </p>
-          <div class="loc-sigs">
-            <div class="loc-sig-box">
-              <strong style="color:#0f2342;">Pour la réalisation / production</strong><br />
-              <span style="font-size:9pt; color:#475569;">Nathan CARER</span>
-              <div style="margin-top:26px; font-size:8.5pt; color:#64748b; font-style:italic;">Signature :</div>
+            <div class="contract-top">
+              <span class="tag">CinéActe • Contrat de tournage</span>
+              <span class="prod-label" id="cProdTop">PROJET INDÉPENDANT — NATHAN CARER</span>
             </div>
-            <div class="loc-sig-box">
-              <strong style="color:#0f2342;">Le propriétaire / gestionnaire du lieu</strong><br />
-              <span id="locOutProprioSig" style="font-size:9pt; color:#475569;"></span>
-              <div style="margin-top:26px; font-size:8.5pt; color:#64748b; font-style:italic;">Signature (« Lu et approuvé ») :</div>
+
+            <h1>Contrat de participation au tournage</h1>
+
+            <div class="contract-meta">
+              <p><strong>Projet audiovisuel :</strong> <span id="cProjet">À renseigner</span></p>
+              <p><strong>Poste / Fonction :</strong> <span id="cPoste">Acteur / Comédien</span></p>
+              <p><strong>Dates, heures et lieux :</strong> <span id="cDates">À définir selon planning de tournage</span></p>
+            </div>
+
+            <h3>1. Identité du participant</h3>
+            <p><strong>Nom et prénom :</strong> <span id="cNomPrenom">NOM Prénom</span></p>
+            <p><strong>Date de naissance :</strong> <span id="cNaissance">Non renseignée</span></p>
+            <p><strong>Adresse :</strong> <span id="cAdresse">Non renseignée</span></p>
+            <p><strong>Contact :</strong> <span id="cContact">Non renseigné</span></p>
+            <p id="cRepRow" class="hidden">
+              <strong>Représentant légal :</strong> <span id="cRepresentant"></span>
+            </p>
+
+            <h3>2. Missions et engagements</h3>
+            <p id="cMission"></p>
+            <p>
+              Le participant s'engage à respecter les horaires convenus, les consignes de sécurité
+              sur le plateau ainsi que la confidentialité autour du scénario et des images avant leur
+              diffusion officielle.
+            </p>
+
+            <h3>3. Cadre et autorisation de droit à l'image</h3>
+            <p><strong>Cadre :</strong> <span id="cCadre"></span>.</p>
+            <p id="cDroits"></p>
+          </div>
+
+          <div class="contract-footer-block">
+            <p style="margin-bottom: 8px;">
+              Fait à <strong id="cLieu">Lorient</strong>, le <strong id="cDate"></strong>,
+              en deux exemplaires originaux.
+            </p>
+
+            <div class="contract-sigs">
+              <div class="contract-sig-box">
+                <strong>Pour la réalisation / projet</strong><br />
+                <span class="sub">Nathan CARER — <span id="cProdSig">Projet indépendant — Nathan CARER</span></span>
+                <div class="mention">Signature :</div>
+              </div>
+
+              <div class="contract-sig-box">
+                <strong>Le participant</strong><br />
+                <span class="sub" id="cParticipantSig">Prénom NOM</span>
+                <div class="mention">Signature (« Lu et approuvé ») :</div>
+              </div>
+
+              <div id="cLegalSigBox" class="contract-sig-box hidden">
+                <strong>Représentant légal</strong><br />
+                <span class="sub" id="cLegalSigName">Parent / Tuteur</span>
+                <div class="mention">Signature du représentant légal :</div>
+              </div>
             </div>
           </div>
-        </div>
-      </article>
+        </article>
 
-      <!-- ==================== 7. SORTIE & RETOUR MATÉRIEL (CINÉMATOS) ==================== -->
-      <article id="viewMatos" class="doc-gear hidden">
-        <div>
-          <div class="loc-banner">
-            <span class="badge">CinéMatos • Suivi sortie &amp; retour</span>
-            <strong id="matosOutProd" style="color:#0f2342; font-size:10pt;">LA PRODUCTION</strong>
+        <!-- 2. ATTESTATION (CINÉATTEST) -->
+        <article id="viewAttest" class="doc-attest hidden">
+          <div>
+            <div class="cert-top">
+              <span class="cert-badge">Document officiel de tournage</span>
+              <span class="cert-prod" id="aProdTop">PROJET INDÉPENDANT — NATHAN CARER</span>
+            </div>
+
+            <div class="cert-title">
+              <h2>Attestation de participation</h2>
+              <div class="cert-subtitle">Cinéma • Court métrage &amp; Projet audiovisuel</div>
+            </div>
+
+            <div class="cert-person">
+              <div class="intro">Il est attesté que</div>
+              <div class="fullname" id="aNomPrenom">Prénom NOM</div>
+              <div class="birth hidden" id="aNaissance"></div>
+            </div>
+
+            <p class="cert-body">
+              a effectivement participé au tournage
+              <strong id="aRole">en qualité d'Acteur / Comédien</strong>
+              pour le projet audiovisuel suivant :
+            </p>
+
+            <div class="cert-project">
+              <div class="proj-name" id="aProjet">« NOM DU PROJET »</div>
+              <div class="proj-dates" id="aDates">Tournage effectué : À renseigner</div>
+            </div>
           </div>
 
-          <h2>Fiche de contrôle matériel de tournage</h2>
+          <div>
+            <div class="cert-issued">
+              Fait à <strong id="aLieu">Lorient</strong>, le <strong id="aDate"></strong>.
+            </div>
+
+            <div class="cert-sigs">
+              <div class="sig-box">
+                <div class="role">Réalisation / Direction</div>
+                <div class="signer">Nathan CARER</div>
+                <div class="hint">Signature</div>
+              </div>
+              <div class="sig-box">
+                <div class="role">Cadre du projet</div>
+                <div class="signer" id="aProdSig">Projet indépendant — Nathan CARER</div>
+                <div class="hint">Cachet &amp; Signature</div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. COURRIER OFFICIEL (CINÉINFO) -->
+        <article id="viewInfo" class="doc-letter hidden">
+          <div>
+            <div class="letter-banner">
+              <span class="brand-pill">CinéInfo • Courrier officiel</span>
+              <div class="ref-info">
+                <strong id="lProdTop">Projet indépendant — Nathan CARER</strong><br />
+                Réalisation : Nathan CARER
+              </div>
+            </div>
+
+            <div class="letter-addresses">
+              <div class="sender-box">
+                <strong>Expéditeur :</strong><br />
+                Nathan CARER — Réalisation / Direction<br />
+                Cadre : <span id="lProdExp">Projet indépendant — Nathan CARER</span><br />
+                Lieu d'émission : <span id="lLieuExp">Lorient</span>
+              </div>
+
+              <div class="recipient-box">
+                <strong>À l'attention de :</strong><br />
+                <span id="lDestNom">Prénom NOM / Destinataire</span><br />
+                <span id="lDestAdresse" style="color:#475569; font-size:9.3pt;"></span>
+              </div>
+            </div>
+
+            <div class="letter-date-place">
+              Fait à <strong id="lLieu">Lorient</strong>, le <strong id="lDate"></strong>.
+            </div>
+
+            <div class="letter-subject">
+              <strong>Objet :</strong> <span id="lObjet">Convocation officielle de tournage</span>
+            </div>
+
+            <div class="letter-recap">
+              <div><strong>Projet :</strong> <span id="lProjet">À renseigner</span></div>
+              <div><strong>Poste / Fonction :</strong> <span id="lPoste">Acteur / Comédien</span></div>
+              <div style="grid-column: 1 / -1;">
+                <strong>Dates, horaires et lieux :</strong> <span id="lDates">À préciser</span>
+              </div>
+            </div>
+
+            <div class="letter-body" id="lCorps"></div>
+          </div>
+
+          <div class="letter-sign">
+            <div class="note-box">
+              Document officiel d'information établi pour l'organisation du tournage du projet
+              <strong id="lProjetFoot">« À renseigner »</strong>.
+            </div>
+
+            <div class="sig-zone">
+              <strong>Nathan CARER</strong><br />
+              <span style="font-size:9pt; color:#475569;">Réalisation — <span id="lProdSig">Projet indépendant — Nathan CARER</span></span>
+              <div class="sig-space">Signature</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. PLANCHE BADGES CB (CINÉPASS) -->
+        <section id="viewPass" class="pass-sheet-wrap hidden">
+          <div id="passSheet" class="pass-sheet"></div>
+        </section>
+
+        <!-- 5. FEUILLE DE SERVICE (CINÉCALL) -->
+        <article id="viewCall" class="doc-call hidden">
+          <div class="call-header">
+            <div>
+              <h2>CinéCall • Feuille de service</h2>
+              <div class="sub">Projet : <strong id="callOutProjet">À renseigner</strong> • Réalisation : Nathan CARER</div>
+            </div>
+            <div style="text-align:right; font-size:9.5pt;">
+              <div><strong>Date :</strong> <span id="callOutDate">À préciser</span></div>
+              <div><strong>Appel général :</strong> <span id="callOutHeure">08h30</span></div>
+            </div>
+          </div>
 
           <div class="call-grid">
             <div class="call-box">
-              <strong>Projet</strong>
-              <span id="matosOutProjet">À renseigner</span>
+              <strong>Lieu principal de tournage</strong>
+              <span id="callOutLieu">À renseigner</span>
             </div>
             <div class="call-box">
-              <strong>Responsable tournage</strong>
-              <span>Nathan CARER</span>
+              <strong>Repli / Contact régie</strong>
+              <span id="callOutRepli">À renseigner</span>
+            </div>
+            <div class="call-box">
+              <strong>Cadre / Projet</strong>
+              <span id="callOutProd">Projet indépendant — Nathan CARER</span>
+            </div>
+            <div class="call-box">
+              <strong>Émis à</strong>
+              <span id="callOutFait">Lorient</span>
             </div>
           </div>
 
           <table class="call-table">
             <thead>
               <tr>
-                <th>Équipement</th>
-                <th>Qté</th>
-                <th>Statut</th>
-                <th>Remarque</th>
+                <th>Arrivée</th>
+                <th>Personne</th>
+                <th>Poste / Rôle</th>
+                <th>Tenue / Note</th>
               </tr>
             </thead>
-            <tbody id="matosTbody"></tbody>
+            <tbody id="callTbody"></tbody>
           </table>
-        </div>
 
-        <div style="display:flex; justify-content:space-between; font-size:9.2pt; color:#475569; border-top:1px solid #cbd5e1; padding-top:10px;">
-          <span>Contrôle réalisé à <strong id="matosOutLieu">Lorient</strong>, le <strong id="matosOutDate"></strong></span>
-          <span>Visa : <strong>Nathan CARER</strong></span>
-        </div>
-      </article>
-    </div>
+          <div class="call-notes">
+            <strong>Consignes &amp; sécurité du jour :</strong><br />
+            <span id="callOutConsignes">Respect des horaires, consignes de sécurité sur le plateau et discrétion autour du tournage.</span>
+          </div>
 
-    <p class="footer-note">
-      Suite Ciné Studio (CinéActe • CinéAttest • CinéInfo • CinéPass • CinéCall • CinéLieux • CinéMatos).
-    </p>
-  </main>
+          <div style="display:flex; justify-content:space-between; font-size:9pt; color:#475569; margin-top:14px;">
+            <span>Document édité par <strong>Nathan CARER</strong></span>
+            <span>Fait à <strong id="callOutLieuBas">Lorient</strong>, le <strong id="callOutDateBas"></strong></span>
+          </div>
+        </article>
+
+        <!-- 6. FICHE & AUTORISATION LIEU (CINÉLIEUX) -->
+        <article id="viewLieux" class="doc-location hidden">
+          <div>
+            <div class="loc-banner">
+              <span class="badge">CinéLieux • Fiche &amp; Autorisation de lieu</span>
+              <strong id="locOutProd" style="color:#0f2342; font-size:9.5pt;">PROJET INDÉPENDANT — NATHAN CARER</strong>
+            </div>
+
+            <h2>Autorisation &amp; fiche d'accueil de tournage</h2>
+
+            <div class="loc-card">
+              <p><strong>Projet audiovisuel :</strong> <span id="locOutProjet">À renseigner</span></p>
+              <p><strong>Lieu / Décor :</strong> <span id="locOutNom">À renseigner</span></p>
+              <p><strong>Adresse :</strong> <span id="locOutAdresse">À renseigner</span></p>
+              <p><strong>Dates &amp; créneaux horaires :</strong> <span id="locOutCreneaux">À préciser</span></p>
+              <p><strong>Propriétaire / Gestionnaire :</strong> <span id="locOutProprio">À renseigner</span></p>
+            </div>
+
+            <h3 style="font-size:10.5pt; text-transform:uppercase; color:#0f2342; border-bottom:1px solid #e2e8f0; padding-bottom:4px;">
+              Conditions d'utilisation des lieux
+            </h3>
+            <p id="locOutZones">
+              L'équipe de tournage s'engage à respecter les zones autorisées, les horaires convenus,
+              la sécurité des personnes et la remise en état des lieux à l'issue des prises de vues.
+            </p>
+          </div>
+
+          <div>
+            <p style="margin-bottom:12px;">
+              Fait à <strong id="locOutFait">Lorient</strong>, le <strong id="locOutDate"></strong>.
+            </p>
+            <div class="loc-sigs">
+              <div class="loc-sig-box">
+                <strong style="color:#0f2342;">Pour la réalisation / projet</strong><br />
+                <span style="font-size:9pt; color:#475569;">Nathan CARER</span>
+                <div style="margin-top:26px; font-size:8.5pt; color:#64748b; font-style:italic;">Signature :</div>
+              </div>
+              <div class="loc-sig-box">
+                <strong style="color:#0f2342;">Le propriétaire / gestionnaire du lieu</strong><br />
+                <span id="locOutProprioSig" style="font-size:9pt; color:#475569;"></span>
+                <div style="margin-top:26px; font-size:8.5pt; color:#64748b; font-style:italic;">Signature (« Lu et approuvé ») :</div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 7. SORTIE & RETOUR MATÉRIEL (CINÉMATOS) -->
+        <article id="viewMatos" class="doc-gear hidden">
+          <div>
+            <div class="loc-banner">
+              <span class="badge">CinéMatos • Suivi sortie &amp; retour</span>
+              <strong id="matosOutProd" style="color:#0f2342; font-size:9.5pt;">PROJET INDÉPENDANT — NATHAN CARER</strong>
+            </div>
+
+            <h2>Fiche de contrôle matériel de tournage</h2>
+
+            <div class="call-grid">
+              <div class="call-box">
+                <strong>Projet</strong>
+                <span id="matosOutProjet">À renseigner</span>
+              </div>
+              <div class="call-box">
+                <strong>Responsable tournage</strong>
+                <span>Nathan CARER</span>
+              </div>
+            </div>
+
+            <table class="call-table">
+              <thead>
+                <tr>
+                  <th>Équipement</th>
+                  <th>Qté</th>
+                  <th>Statut</th>
+                  <th>Remarque</th>
+                </tr>
+              </thead>
+              <tbody id="matosTbody"></tbody>
+            </table>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; font-size:9.2pt; color:#475569; border-top:1px solid #cbd5e1; padding-top:10px;">
+            <span>Contrôle réalisé à <strong id="matosOutLieu">Lorient</strong>, le <strong id="matosOutDate"></strong></span>
+            <span>Visa : <strong>Nathan CARER</strong></span>
+          </div>
+        </article>
+      </div>
+
+      <p class="footer-note">
+        CinéActe Studio — Réalisation : Nathan CARER • Contrats, attestations, courriers, badges &amp; organisation.
+      </p>
+    </main>
+  </div>
 
   <script>
+    const STUDIO_PASS = "Cineact2026PassWord01";
+    const AUTH_KEY = "cineacte_studio_unlocked_2026";
+
+    function verifierMotDePasse(event) {
+      event.preventDefault();
+      const input = document.getElementById("passInput");
+      const err = document.getElementById("lockError");
+      if (input.value === STUDIO_PASS) {
+        err.classList.add("hidden");
+        if (document.getElementById("rememberDevice").checked) {
+          try {
+            localStorage.setItem(AUTH_KEY, "1");
+          } catch (e) {}
+        }
+        deverrouillerUI();
+      } else {
+        err.classList.remove("hidden");
+        input.focus();
+      }
+    }
+
+    function deverrouillerUI() {
+      document.getElementById("lockScreen").classList.add("hidden");
+      document.getElementById("appContent").classList.remove("hidden");
+      updateDocuments();
+    }
+
+    function verrouillerSession() {
+      try {
+        localStorage.removeItem(AUTH_KEY);
+      } catch (e) {}
+      document.getElementById("passInput").value = "";
+      document.getElementById("lockError").classList.add("hidden");
+      document.getElementById("appContent").classList.add("hidden");
+      document.getElementById("lockScreen").classList.remove("hidden");
+    }
+
     const ROLES = {
       acteur: {
         titreContrat: "Acteur / Comédien",
@@ -2041,6 +2227,7 @@
       });
 
       const showCorePerson = ["contrat", "attest", "info", "pass"].includes(mode);
+      document.querySelector(".core-person-subtitle").classList.toggle("hidden", !showCorePerson);
       document.querySelectorAll(".core-person-field").forEach((el) => {
         el.classList.toggle("hidden", !showCorePerson);
       });
@@ -2107,7 +2294,7 @@
           </p>
           <p>
             La mission concernée porte notamment sur le poste / rôle de ${pPoste}, sous la responsabilité
-            de <strong>Nathan CARER</strong> et de <strong>${escapeHtml(ctx.production)}</strong>.
+            de <strong>Nathan CARER</strong> (${escapeHtml(ctx.production)}).
           </p>
           <p>
             Nous nous engageons à respecter les lieux, les horaires convenus, la sécurité des personnes et
@@ -2130,7 +2317,7 @@
           </p>
           <p>
             Le tournage est prévu aux dates, horaires et lieux suivants : ${pDates}. L'activité se déroule
-            sous la direction de <strong>Nathan CARER</strong> pour le compte de <strong>${escapeHtml(ctx.production)}</strong>.
+            sous la direction de <strong>Nathan CARER</strong> (${escapeHtml(ctx.production)}).
           </p>
           <p>
             Toutes les dispositions d'organisation, de ponctualité et de sécurité sur le plateau seront
@@ -2173,8 +2360,7 @@
           prévoir d'arriver en avance afin de faciliter l'accueil, le briefing et la mise en place.
         </p>
         <p>
-          En cas d'imprévu ou de modification d'horaire, merci d'en informer la réalisation /
-          la production dans les meilleurs délais.
+          En cas d'imprévu ou de modification d'horaire, merci d'en informer la réalisation dans les meilleurs délais.
         </p>
         ${extra}
         <p>
@@ -2190,7 +2376,7 @@
       const precision = document.getElementById("precision").value.trim();
       const prenom = document.getElementById("prenom").value.trim();
       const nom = document.getElementById("nom").value.trim().toUpperCase();
-      const production = document.getElementById("production").value.trim() || "La Production";
+      const production = document.getElementById("production").value.trim() || "Projet indépendant";
       const datesLieux = document.getElementById("datesLieux").value.trim() || "Tournage en cours";
       const zone = document.getElementById("passZone").value;
       const code = document.getElementById("passCode").value.trim() || "PASS-001";
@@ -2363,7 +2549,7 @@
       const isMinor = document.getElementById("isMinor").checked;
       const representant = document.getElementById("representant").value.trim();
       const cadre = document.getElementById("cadre").value;
-      const production = document.getElementById("production").value.trim() || "La Production";
+      const production = document.getElementById("production").value.trim() || "Projet indépendant — Nathan CARER";
       const lieuFait = document.getElementById("lieuFait").value.trim() || "Lorient";
       const dateFait = document.getElementById("dateFait").value.trim() || formatToday();
       const modeleCourrier = document.getElementById("modeleCourrier").value;
@@ -2606,7 +2792,17 @@
       });
 
       switchMode("contrat");
-      updateDocuments();
+
+      let alreadyUnlocked = false;
+      try {
+        alreadyUnlocked = localStorage.getItem(AUTH_KEY) === "1";
+      } catch (e) {}
+
+      if (alreadyUnlocked) {
+        deverrouillerUI();
+      } else {
+        updateDocuments();
+      }
     })();
   </script>
 </body>
