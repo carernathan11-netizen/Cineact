@@ -172,7 +172,6 @@
       width: 100%;
     }
 
-    /* Barre latérale type logiciel pro sur PC */
     .pro-sidebar {
       width: var(--sidebar-w);
       flex-shrink: 0;
@@ -321,7 +320,6 @@
       color: var(--gold-bright);
     }
 
-    /* Zone principale à droite de la sidebar sur PC */
     .pro-main-wrap {
       flex: 1;
       margin-left: var(--sidebar-w);
@@ -330,7 +328,6 @@
       flex-direction: column;
     }
 
-    /* Barre supérieure compacte (visible surtout mobile / rappel contexte) */
     .mobile-topbar {
       display: none;
       position: sticky;
@@ -385,7 +382,6 @@
       cursor: pointer;
     }
 
-    /* Bandeau d'accès rapide mobile horizontal */
     .mobile-quick-strip {
       display: none;
       background: rgba(8, 12, 22, 0.95);
@@ -1271,6 +1267,7 @@
 
     .letter-body p {
       margin: 7px 0;
+      text-align: justify;
     }
 
     .letter-sign {
@@ -2818,6 +2815,13 @@
         .replace(/"/g, "&quot;");
     }
 
+    function cleanSentence(str) {
+      return String(str || "")
+        .trim()
+        .replace(/\s+/g, " ")
+        .replace(/[.!?]+$/g, "");
+    }
+
     function loadProjectsFromStorage() {
       try {
         const raw = localStorage.getItem(PROJECTS_STORAGE_KEY);
@@ -3001,37 +3005,81 @@
         `Projet « ${proj.nom} » supprimé.`;
     }
 
+    function formatFormatLabel(fmt) {
+      const map = {
+        "Court métrage": "un court métrage",
+        "Film (Long métrage)": "un film (long métrage)",
+        "Moyen métrage": "un moyen métrage",
+        "Dessin animé": "un dessin animé",
+        "Série / Pilote": "une série / un pilote",
+        "Clip / Documentaire": "un clip / documentaire"
+      };
+      return map[fmt] || `un projet de type ${fmt.toLowerCase()}`;
+    }
+
     function buildProjectOfficialLetterParagraphs(ctx) {
-      const titre = `« ${escapeHtml(ctx.projet)} »`;
-      const fmt = `<strong>${escapeHtml(ctx.format)}</strong>`;
-      const prod = `<strong>${escapeHtml(ctx.production)}</strong>`;
-      const lieu = `<strong>${escapeHtml(ctx.lieuFait)}</strong>`;
-      const dates = `<strong>${escapeHtml(ctx.datesLieux)}</strong>`;
-      const duree = `<strong>${escapeHtml(ctx.dureeEstimee)}</strong>`;
-      const dest = `<strong>${escapeHtml(ctx.destinataire)}</strong>`;
-      const syn = ctx.synopsis ? escapeHtml(ctx.synopsis) : "";
+      const rawTitre = (ctx.projet || "").trim();
+      const titre = rawTitre ? `«&nbsp;${escapeHtml(rawTitre)}&nbsp;»` : "ce projet";
+      const fmtRaw = (ctx.format || "Court métrage").trim();
+      const fmtArticle = escapeHtml(formatFormatLabel(fmtRaw));
+      const prod = escapeHtml((ctx.production || "Projet indépendant — Nathan CARER").trim());
+      const lieu = escapeHtml((ctx.lieuFait || "Lorient").trim());
+      const dates = cleanSentence(ctx.datesLieux);
+      const duree = cleanSentence(ctx.dureeEstimee);
+      const dest = (ctx.destinataire || "").trim();
+      const syn = cleanSentence(ctx.synopsis);
+
+      const salutation = dest ? `Bonjour ${escapeHtml(dest)},` : "Bonjour,";
+
+      const isAnimation = fmtRaw.toLowerCase().includes("anim");
+      const isDocOrClip =
+        fmtRaw.toLowerCase().includes("documentaire") || fmtRaw.toLowerCase().includes("clip");
+
+      const p4 = duree
+        ? `Le format retenu est ${fmtArticle}, avec une durée et un cadre technique définis comme suit : <strong>${escapeHtml(duree)}</strong>.`
+        : `Le format retenu est ${fmtArticle}, choisi pour servir au mieux le rythme, la narration et l'impact visuel recherchés.`;
+
+      const p5 = dates
+        ? `La préparation et l'organisation s'appuient sur ${lieu}, avec les repères de planning et de localisation suivants : <strong>${escapeHtml(dates)}</strong>.`
+        : `La préparation et l'organisation du projet sont menées depuis ${lieu}, avec un calendrier et des lieux précisés au fur et à mesure de l'avancement.`;
+
+      const p6 = syn
+        ? `Sur le plan de l'histoire et de l'intention générale, le projet repose sur la démarche suivante : ${escapeHtml(syn)}.`
+        : `Sur le plan narratif, le projet s'appuie sur une trame construite, des situations concrètes et une progression claire afin de capter l'attention du début à la fin.`;
+
+      const p8 = isAnimation
+        ? `La préparation artistique accorde une attention particulière à la caractérisation des personnages, à l'expressivité des attitudes et à la fluidité des mouvements afin de donner une vraie présence à l'écran.`
+        : isDocOrClip
+          ? `La préparation artistique porte une attention particulière à la justesse du regard, à l'authenticité des situations captées et à la cohérence du propos tout au long du montage.`
+          : `La préparation artistique accorde une attention particulière au jeu d'acteur, à la justesse des dialogues et à la crédibilité des situations afin de faire exister chaque scène avec naturel.`;
+
+      const p9 = isAnimation
+        ? `Sur le plan visuel, le travail sur les décors, les palettes de couleurs, les cadrages et la lumière vise une identité graphique lisible et marquante.`
+        : `Sur le plan visuel, le travail de cadrage, de lumière et de composition recherche un équilibre constant entre lisibilité de l'action, atmosphère et force de l'image.`;
+
+      const p10 = isAnimation
+        ? `La bande sonore — voix, ambiances, bruitages et musique — est pensée en lien direct avec l'animation pour renforcer le rythme et l'émotion de chaque séquence.`
+        : `La bande sonore — dialogues ou voix, ambiances naturelles, bruitages et musique — est travaillée pour accompagner l'action et donner du relief aux moments clés.`;
 
       const paragraphs = [
-        `Madame, Monsieur ${dest},`,
-        `Par le présent courrier officiel, je vous adresse la présentation complète et structurée du projet audiovisuel intitulé ${titre}, conçu sous la forme d'un ${fmt} et porté sous la responsabilité de ${prod}.`,
-        `Ce projet s'inscrit dans une démarche artistique exigeante, pensée dès l'écriture pour offrir une identité visuelle, narrative et sonore claire, cohérente et attentive à chaque détail de mise en scène.`,
-        `Le choix du format ${fmt} répond directement aux besoins dramatiques et esthétiques de l'œuvre, avec une durée et un cadre technique envisagés comme suit : ${duree}.`,
-        `L'ancrage territorial constitue un repère essentiel de cette démarche, avec une rédaction, une préparation et une organisation établies depuis ${lieu}, tout en intégrant les éléments de planning et de localisation suivants : ${dates}.`,
-        syn
-          ? `Sur le plan de l'histoire et de l'intention générale, le projet repose sur la trame suivante : ${syn}.`
-          : `Sur le plan narratif, le projet développe une intrigue construite autour de situations humaines concrètes, de moments de tension et d'une progression dramatique lisible pour le spectateur.`,
-        `Chaque scène a été envisagée en lien étroit avec les intentions de réalisation, afin que le rythme des séquences, les dialogues ou les choix visuels servent pleinement le propos de l'œuvre.`,
-        `La préparation artistique accorde une attention particulière au jeu des interprètes, à la justesse des attitudes et à la crédibilité des situations, qu'il s'agisse de scènes dialoguées, de plans d'observation ou d'animation selon le format retenu.`,
-        `Sur le plan visuel, le travail de cadrage, de lumière et de composition recherche un équilibre constant entre lisibilité de l'action, atmosphère et expressivité de l'image.`,
-        `La dimension sonore fait l'objet d'une réflexion dédiée dès la préparation, qu'il s'agisse des voix, des ambiances naturelles, des bruitages ou de l'accompagnement musical destiné à renforcer l'émotion.`,
-        `L'organisation du tournage ou de la production repose sur une planification rigoureuse, une répartition claire des rôles et une communication transparente entre l'ensemble des personnes impliquées.`,
-        `Chaque journée de travail fait l'objet d'une préparation en amont précisant les horaires, les lieux, les besoins matériels et les consignes de déroulement afin d'éviter toute improvisation inutile sur le terrain.`,
-        `La sécurité des personnes, le respect des lieux d'accueil ou de travail et la bienveillance collective figurent parmi les priorités absolues de la direction de projet à chaque étape.`,
-        `La confidentialité des textes, des visuels préparatoires et des images captées est encadrée afin de préserver la surprise et l'intégrité du projet jusqu'à sa finalisation et sa diffusion.`,
-        `Ce courrier a également vocation à faciliter les échanges avec les partenaires, lieux, intervenants, familles ou structures accompagnant la réalisation de ${titre}.`,
-        `Je demeure pleinement disponible pour apporter toute précision complémentaire, échanger sur les modalités pratiques ou adapter certains points d'organisation si cela s'avère nécessaire.`,
-        `Je vous remercie sincèrement pour l'attention portée à ce projet ${titre} et pour le soutien ou l'intérêt que vous pourrez lui accorder.`,
-        `Je vous prie d'agréer, Madame, Monsieur, l'expression de mes salutations les plus respectueuses — Nathan CARER, Réalisation.`
+        salutation,
+        `Par ce courrier, je vous présente officiellement le projet intitulé ${titre}, conçu sous la forme de ${fmtArticle} et porté dans le cadre de <strong>${prod}</strong>.`,
+        `Ce projet s'inscrit dans une démarche suivie avec soin, de l'écriture jusqu'à la finalisation, avec l'ambition de proposer une œuvre cohérente, maîtrisée et aboutie.`,
+        p4,
+        p5,
+        p6,
+        `Chaque séquence est pensée en lien direct avec l'intention globale afin que le rythme, le ton et les transitions servent pleinement le récit.`,
+        p8,
+        p9,
+        p10,
+        `L'organisation repose sur une répartition claire des rôles, une préparation en amont et des échanges directs avec l'ensemble des personnes impliquées.`,
+        `Chaque étape de travail est cadrée à l'avance (horaires, lieux, besoins matériels et consignes) afin d'avancer efficacement et sereinement sur le terrain.`,
+        `La sécurité de chacun, le respect des lieux d'accueil et une ambiance de travail sérieuse et bienveillante figurent parmi les priorités constantes du projet.`,
+        `Les éléments de scénario, visuels préparatoires et images en cours de réalisation demeurent confidentiels jusqu'à la diffusion officielle.`,
+        `Ce document a pour vocation de faciliter les échanges avec les partenaires, lieux, intervenants ou structures accompagnant ${titre}.`,
+        `Je demeure pleinement disponible pour répondre à vos questions, préciser certains points pratiques ou adapter l'organisation si nécessaire.`,
+        `Je vous remercie sincèrement pour le temps consacré à la lecture de cette présentation et pour l'intérêt porté à ${titre}.`,
+        `Cordialement,<br /><strong>Nathan CARER</strong> — Réalisation`
       ];
 
       return paragraphs.map((p) => `<p>${p}</p>`).join("");
@@ -3116,95 +3164,92 @@
     }
 
     function buildLetterBody(modelKey, ctx) {
-      const pProjet = `<strong>« ${escapeHtml(ctx.projet)} »</strong>`;
+      const pProjet = `<strong>«&nbsp;${escapeHtml(ctx.projet)}&nbsp;»</strong>`;
       const pPoste = `<strong>${escapeHtml(ctx.posteLabel)}</strong>`;
       const pDates = `<strong>${escapeHtml(ctx.datesLieux)}</strong>`;
-      const pDest = `<strong>${escapeHtml(ctx.destinataire)}</strong>`;
+      const destClean = (ctx.destinataire || "").trim();
+      const hasNamedDest = destClean && destClean.toLowerCase() !== "destinataire";
       const extra = ctx.messagePerso
-        ? `<p><strong>Informations complémentaires :</strong> ${escapeHtml(ctx.messagePerso).replace(/\n/g, "<br>")}</p>`
+        ? `<p><strong>Précisions :</strong> ${escapeHtml(ctx.messagePerso).replace(/\n/g, "<br>")}</p>`
         : "";
 
       if (modelKey === "autorisation") {
         return `
-          <p>Madame, Monsieur,</p>
+          <p>${hasNamedDest ? `Bonjour ${escapeHtml(destClean)},` : "Bonjour,"}</p>
           <p>
-            Dans le cadre de la préparation et de la réalisation du projet audiovisuel ${pProjet},
-            nous sollicitons l'autorisation de procéder à des prises de vues et à l'organisation du tournage
-            selon les indications suivantes : ${pDates}.
+            Dans le cadre de la préparation et de la réalisation du projet ${pProjet}, nous sollicitons
+            l'autorisation de tourner et d'organiser la venue de l'équipe selon les repères suivants : ${pDates}.
           </p>
           <p>
-            La mission concernée porte notamment sur le poste / rôle de ${pPoste}, sous la responsabilité
-            de <strong>Nathan CARER</strong> (${escapeHtml(ctx.production)}).
+            La mission concernée porte notamment sur le poste de ${pPoste}, sous la responsabilité de
+            <strong>Nathan CARER</strong> (${escapeHtml(ctx.production)}).
           </p>
           <p>
-            Nous nous engageons à respecter les lieux, les horaires convenus, la sécurité des personnes et
-            des biens, ainsi que l'ensemble des consignes qui nous seront indiquées.
+            Nous nous engageons à respecter les lieux, les horaires convenus, la sécurité des personnes
+            et des biens ainsi que toutes les consignes indiquées.
           </p>
           ${extra}
           <p>
-            Nous restons à votre entière disposition pour tout complément d'information et vous remercions
-            par avance de l'attention portée à cette demande.
+            Je reste à votre disposition pour tout complément d'information et vous remercie par avance pour votre réponse.
           </p>
         `;
       }
 
       if (modelKey === "parents") {
+        const who = hasNamedDest ? `<strong>${escapeHtml(destClean)}</strong>` : "le participant concerné";
         return `
-          <p>Madame, Monsieur,</p>
+          <p>Bonjour,</p>
           <p>
-            Par la présente, nous vous informons officiellement que ${pDest} est amené(e) à participer
-            au tournage du projet ${pProjet}, en qualité de ${pPoste}.
+            Par ce courrier, je vous informe que ${who} est amené(e) à participer au tournage du projet
+            ${pProjet} en qualité de ${pPoste}.
           </p>
           <p>
-            Le tournage est prévu aux dates, horaires et lieux suivants : ${pDates}. L'activité se déroule
+            Les dates, horaires et lieux prévus sont les suivants : ${pDates}. L'ensemble se déroule
             sous la direction de <strong>Nathan CARER</strong> (${escapeHtml(ctx.production)}).
           </p>
           <p>
-            Toutes les dispositions d'organisation, de ponctualité et de sécurité sur le plateau seront
-            appliquées tout au long de la présence de l'intéressé(e).
+            L'organisation, la ponctualité et la sécurité sur le plateau sont encadrées tout au long de
+            la présence de chacun.
           </p>
           ${extra}
           <p>
-            Nous restons disponibles pour échanger avec vous si nécessaire et vous prions d'agréer,
-            Madame, Monsieur, l'expression de nos salutations distinguées.
+            N'hésitez pas à me contacter si vous souhaitez des précisions complémentaires.
           </p>
         `;
       }
 
       if (modelKey === "note_equipe") {
         return `
-          <p>Bonjour à toutes et à tous,</p>
+          <p>${hasNamedDest ? `Bonjour ${escapeHtml(destClean)},` : "Bonjour à toutes et à tous,"}</p>
           <p>
-            Cette note officielle précise les modalités d'organisation relatives au projet ${pProjet}
-            pour la fonction / le rôle de ${pPoste}, à destination de ${pDest}.
+            Cette note précise les modalités d'organisation pour le projet ${pProjet} concernant le poste de ${pPoste}.
           </p>
           <p>
-            Les dates, horaires et lieux retenus sont les suivants : ${pDates}. Chaque membre est invité
-            à se présenter à l'heure afin de garantir le bon déroulement des prises de vues.
+            Les dates, horaires et lieux retenus sont les suivants : ${pDates}. Merci d'arriver à l'heure
+            prévue afin de lancer la journée dans de bonnes conditions.
           </p>
           ${extra}
           <p>
-            Merci pour votre implication et votre sérieux dans la préparation de ce tournage.
+            Merci pour votre implication et votre sérieux sur ce projet.
           </p>
         `;
       }
 
       return `
-        <p>Bonjour ${pDest},</p>
+        <p>${hasNamedDest ? `Bonjour ${escapeHtml(destClean)},` : "Bonjour,"}</p>
         <p>
-          Par le présent courrier officiel, vous êtes convié(e) à participer au tournage du projet
-          ${pProjet} en qualité de ${pPoste}.
+          Par ce courrier, vous êtes convié(e) à participer au tournage du projet ${pProjet} en tant que ${pPoste}.
         </p>
         <p>
-          Les dates, horaires et lieux de rendez-vous sont fixés comme suit : ${pDates}. Merci de
-          prévoir d'arriver en avance afin de faciliter l'accueil, le briefing et la mise en place.
+          Les dates, horaires et lieux de rendez-vous sont fixés comme suit : ${pDates}. Merci de prévoir
+          d'arriver un peu en avance pour l'accueil et le briefing.
         </p>
         <p>
-          En cas d'imprévu ou de modification d'horaire, merci d'en informer la réalisation dans les meilleurs délais.
+          En cas d'imprévu ou de changement d'horaire, merci de prévenir au plus vite.
         </p>
         ${extra}
         <p>
-          Nous vous remercions pour votre participation et nous réjouissons de travailler avec vous sur ce projet.
+          Merci pour votre participation et à très vite sur le tournage.
         </p>
       `;
     }
@@ -3412,24 +3457,26 @@
       const destinataireTexte = prenom || nom ? `${prenom} ${nom}`.trim() : "Destinataire";
 
       // 0. Courrier officiel détaillé de projet (CinéProjet — 18 paragraphes)
+      const destProjetFinal =
+        destinataireProjet || (prenom || nom ? `${prenom} ${nom}`.trim() : "");
       document.getElementById("pProdTop").textContent = production;
       document.getElementById("pProdExp").textContent = production;
       document.getElementById("pLieuExp").textContent = lieuFait;
       document.getElementById("pDest").textContent =
-        destinataireProjet || destinataireTexte || "Destinataire";
+        destProjetFinal || "Partenaire / Équipe / Organisme concerné";
       document.getElementById("pFormatBadge").textContent = formatProjet;
       document.getElementById("pDate").textContent = dateFait;
       document.getElementById("pObjetTitre").textContent = `« ${projet || "À renseigner"} »`;
       document.getElementById("pObjetFormat").textContent = formatProjet;
       document.getElementById("pFootProjet").textContent = `« ${projet || "À renseigner"} »`;
       document.getElementById("pParagraphs").innerHTML = buildProjectOfficialLetterParagraphs({
-        projet: projet || "À renseigner",
+        projet,
         format: formatProjet,
         production,
         lieuFait,
-        datesLieux: datesLieux || "selon calendrier à confirmer",
-        dureeEstimee: dureeEstimee || "format et durée en cours de définition",
-        destinataire: destinataireProjet || destinataireTexte || "",
+        datesLieux,
+        dureeEstimee,
+        destinataire: destProjetFinal,
         synopsis: synopsisProjet
       });
 
@@ -3513,7 +3560,7 @@
         projet: projet || "À renseigner",
         posteLabel: posteInfo,
         datesLieux: datesLieux || "À préciser",
-        destinataire: destinataireTexte,
+        destinataire: prenom || nom ? `${prenom} ${nom}`.trim() : "",
         production,
         messagePerso
       });
