@@ -3,14 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CinéActe • CinéAttest • CinéInfo • CinéPass</title>
+  <title>Studio Ciné — Acte, Attest, Info, Pass, Call, Lieux & Matos</title>
   <style>
     :root {
-      --bg: #0b1120;
-      --surface: #131c31;
-      --surface-2: #1a2540;
-      --border: #2a395c;
-      --text: #f1f5f9;
+      --bg: #070d19;
+      --surface: #10192d;
+      --surface-2: #17233d;
+      --surface-3: #1e2d4d;
+      --border: #283a61;
+      --text: #f8fafc;
       --muted: #94a3b8;
       --navy: #0f2342;
       --navy-light: #1e3a68;
@@ -18,6 +19,8 @@
       --gold-bright: #f5c542;
       --accent: #3b82f6;
       --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #ef4444;
     }
 
     * {
@@ -27,23 +30,27 @@
     body {
       margin: 0;
       font-family: "Segoe UI", Arial, Helvetica, sans-serif;
-      background: var(--bg);
+      background:
+        radial-gradient(circle at top right, rgba(212, 164, 40, 0.08), transparent 36%),
+        radial-gradient(circle at top left, rgba(59, 130, 246, 0.09), transparent 40%),
+        var(--bg);
       color: var(--text);
       min-height: 100vh;
     }
 
-    /* --- Barre supérieure --- */
+    /* --- Barre supérieure & navigation --- */
     .topbar {
-      background: linear-gradient(90deg, #091326 0%, #112244 100%);
+      background: rgba(9, 16, 32, 0.94);
+      backdrop-filter: blur(10px);
       border-bottom: 2px solid var(--gold);
-      padding: 14px 20px;
+      padding: 12px 18px;
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 30;
     }
 
     .topbar-inner {
-      max-width: 1260px;
+      max-width: 1320px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -59,13 +66,14 @@
     }
 
     .brand-badge {
-      background: var(--gold);
-      color: #0b1120;
-      font-weight: 800;
-      font-size: 13px;
-      padding: 6px 10px;
-      border-radius: 6px;
-      letter-spacing: 1px;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #091020;
+      font-weight: 900;
+      font-size: 12px;
+      padding: 7px 11px;
+      border-radius: 7px;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
     }
 
     .brand-title h1 {
@@ -86,7 +94,7 @@
       flex-wrap: wrap;
       background: var(--surface);
       padding: 4px;
-      border-radius: 10px;
+      border-radius: 11px;
       border: 1px solid var(--border);
       gap: 4px;
     }
@@ -95,33 +103,38 @@
       border: none;
       background: transparent;
       color: var(--muted);
-      padding: 9px 13px;
-      border-radius: 7px;
-      font-size: 13px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.15s ease;
     }
 
-    .tab-btn.active {
-      background: var(--gold);
-      color: #0b1120;
+    .tab-btn:hover {
+      color: #fff;
+      background: var(--surface-2);
     }
 
-    /* --- Contenu principal --- */
+    .tab-btn.active {
+      background: var(--gold);
+      color: #091020;
+    }
+
+    /* --- Conteneur --- */
     .container {
-      max-width: 1260px;
-      margin: 20px auto 50px;
+      max-width: 1320px;
+      margin: 20px auto 54px;
       padding: 0 16px;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 20px;
-      margin-bottom: 24px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      margin-bottom: 22px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.32);
     }
 
     .card-header {
@@ -139,17 +152,33 @@
       margin: 0;
       font-size: 16px;
       color: var(--gold-bright);
-      letter-spacing: 0.4px;
+      letter-spacing: 0.3px;
     }
 
-    .card-header span {
+    .pill-info {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
       font-size: 12px;
-      color: var(--muted);
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .section-subtitle {
+      grid-column: 1 / -1;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--gold-bright);
+      border-bottom: 1px dashed var(--border);
+      padding-bottom: 5px;
+      margin-top: 6px;
     }
 
     .form-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
       gap: 14px;
     }
 
@@ -159,7 +188,7 @@
 
     .field label {
       display: block;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.5px;
@@ -176,13 +205,26 @@
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: #fff;
-      font-size: 14px;
+      font-size: 13.8px;
       font-family: inherit;
     }
 
     .field textarea {
       min-height: 68px;
       resize: vertical;
+    }
+
+    .field input::placeholder,
+    .field textarea::placeholder {
+      color: #64748b;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(212, 164, 40, 0.2);
     }
 
     .checkbox-row {
@@ -202,7 +244,7 @@
     .checkbox-row label {
       margin: 0 !important;
       text-transform: none !important;
-      font-size: 13.5px !important;
+      font-size: 13px !important;
       cursor: pointer;
     }
 
@@ -211,12 +253,14 @@
       flex-wrap: wrap;
       gap: 10px;
       margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
     }
 
     .btn {
       border: none;
       border-radius: 8px;
-      padding: 11px 16px;
+      padding: 10px 16px;
       font-size: 13.5px;
       font-weight: 700;
       cursor: pointer;
@@ -232,7 +276,7 @@
 
     .btn-gold {
       background: var(--gold);
-      color: #0b1120;
+      color: #091020;
     }
 
     .btn-blue {
@@ -242,12 +286,12 @@
 
     .btn-green {
       background: var(--emerald);
-      color: #062016;
+      color: #052015;
     }
 
     .btn-ghost {
       background: var(--surface-2);
-      color: #cbd5e1;
+      color: #e2e8f0;
       border: 1px solid var(--border);
     }
 
@@ -282,8 +326,8 @@
       color: #111827;
       padding: 36px 46px;
       font-family: Arial, Helvetica, sans-serif;
-      font-size: 10.3pt;
-      line-height: 1.45;
+      font-size: 10.2pt;
+      line-height: 1.44;
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
       display: flex;
       flex-direction: column;
@@ -568,14 +612,14 @@
        ========================================================= */
     .doc-letter {
       width: 794px;
-      min-height: 1100px;
+      min-height: 1080px;
       margin: 0 auto;
       background: #ffffff;
       color: #111827;
       padding: 36px 46px;
       font-family: Arial, Helvetica, sans-serif;
-      font-size: 10.3pt;
-      line-height: 1.48;
+      font-size: 10.2pt;
+      line-height: 1.46;
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
       display: flex;
       flex-direction: column;
@@ -588,7 +632,7 @@
       align-items: center;
       border-bottom: 2.5px solid #0f2342;
       padding-bottom: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .letter-banner .brand-pill {
@@ -611,7 +655,7 @@
       display: flex;
       justify-content: space-between;
       gap: 24px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .sender-box {
@@ -633,7 +677,7 @@
       text-align: right;
       font-size: 10pt;
       color: #1e293b;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .letter-subject {
@@ -651,7 +695,7 @@
       background: #fafbfc;
       border: 1px solid #e2e8f0;
       padding: 10px 14px;
-      margin: 12px 0 16px;
+      margin: 12px 0 14px;
       font-size: 9.8pt;
     }
 
@@ -690,7 +734,7 @@
     }
 
     .letter-sign .sig-zone .sig-space {
-      height: 56px;
+      height: 54px;
       display: flex;
       align-items: flex-end;
       justify-content: center;
@@ -704,8 +748,8 @@
        Format CB standard : 85.6mm x 54mm
        ========================================================= */
     .pass-sheet-wrap {
-      background: #1e293b;
-      border: 1px dashed #64748b;
+      background: #182338;
+      border: 1px dashed #475569;
       border-radius: 12px;
       padding: 20px;
     }
@@ -833,7 +877,7 @@
     }
 
     .queue-chip {
-      background: var(--surface-2);
+      background: var(--surface-3);
       border: 1px solid var(--border);
       color: #e2e8f0;
       padding: 5px 10px;
@@ -853,6 +897,218 @@
       padding: 0 2px;
     }
 
+    /* =========================================================
+       5. FEUILLE DE SERVICE DU JOUR (CINÉCALL - CALL SHEET)
+       ========================================================= */
+    .doc-call {
+      width: 794px;
+      min-height: 1080px;
+      margin: 0 auto;
+      background: #ffffff;
+      color: #0f172a;
+      padding: 34px 42px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 10pt;
+      line-height: 1.42;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .call-header {
+      background: #0f2342;
+      color: #ffffff;
+      padding: 14px 18px;
+      border-bottom: 4px solid #d4a428;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .call-header h2 {
+      margin: 0;
+      font-size: 15pt;
+      letter-spacing: 1px;
+      color: #f5c542;
+      text-transform: uppercase;
+    }
+
+    .call-header .sub {
+      font-size: 9.5pt;
+      color: #dbeafe;
+      margin-top: 2px;
+    }
+
+    .call-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .call-box {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      padding: 9px 12px;
+    }
+
+    .call-box strong {
+      display: block;
+      font-size: 8.5pt;
+      text-transform: uppercase;
+      color: #0f2342;
+      letter-spacing: 0.5px;
+      margin-bottom: 3px;
+    }
+
+    .call-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 14px;
+      font-size: 9.5pt;
+    }
+
+    .call-table th {
+      background: #0f2342;
+      color: #f5c542;
+      text-align: left;
+      padding: 7px 10px;
+      font-size: 8.8pt;
+      text-transform: uppercase;
+    }
+
+    .call-table td {
+      border: 1px solid #cbd5e1;
+      padding: 7px 10px;
+    }
+
+    .call-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    .call-notes {
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #d4a428;
+      background: #fffbeb;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 9.6pt;
+    }
+
+    /* =========================================================
+       6. FICHE & AUTORISATION DE LIEU (CINÉLIEUX)
+       ========================================================= */
+    .doc-location {
+      width: 794px;
+      min-height: 1080px;
+      margin: 0 auto;
+      background: #ffffff;
+      color: #0f172a;
+      padding: 36px 44px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 10.2pt;
+      line-height: 1.46;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .loc-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2.5px solid #0f2342;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .loc-banner .badge {
+      background: #0f2342;
+      color: #f5c542;
+      font-size: 9pt;
+      font-weight: bold;
+      letter-spacing: 1.2px;
+      padding: 5px 10px;
+      text-transform: uppercase;
+    }
+
+    .doc-location h2 {
+      text-align: center;
+      font-size: 15pt;
+      text-transform: uppercase;
+      color: #0f2342;
+      margin: 6px 0 14px;
+    }
+
+    .loc-card {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+    }
+
+    .loc-card p {
+      margin: 4px 0;
+    }
+
+    .loc-sigs {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      margin-top: 16px;
+    }
+
+    .loc-sig-box {
+      flex: 1;
+      border: 1px solid #94a3b8;
+      padding: 10px 14px;
+      min-height: 95px;
+      background: #fcfcfd;
+    }
+
+    /* =========================================================
+       7. SORTIE & RETOUR MATÉRIEL (CINÉMATOS)
+       ========================================================= */
+    .doc-gear {
+      width: 794px;
+      min-height: 1080px;
+      margin: 0 auto;
+      background: #ffffff;
+      color: #0f172a;
+      padding: 36px 44px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 10pt;
+      line-height: 1.42;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .gear-status {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 8.5pt;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+
+    .status-ok {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .status-check {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .status-out {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
     .footer-note {
       text-align: center;
       font-size: 12px;
@@ -861,7 +1117,7 @@
     }
 
     /* =========================================================
-       IMPRESSION CALIBRÉE (A4 PLEINE PAGE / MULTI-PASS)
+       IMPRESSION CALIBRÉE
        ========================================================= */
     @media print {
       body {
@@ -896,13 +1152,16 @@
         line-height: 1.44 !important;
         page-break-inside: avoid;
       }
-      .doc-letter {
+      .doc-letter,
+      .doc-call,
+      .doc-location,
+      .doc-gear {
         box-shadow: none !important;
         margin: 0 !important;
         width: 100% !important;
         min-height: auto !important;
         padding: 4mm 6mm !important;
-        font-size: 9.8pt !important;
+        font-size: 9.7pt !important;
         line-height: 1.38 !important;
         page-break-inside: avoid;
       }
@@ -941,25 +1200,34 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <span class="brand-badge">STUDIO</span>
+        <span class="brand-badge">CINÉ STUDIO</span>
         <div class="brand-title">
-          <h1>CinéActe • CinéAttest • CinéInfo • CinéPass</h1>
-          <p>Contrats, attestations, courriers &amp; badges CB • Signé Nathan CARER</p>
+          <h1>Suite de Production &amp; Tournage</h1>
+          <p>Contrats, attestations, courriers, badges CB, call sheet, lieux &amp; matos • Nathan CARER</p>
         </div>
       </div>
 
-      <nav class="tabs" aria-label="Choix du module">
+      <nav class="tabs" aria-label="Modules du studio">
         <button id="tabContrat" class="tab-btn active" type="button" onclick="switchMode('contrat')">
-          CinéActe (Contrat)
+          CinéActe
         </button>
         <button id="tabAttest" class="tab-btn" type="button" onclick="switchMode('attest')">
-          CinéAttest (Attestation)
+          CinéAttest
         </button>
         <button id="tabInfo" class="tab-btn" type="button" onclick="switchMode('info')">
-          CinéInfo (Courrier)
+          CinéInfo
         </button>
         <button id="tabPass" class="tab-btn" type="button" onclick="switchMode('pass')">
-          CinéPass (Badge CB)
+          CinéPass
+        </button>
+        <button id="tabCall" class="tab-btn" type="button" onclick="switchMode('call')">
+          CinéCall
+        </button>
+        <button id="tabLieux" class="tab-btn" type="button" onclick="switchMode('lieux')">
+          CinéLieux
+        </button>
+        <button id="tabMatos" class="tab-btn" type="button" onclick="switchMode('matos')">
+          CinéMatos
         </button>
       </nav>
     </div>
@@ -969,28 +1237,11 @@
     <section class="card">
       <div class="card-header">
         <h2 id="formTitle">CinéActe — Nouveau contrat de tournage</h2>
-        <span id="formHint">Format A4 Portrait • Pleine page</span>
+        <span id="formHint" class="pill-info">Format A4 Portrait • Pleine page</span>
       </div>
 
       <div class="form-grid">
-        <!-- Modèle de courrier uniquement en mode CinéInfo -->
-        <div class="field info-only hidden full-width">
-          <label for="modeleCourrier">Type de courrier officiel prérempli</label>
-          <select id="modeleCourrier" onchange="applyLetterPreset()">
-            <option value="convocation">
-              1. Convocation / Avis officiel de tournage (dates, heures, lieu, rôle)
-            </option>
-            <option value="autorisation">
-              2. Demande d'autorisation de tournage / Accès à un lieu
-            </option>
-            <option value="parents">
-              3. Note d'information aux parents / représentant légal (mineur)
-            </option>
-            <option value="note_equipe">
-              4. Note d'information officielle équipe / partenaires
-            </option>
-          </select>
-        </div>
+        <div class="section-subtitle">Projet &amp; Informations générales</div>
 
         <div class="field">
           <label for="projet">Nom du projet (court métrage / film)</label>
@@ -998,6 +1249,22 @@
         </div>
 
         <div class="field">
+          <label for="production">Nom de la production</label>
+          <input id="production" type="text" value="La Production" />
+        </div>
+
+        <div class="field">
+          <label for="lieuFait">Fait à (ville)</label>
+          <input id="lieuFait" type="text" value="Lorient" />
+        </div>
+
+        <div class="field">
+          <label for="dateFait">Date du document</label>
+          <input id="dateFait" type="text" />
+        </div>
+
+        <!-- Champs communs Contrat / Attestation / Info / Pass -->
+        <div class="field core-person-field">
           <label for="poste">Poste / Métier / Fonction</label>
           <select id="poste">
             <option value="acteur">Acteur / Comédien</option>
@@ -1008,36 +1275,39 @@
           </select>
         </div>
 
-        <div class="field">
+        <div class="field core-person-field">
           <label for="precision">Précision rôle / personnage / poste</label>
           <input id="precision" type="text" placeholder="Ex. : Rôle principal, régie plateau..." />
         </div>
 
-        <div class="field">
+        <div class="field core-person-field">
           <label for="datesLieux">Dates, heures et lieux de tournage</label>
           <input id="datesLieux" type="text" placeholder="Ex. : 14/12 à 9h — Lorient" />
         </div>
 
-        <div class="field">
+        <div class="field core-person-field">
           <label for="prenom">Prénom</label>
           <input id="prenom" type="text" placeholder="Prénom" />
         </div>
 
-        <div class="field">
+        <div class="field core-person-field">
           <label for="nom">Nom / Destinataire</label>
           <input id="nom" type="text" placeholder="NOM ou Destinataire" />
         </div>
 
+        <!-- Spécifique CinéActe & CinéAttest -->
         <div class="field contrat-attest-only">
           <label for="naissance">Date de naissance</label>
           <input id="naissance" type="text" placeholder="Ex. : 15/04/2011" />
         </div>
 
+        <!-- Spécifique CinéActe & CinéInfo -->
         <div class="field contrat-info-only">
           <label for="adresse">Adresse postale / Coordonnées</label>
           <input id="adresse" type="text" placeholder="Adresse ou coordonnées" />
         </div>
 
+        <!-- Spécifique CinéActe -->
         <div class="field contrat-only">
           <label for="contact">Téléphone / E-mail</label>
           <input id="contact" type="text" placeholder="06... / mail@..." />
@@ -1047,13 +1317,13 @@
           <label>Mineur / Représentant légal</label>
           <div class="checkbox-row">
             <input id="isMinor" type="checkbox" />
-            <label for="isMinor">Participant mineur (ajouter signature représentant légal)</label>
+            <label for="isMinor">Participant mineur (signature représentant légal)</label>
           </div>
         </div>
 
         <div class="field contrat-only full-width">
           <label for="representant">Nom et prénom du représentant légal</label>
-          <input id="representant" type="text" placeholder="Ex. : Manuella WETZELS" />
+          <input id="representant" type="text" placeholder="Nom et prénom du parent / tuteur" />
         </div>
 
         <div class="field contrat-only">
@@ -1071,6 +1341,36 @@
           </select>
         </div>
 
+        <!-- Spécifique CinéInfo -->
+        <div class="field info-only hidden full-width">
+          <label for="modeleCourrier">Modèle de courrier officiel prérempli</label>
+          <select id="modeleCourrier" onchange="applyLetterPreset()">
+            <option value="convocation">
+              1. Convocation / Avis officiel de tournage (dates, heures, lieu, rôle)
+            </option>
+            <option value="autorisation">
+              2. Demande d'autorisation de tournage / Accès à un lieu
+            </option>
+            <option value="parents">
+              3. Note d'information aux parents / représentant légal (mineur)
+            </option>
+            <option value="note_equipe">
+              4. Note d'information officielle équipe / partenaires
+            </option>
+          </select>
+        </div>
+
+        <div class="field info-only hidden full-width">
+          <label for="objetCourrier">Objet du courrier</label>
+          <input id="objetCourrier" type="text" />
+        </div>
+
+        <div class="field info-only hidden full-width">
+          <label for="messagePerso">Informations complémentaires / Consignes (optionnel)</label>
+          <textarea id="messagePerso" placeholder="Ex. : Tenue sombre demandée, rendez-vous à l'entrée..."></textarea>
+        </div>
+
+        <!-- Spécifique CinéPass -->
         <div class="field pass-only hidden">
           <label for="passZone">Accès / Zone sur le badge</label>
           <select id="passZone">
@@ -1088,36 +1388,108 @@
           <input id="passCode" type="text" value="PASS-001" />
         </div>
 
-        <div class="field info-only hidden full-width">
-          <label for="objetCourrier">Objet du courrier</label>
-          <input id="objetCourrier" type="text" />
+        <!-- Spécifique CinéCall -->
+        <div class="field call-only hidden">
+          <label for="callDate">Date de la journée de tournage</label>
+          <input id="callDate" type="text" placeholder="Ex. : Samedi 12 décembre 2026" />
         </div>
 
-        <div class="field info-only hidden full-width">
-          <label for="messagePerso">Informations complémentaires / Consignes (optionnel)</label>
-          <textarea id="messagePerso" placeholder="Ex. : Prévoir une tenue sombre, rendez-vous devant l'entrée principale..."></textarea>
+        <div class="field call-only hidden">
+          <label for="callHeureGen">Heure d'appel général</label>
+          <input id="callHeureGen" type="text" value="08h30" />
         </div>
 
-        <div class="field">
-          <label for="production">Nom de la production</label>
-          <input id="production" type="text" value="La Production" />
+        <div class="field call-only hidden">
+          <label for="callLieu">Lieu principal du jour</label>
+          <input id="callLieu" type="text" placeholder="Ex. : Port-Louis / Lorient" />
         </div>
 
-        <div class="field">
-          <label for="lieuFait">Fait à (ville)</label>
-          <input id="lieuFait" type="text" value="Lorient" />
+        <div class="field call-only hidden">
+          <label for="callRepli">Lieu de repli / Contact régie</label>
+          <input id="callRepli" type="text" placeholder="Ex. : Repli intérieur + téléphone" />
         </div>
 
-        <div class="field">
-          <label for="dateFait">Date du document</label>
-          <input id="dateFait" type="text" />
+        <div class="field call-only hidden">
+          <label for="callPersonne">Personne convoquée (à ajouter au tableau)</label>
+          <input id="callPersonne" type="text" placeholder="Prénom NOM" />
+        </div>
+
+        <div class="field call-only hidden">
+          <label for="callRole">Rôle / Poste</label>
+          <input id="callRole" type="text" placeholder="Ex. : Acteur principal / Caméraman" />
+        </div>
+
+        <div class="field call-only hidden">
+          <label for="callHeurePers">Heure d'arrivée</label>
+          <input id="callHeurePers" type="text" value="08h30" />
+        </div>
+
+        <div class="field call-only hidden">
+          <label for="callTenue">Tenue / Note</label>
+          <input id="callTenue" type="text" placeholder="Ex. : Veste sombre, prévoir chaussures" />
+        </div>
+
+        <div class="field call-only hidden full-width">
+          <label for="callConsignes">Consignes générales &amp; sécurité du jour</label>
+          <textarea id="callConsignes" placeholder="Ex. : Briefing général à 8h45, respect des zones de tournage, pause déjeuner prévue..."></textarea>
+        </div>
+
+        <!-- Spécifique CinéLieux -->
+        <div class="field lieux-only hidden">
+          <label for="locNom">Nom du lieu / décor</label>
+          <input id="locNom" type="text" placeholder="Ex. : Salle municipale / Façade / Café" />
+        </div>
+
+        <div class="field lieux-only hidden">
+          <label for="locAdresse">Adresse exacte du lieu</label>
+          <input id="locAdresse" type="text" placeholder="Rue, code postal, ville" />
+        </div>
+
+        <div class="field lieux-only hidden">
+          <label for="locProprio">Propriétaire / Gestionnaire / Contact</label>
+          <input id="locProprio" type="text" placeholder="Nom ou organisme + téléphone" />
+        </div>
+
+        <div class="field lieux-only hidden">
+          <label for="locCreneaux">Dates &amp; créneaux horaires autorisés</label>
+          <input id="locCreneaux" type="text" placeholder="Ex. : 12/12 de 8h à 18h" />
+        </div>
+
+        <div class="field lieux-only hidden full-width">
+          <label for="locZones">Zones autorisées &amp; conditions d'accès</label>
+          <textarea id="locZones" placeholder="Ex. : Accès salle et cour intérieure, stationnement matériel devant l'entrée, remise en état identique."></textarea>
+        </div>
+
+        <!-- Spécifique CinéMatos -->
+        <div class="field matos-only hidden">
+          <label for="matosItem">Équipement / Accessoire</label>
+          <input id="matosItem" type="text" placeholder="Ex. : Caméra, stabilisateur, micro, batterie..." />
+        </div>
+
+        <div class="field matos-only hidden">
+          <label for="matosQte">Quantité</label>
+          <input id="matosQte" type="text" value="1" />
+        </div>
+
+        <div class="field matos-only hidden">
+          <label for="matosEtat">État / Mouvement</label>
+          <select id="matosEtat">
+            <option value="Sorti plateau (OK)">Sorti plateau (OK)</option>
+            <option value="Retourné complet (OK)">Retourné complet (OK)</option>
+            <option value="À vérifier / recharger">À vérifier / recharger</option>
+          </select>
+        </div>
+
+        <div class="field matos-only hidden">
+          <label for="matosRemarque">Responsable / Remarque</label>
+          <input id="matosRemarque" type="text" placeholder="Ex. : Batterie pleine, sac n°2" />
         </div>
       </div>
 
-      <!-- Gestion de la planche multi-cartes pour CinéPass -->
+      <!-- Barre spécifique planche multi-cartes CinéPass -->
       <div id="passQueueBox" class="hidden" style="margin-top: 16px;">
         <label style="display:block; font-size:11.5px; font-weight:700; text-transform:uppercase; color:#cbd5e1; margin-bottom:6px;">
-          Planche d'impression multi-cartes (plusieurs badges sur une même feuille A4)
+          Planche multi-cartes (regrouper plusieurs cartes CB sur une feuille A4)
         </label>
         <div style="display:flex; flex-wrap:wrap; gap:8px;">
           <button class="btn btn-green" type="button" onclick="ajouterCartePlanche()">
@@ -1130,12 +1502,32 @@
         <div id="queueList" class="queue-bar"></div>
       </div>
 
+      <!-- Actions supplémentaires pour CinéCall -->
+      <div id="callAddBox" class="hidden" style="margin-top: 14px;">
+        <button class="btn btn-green" type="button" onclick="ajouterLigneCall()">
+          + Ajouter cette personne à la feuille de service
+        </button>
+        <button class="btn btn-ghost" type="button" onclick="reinitialiserCallListe()">
+          Réinitialiser la liste d'appel
+        </button>
+      </div>
+
+      <!-- Actions supplémentaires pour CinéMatos -->
+      <div id="matosAddBox" class="hidden" style="margin-top: 14px;">
+        <button class="btn btn-green" type="button" onclick="ajouterLigneMatos()">
+          + Ajouter cet équipement à la fiche matos
+        </button>
+        <button class="btn btn-ghost" type="button" onclick="reinitialiserMatosListe()">
+          Réinitialiser la liste matos
+        </button>
+      </div>
+
       <div class="actions">
         <button class="btn btn-gold" type="button" onclick="imprimerDocument()">
           Imprimer / Enregistrer en PDF
         </button>
         <button class="btn btn-blue" type="button" onclick="nouvellePersonne()">
-          Personne suivante (garder le projet)
+          Nouvelle fiche (garder le projet)
         </button>
         <button class="btn btn-ghost" type="button" onclick="toutEffacer()">
           Tout effacer
@@ -1144,8 +1536,8 @@
     </section>
 
     <div class="preview-label">
-      <span id="previewInfo">Aperçu en direct — Contrat calibré A4 Portrait</span>
-      <span>Astuce : choisis « Enregistrer au format PDF » dans la fenêtre d'impression</span>
+      <span id="previewInfo">Aperçu en direct — Contrat pleine page A4 Portrait</span>
+      <span>Astuce : choisis « Enregistrer au format PDF » dans le menu d'impression</span>
     </div>
 
     <div class="preview-scroll">
@@ -1329,10 +1721,151 @@
       <section id="viewPass" class="pass-sheet-wrap hidden">
         <div id="passSheet" class="pass-sheet"></div>
       </section>
+
+      <!-- ==================== 5. FEUILLE DE SERVICE (CINÉCALL) ==================== -->
+      <article id="viewCall" class="doc-call hidden">
+        <div class="call-header">
+          <div>
+            <h2>CinéCall • Feuille de service</h2>
+            <div class="sub">Projet : <strong id="callOutProjet">À renseigner</strong> • Réalisation : Nathan CARER</div>
+          </div>
+          <div style="text-align:right; font-size:9.5pt;">
+            <div><strong>Date :</strong> <span id="callOutDate">À préciser</span></div>
+            <div><strong>Appel général :</strong> <span id="callOutHeure">08h30</span></div>
+          </div>
+        </div>
+
+        <div class="call-grid">
+          <div class="call-box">
+            <strong>Lieu principal de tournage</strong>
+            <span id="callOutLieu">À renseigner</span>
+          </div>
+          <div class="call-box">
+            <strong>Repli / Contact régie</strong>
+            <span id="callOutRepli">À renseigner</span>
+          </div>
+          <div class="call-box">
+            <strong>Production</strong>
+            <span id="callOutProd">La Production</span>
+          </div>
+          <div class="call-box">
+            <strong>Émis à</strong>
+            <span id="callOutFait">Lorient</span>
+          </div>
+        </div>
+
+        <table class="call-table">
+          <thead>
+            <tr>
+              <th>Arrivée</th>
+              <th>Personne</th>
+              <th>Poste / Rôle</th>
+              <th>Tenue / Note</th>
+            </tr>
+          </thead>
+          <tbody id="callTbody"></tbody>
+        </table>
+
+        <div class="call-notes">
+          <strong>Consignes &amp; sécurité du jour :</strong><br />
+          <span id="callOutConsignes">Respect des horaires, consignes de sécurité sur le plateau et discrétion autour du tournage.</span>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; font-size:9pt; color:#475569; margin-top:14px;">
+          <span>Document édité par <strong>Nathan CARER</strong></span>
+          <span>Fait à <strong id="callOutLieuBas">Lorient</strong>, le <strong id="callOutDateBas"></strong></span>
+        </div>
+      </article>
+
+      <!-- ==================== 6. FICHE & AUTORISATION LIEU (CINÉLIEUX) ==================== -->
+      <article id="viewLieux" class="doc-location hidden">
+        <div>
+          <div class="loc-banner">
+            <span class="badge">CinéLieux • Fiche &amp; Autorisation de lieu</span>
+            <strong id="locOutProd" style="color:#0f2342; font-size:10pt;">LA PRODUCTION</strong>
+          </div>
+
+          <h2>Autorisation &amp; fiche d'accueil de tournage</h2>
+
+          <div class="loc-card">
+            <p><strong>Projet audiovisuel :</strong> <span id="locOutProjet">À renseigner</span></p>
+            <p><strong>Lieu / Décor :</strong> <span id="locOutNom">À renseigner</span></p>
+            <p><strong>Adresse :</strong> <span id="locOutAdresse">À renseigner</span></p>
+            <p><strong>Dates &amp; créneaux horaires :</strong> <span id="locOutCreneaux">À préciser</span></p>
+            <p><strong>Propriétaire / Gestionnaire :</strong> <span id="locOutProprio">À renseigner</span></p>
+          </div>
+
+          <h3 style="font-size:10.5pt; text-transform:uppercase; color:#0f2342; border-bottom:1px solid #e2e8f0; padding-bottom:4px;">
+            Conditions d'utilisation des lieux
+          </h3>
+          <p id="locOutZones">
+            L'équipe de tournage s'engage à respecter les zones autorisées, les horaires convenus,
+            la sécurité des personnes et la remise en état des lieux à l'issue des prises de vues.
+          </p>
+        </div>
+
+        <div>
+          <p style="margin-bottom:12px;">
+            Fait à <strong id="locOutFait">Lorient</strong>, le <strong id="locOutDate"></strong>.
+          </p>
+          <div class="loc-sigs">
+            <div class="loc-sig-box">
+              <strong style="color:#0f2342;">Pour la réalisation / production</strong><br />
+              <span style="font-size:9pt; color:#475569;">Nathan CARER</span>
+              <div style="margin-top:26px; font-size:8.5pt; color:#64748b; font-style:italic;">Signature :</div>
+            </div>
+            <div class="loc-sig-box">
+              <strong style="color:#0f2342;">Le propriétaire / gestionnaire du lieu</strong><br />
+              <span id="locOutProprioSig" style="font-size:9pt; color:#475569;"></span>
+              <div style="margin-top:26px; font-size:8.5pt; color:#64748b; font-style:italic;">Signature (« Lu et approuvé ») :</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== 7. SORTIE & RETOUR MATÉRIEL (CINÉMATOS) ==================== -->
+      <article id="viewMatos" class="doc-gear hidden">
+        <div>
+          <div class="loc-banner">
+            <span class="badge">CinéMatos • Suivi sortie &amp; retour</span>
+            <strong id="matosOutProd" style="color:#0f2342; font-size:10pt;">LA PRODUCTION</strong>
+          </div>
+
+          <h2>Fiche de contrôle matériel de tournage</h2>
+
+          <div class="call-grid">
+            <div class="call-box">
+              <strong>Projet</strong>
+              <span id="matosOutProjet">À renseigner</span>
+            </div>
+            <div class="call-box">
+              <strong>Responsable tournage</strong>
+              <span>Nathan CARER</span>
+            </div>
+          </div>
+
+          <table class="call-table">
+            <thead>
+              <tr>
+                <th>Équipement</th>
+                <th>Qté</th>
+                <th>Statut</th>
+                <th>Remarque</th>
+              </tr>
+            </thead>
+            <tbody id="matosTbody"></tbody>
+          </table>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; font-size:9.2pt; color:#475569; border-top:1px solid #cbd5e1; padding-top:10px;">
+          <span>Contrôle réalisé à <strong id="matosOutLieu">Lorient</strong>, le <strong id="matosOutDate"></strong></span>
+          <span>Visa : <strong>Nathan CARER</strong></span>
+        </div>
+      </article>
     </div>
 
     <p class="footer-note">
-      CinéActe • CinéAttest • CinéInfo • CinéPass — Outil de production &amp; réalisation.
+      Suite Ciné Studio (CinéActe • CinéAttest • CinéInfo • CinéPass • CinéCall • CinéLieux • CinéMatos).
     </p>
   </main>
 
@@ -1392,9 +1925,64 @@
       note_equipe: { objet: "Note d'information officielle — Organisation du tournage" }
     };
 
+    const MODE_META = {
+      contrat: {
+        title: "CinéActe — Nouveau contrat de tournage",
+        hint: "Format A4 Portrait • Pleine page",
+        preview: "Aperçu en direct — Contrat pleine page A4 Portrait",
+        pageCss: "@page { size: A4 portrait; margin: 10mm; }"
+      },
+      attest: {
+        title: "CinéAttest — Nouvelle attestation officielle",
+        hint: "Format A4 Paysage • Certificat officiel",
+        preview: "Aperçu en direct — Attestation A4 Paysage",
+        pageCss: "@page { size: A4 landscape; margin: 8mm; }"
+      },
+      info: {
+        title: "CinéInfo — Nouveau courrier officiel prérempli",
+        hint: "Format A4 Portrait • Courriers tournage",
+        preview: "Aperçu en direct — Courrier officiel A4 Portrait",
+        pageCss: "@page { size: A4 portrait; margin: 10mm; }"
+      },
+      pass: {
+        title: "CinéPass — Badges d'identification taille CB",
+        hint: "85,6 × 54 mm • Planche multi-cartes A4",
+        preview: "Aperçu planche — Cartes taille carte bancaire (plusieurs par feuille)",
+        pageCss: "@page { size: A4 portrait; margin: 8mm; }"
+      },
+      call: {
+        title: "CinéCall — Feuille de service du jour",
+        hint: "Format A4 Portrait • Call sheet plateau",
+        preview: "Aperçu en direct — Feuille de service du jour",
+        pageCss: "@page { size: A4 portrait; margin: 10mm; }"
+      },
+      lieux: {
+        title: "CinéLieux — Fiche & autorisation de lieu",
+        hint: "Format A4 Portrait • Accès décor",
+        preview: "Aperçu en direct — Fiche et autorisation de lieu",
+        pageCss: "@page { size: A4 portrait; margin: 10mm; }"
+      },
+      matos: {
+        title: "CinéMatos — Suivi sortie & retour matériel",
+        hint: "Format A4 Portrait • Inventaire plateau",
+        preview: "Aperçu en direct — Fiche de contrôle matériel",
+        pageCss: "@page { size: A4 portrait; margin: 10mm; }"
+      }
+    };
+
     let currentMode = "contrat";
     let passQueue = [];
     let passCounter = 1;
+
+    let callRows = [
+      { heure: "08h30", personne: "Nathan CARER", role: "Réalisation", tenue: "Plateau" },
+      { heure: "08h45", personne: "Équipe technique", role: "Caméra / Régie", tenue: "Tenue sombre" }
+    ];
+
+    let matosRows = [
+      { item: "Caméra / Smartphone + Stabilisateur", qte: "1", etat: "Sorti plateau (OK)", remarque: "Batteries chargées" },
+      { item: "Micros / Audio", qte: "1", etat: "Sorti plateau (OK)", remarque: "À vérifier fin de journée" }
+    ];
 
     function formatToday() {
       const d = new Date();
@@ -1424,60 +2012,80 @@
     function switchMode(mode) {
       currentMode = mode;
 
-      document.getElementById("tabContrat").classList.toggle("active", mode === "contrat");
-      document.getElementById("tabAttest").classList.toggle("active", mode === "attest");
-      document.getElementById("tabInfo").classList.toggle("active", mode === "info");
-      document.getElementById("tabPass").classList.toggle("active", mode === "pass");
+      const tabsMap = {
+        contrat: "tabContrat",
+        attest: "tabAttest",
+        info: "tabInfo",
+        pass: "tabPass",
+        call: "tabCall",
+        lieux: "tabLieux",
+        matos: "tabMatos"
+      };
 
-      document.getElementById("viewContrat").classList.toggle("hidden", mode !== "contrat");
-      document.getElementById("viewAttest").classList.toggle("hidden", mode !== "attest");
-      document.getElementById("viewInfo").classList.toggle("hidden", mode !== "info");
-      document.getElementById("viewPass").classList.toggle("hidden", mode !== "pass");
+      const viewsMap = {
+        contrat: "viewContrat",
+        attest: "viewAttest",
+        info: "viewInfo",
+        pass: "viewPass",
+        call: "viewCall",
+        lieux: "viewLieux",
+        matos: "viewMatos"
+      };
+
+      Object.entries(tabsMap).forEach(([k, id]) => {
+        document.getElementById(id).classList.toggle("active", k === mode);
+      });
+
+      Object.entries(viewsMap).forEach(([k, id]) => {
+        document.getElementById(id).classList.toggle("hidden", k !== mode);
+      });
+
+      const showCorePerson = ["contrat", "attest", "info", "pass"].includes(mode);
+      document.querySelectorAll(".core-person-field").forEach((el) => {
+        el.classList.toggle("hidden", !showCorePerson);
+      });
 
       document.querySelectorAll(".contrat-only").forEach((el) => {
         el.classList.toggle("hidden", mode !== "contrat");
       });
+
       document.querySelectorAll(".contrat-attest-only").forEach((el) => {
-        el.classList.toggle("hidden", mode === "info" || mode === "pass");
+        el.classList.toggle("hidden", !["contrat", "attest"].includes(mode));
       });
+
       document.querySelectorAll(".contrat-info-only").forEach((el) => {
-        el.classList.toggle("hidden", mode === "attest" || mode === "pass");
+        el.classList.toggle("hidden", !["contrat", "info"].includes(mode));
       });
+
       document.querySelectorAll(".info-only").forEach((el) => {
         el.classList.toggle("hidden", mode !== "info");
       });
+
       document.querySelectorAll(".pass-only").forEach((el) => {
         el.classList.toggle("hidden", mode !== "pass");
       });
 
-      document.getElementById("passQueueBox").classList.toggle("hidden", mode !== "pass");
+      document.querySelectorAll(".call-only").forEach((el) => {
+        el.classList.toggle("hidden", mode !== "call");
+      });
 
-      if (mode === "contrat") {
-        document.getElementById("formTitle").textContent = "CinéActe — Nouveau contrat de tournage";
-        document.getElementById("formHint").textContent = "Format A4 Portrait • Pleine page";
-        document.getElementById("previewInfo").textContent = "Aperçu en direct — Contrat pleine page A4 Portrait";
-        document.getElementById("dynamic-page-style").textContent =
-          "@page { size: A4 portrait; margin: 10mm; }";
-      } else if (mode === "attest") {
-        document.getElementById("formTitle").textContent = "CinéAttest — Nouvelle attestation officielle";
-        document.getElementById("formHint").textContent = "Format A4 Paysage • Certificat officiel";
-        document.getElementById("previewInfo").textContent = "Aperçu en direct — Attestation A4 Paysage";
-        document.getElementById("dynamic-page-style").textContent =
-          "@page { size: A4 landscape; margin: 8mm; }";
-      } else if (mode === "info") {
-        document.getElementById("formTitle").textContent = "CinéInfo — Nouveau courrier officiel prérempli";
-        document.getElementById("formHint").textContent = "Format A4 Portrait • Courriers tournage";
-        document.getElementById("previewInfo").textContent = "Aperçu en direct — Courrier officiel A4 Portrait";
-        document.getElementById("dynamic-page-style").textContent =
-          "@page { size: A4 portrait; margin: 10mm; }";
-      } else {
-        document.getElementById("formTitle").textContent = "CinéPass — Badges d'identification taille CB";
-        document.getElementById("formHint").textContent = "85,6 × 54 mm • Planche multi-cartes A4";
-        document.getElementById("previewInfo").textContent =
-          "Aperçu planche — Cartes taille carte bancaire (plusieurs par feuille)";
-        document.getElementById("dynamic-page-style").textContent =
-          "@page { size: A4 portrait; margin: 8mm; }";
-      }
+      document.querySelectorAll(".lieux-only").forEach((el) => {
+        el.classList.toggle("hidden", mode !== "lieux");
+      });
+
+      document.querySelectorAll(".matos-only").forEach((el) => {
+        el.classList.toggle("hidden", mode !== "matos");
+      });
+
+      document.getElementById("passQueueBox").classList.toggle("hidden", mode !== "pass");
+      document.getElementById("callAddBox").classList.toggle("hidden", mode !== "call");
+      document.getElementById("matosAddBox").classList.toggle("hidden", mode !== "matos");
+
+      const meta = MODE_META[mode];
+      document.getElementById("formTitle").textContent = meta.title;
+      document.getElementById("formHint").textContent = meta.hint;
+      document.getElementById("previewInfo").textContent = meta.preview;
+      document.getElementById("dynamic-page-style").textContent = meta.pageCss;
     }
 
     function buildLetterBody(modelKey, ctx) {
@@ -1619,13 +2227,12 @@
     function renderPassSheet() {
       const currentCard = getCurrentCardData();
       const cardsToRender = passQueue.length > 0 ? passQueue : [currentCard];
-
       document.getElementById("passSheet").innerHTML = cardsToRender.map(renderCardHtml).join("");
 
       const queueList = document.getElementById("queueList");
       if (passQueue.length === 0) {
         queueList.innerHTML =
-          "<span style='font-size:12px; color:#94a3b8;'>Aperçu d'une carte unique — clique sur « + Ajouter cette carte à la planche » pour en regrouper plusieurs sur la même feuille.</span>";
+          "<span style='font-size:12px; color:#94a3b8;'>Aperçu d'une carte unique — clique sur « + Ajouter cette carte à la planche » pour en regrouper plusieurs sur une même feuille.</span>";
       } else {
         queueList.innerHTML = passQueue
           .map(
@@ -1659,6 +2266,86 @@
     function viderPlanche() {
       passQueue = [];
       renderPassSheet();
+    }
+
+    function renderCallTable() {
+      document.getElementById("callTbody").innerHTML = callRows
+        .map(
+          (r, i) => `
+        <tr>
+          <td><strong>${escapeHtml(r.heure)}</strong></td>
+          <td>${escapeHtml(r.personne)}</td>
+          <td>${escapeHtml(r.role)}</td>
+          <td>${escapeHtml(r.tenue)} <span class="no-print" style="margin-left:6px; cursor:pointer; color:#dc2626;" onclick="supprimerCall(${i})">✕</span></td>
+        </tr>
+      `
+        )
+        .join("");
+    }
+
+    function ajouterLigneCall() {
+      const personne = document.getElementById("callPersonne").value.trim();
+      const role = document.getElementById("callRole").value.trim() || "Équipe";
+      const heure = document.getElementById("callHeurePers").value.trim() || "08h30";
+      const tenue = document.getElementById("callTenue").value.trim() || "—";
+      if (!personne) return;
+      callRows.push({ heure, personne, role, tenue });
+      document.getElementById("callPersonne").value = "";
+      document.getElementById("callRole").value = "";
+      document.getElementById("callTenue").value = "";
+      renderCallTable();
+    }
+
+    function supprimerCall(index) {
+      callRows.splice(index, 1);
+      renderCallTable();
+    }
+
+    function reinitialiserCallListe() {
+      callRows = [
+        { heure: "08h30", personne: "Nathan CARER", role: "Réalisation", tenue: "Plateau" }
+      ];
+      renderCallTable();
+    }
+
+    function renderMatosTable() {
+      document.getElementById("matosTbody").innerHTML = matosRows
+        .map((m, i) => {
+          let cls = "status-out";
+          if (m.etat.includes("Retourné")) cls = "status-ok";
+          else if (m.etat.includes("vérifier")) cls = "status-check";
+          return `
+            <tr>
+              <td><strong>${escapeHtml(m.item)}</strong></td>
+              <td>${escapeHtml(m.qte)}</td>
+              <td><span class="gear-status ${cls}">${escapeHtml(m.etat)}</span></td>
+              <td>${escapeHtml(m.remarque)} <span class="no-print" style="margin-left:6px; cursor:pointer; color:#dc2626;" onclick="supprimerMatos(${i})">✕</span></td>
+            </tr>
+          `;
+        })
+        .join("");
+    }
+
+    function ajouterLigneMatos() {
+      const item = document.getElementById("matosItem").value.trim();
+      const qte = document.getElementById("matosQte").value.trim() || "1";
+      const etat = document.getElementById("matosEtat").value;
+      const remarque = document.getElementById("matosRemarque").value.trim() || "—";
+      if (!item) return;
+      matosRows.push({ item, qte, etat, remarque });
+      document.getElementById("matosItem").value = "";
+      document.getElementById("matosRemarque").value = "";
+      renderMatosTable();
+    }
+
+    function supprimerMatos(index) {
+      matosRows.splice(index, 1);
+      renderMatosTable();
+    }
+
+    function reinitialiserMatosListe() {
+      matosRows = [];
+      renderMatosTable();
     }
 
     function updateDocuments() {
@@ -1779,6 +2466,52 @@
 
       // 4. Planche CinéPass
       renderPassSheet();
+
+      // 5. Feuille de service CinéCall
+      document.getElementById("callOutProjet").textContent = projet || "À renseigner";
+      document.getElementById("callOutDate").textContent =
+        document.getElementById("callDate").value.trim() || dateFait;
+      document.getElementById("callOutHeure").textContent =
+        document.getElementById("callHeureGen").value.trim() || "08h30";
+      document.getElementById("callOutLieu").textContent =
+        document.getElementById("callLieu").value.trim() || datesLieux || "À renseigner";
+      document.getElementById("callOutRepli").textContent =
+        document.getElementById("callRepli").value.trim() || "À préciser";
+      document.getElementById("callOutProd").textContent = production;
+      document.getElementById("callOutFait").textContent = lieuFait;
+      document.getElementById("callOutLieuBas").textContent = lieuFait;
+      document.getElementById("callOutDateBas").textContent = dateFait;
+      const consignes = document.getElementById("callConsignes").value.trim();
+      document.getElementById("callOutConsignes").textContent =
+        consignes || "Respect des horaires, consignes de sécurité sur le plateau et discrétion autour du tournage.";
+      renderCallTable();
+
+      // 6. Fiche lieu CinéLieux
+      const locNom = document.getElementById("locNom").value.trim();
+      const locAdresse = document.getElementById("locAdresse").value.trim();
+      const locProprio = document.getElementById("locProprio").value.trim();
+      const locCreneaux = document.getElementById("locCreneaux").value.trim();
+      const locZones = document.getElementById("locZones").value.trim();
+
+      document.getElementById("locOutProd").textContent = production.toUpperCase();
+      document.getElementById("locOutProjet").textContent = projet || "À renseigner";
+      document.getElementById("locOutNom").textContent = locNom || "À renseigner";
+      document.getElementById("locOutAdresse").textContent = locAdresse || "À renseigner";
+      document.getElementById("locOutCreneaux").textContent = locCreneaux || datesLieux || "À préciser";
+      document.getElementById("locOutProprio").textContent = locProprio || "À renseigner";
+      document.getElementById("locOutProprioSig").textContent = locProprio || "";
+      document.getElementById("locOutZones").textContent =
+        locZones ||
+        "L'équipe de tournage s'engage à respecter les zones autorisées, les horaires convenus, la sécurité des personnes et la remise en état des lieux à l'issue des prises de vues.";
+      document.getElementById("locOutFait").textContent = lieuFait;
+      document.getElementById("locOutDate").textContent = dateFait;
+
+      // 7. Fiche matériel CinéMatos
+      document.getElementById("matosOutProd").textContent = production.toUpperCase();
+      document.getElementById("matosOutProjet").textContent = projet || "À renseigner";
+      document.getElementById("matosOutLieu").textContent = lieuFait;
+      document.getElementById("matosOutDate").textContent = dateFait;
+      renderMatosTable();
     }
 
     function imprimerDocument() {
@@ -1795,9 +2528,20 @@
         "adresse",
         "contact",
         "representant",
-        "messagePerso"
+        "messagePerso",
+        "callPersonne",
+        "callRole",
+        "callTenue",
+        "locNom",
+        "locAdresse",
+        "locProprio",
+        "locCreneaux",
+        "locZones",
+        "matosItem",
+        "matosRemarque"
       ].forEach((id) => {
-        document.getElementById(id).value = "";
+        const el = document.getElementById(id);
+        if (el) el.value = "";
       });
       document.getElementById("isMinor").checked = false;
       updateDocuments();
@@ -1814,15 +2558,32 @@
         "adresse",
         "contact",
         "representant",
-        "messagePerso"
+        "messagePerso",
+        "callDate",
+        "callLieu",
+        "callRepli",
+        "callPersonne",
+        "callRole",
+        "callTenue",
+        "callConsignes",
+        "locNom",
+        "locAdresse",
+        "locProprio",
+        "locCreneaux",
+        "locZones",
+        "matosItem",
+        "matosRemarque"
       ].forEach((id) => {
-        document.getElementById(id).value = "";
+        const el = document.getElementById(id);
+        if (el) el.value = "";
       });
       document.getElementById("isMinor").checked = false;
       document.getElementById("poste").selectedIndex = 0;
       document.getElementById("cadre").selectedIndex = 0;
       document.getElementById("modeleCourrier").selectedIndex = 0;
       document.getElementById("passZone").selectedIndex = 0;
+      document.getElementById("matosQte").value = "1";
+      document.getElementById("matosEtat").selectedIndex = 0;
       passCounter = 1;
       document.getElementById("passCode").value = "PASS-001";
       applyLetterPreset();
