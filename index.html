@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CinéActe & CinéAttest — Documents de tournage</title>
+  <title>CinéActe, CinéAttest & CinéInfo</title>
   <style>
     :root {
       --bg: #0b1120;
@@ -17,7 +17,6 @@
       --gold: #d4a428;
       --gold-bright: #f5c542;
       --accent: #3b82f6;
-      --danger: #ef4444;
     }
 
     * {
@@ -43,7 +42,7 @@
     }
 
     .topbar-inner {
-      max-width: 1220px;
+      max-width: 1240px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -71,7 +70,7 @@
     .brand-title h1 {
       margin: 0;
       font-size: 18px;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.5px;
       color: #fff;
     }
 
@@ -83,6 +82,7 @@
 
     .tabs {
       display: flex;
+      flex-wrap: wrap;
       background: var(--surface);
       padding: 4px;
       border-radius: 10px;
@@ -94,9 +94,9 @@
       border: none;
       background: transparent;
       color: var(--muted);
-      padding: 9px 16px;
+      padding: 9px 14px;
       border-radius: 7px;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.15s ease;
@@ -109,7 +109,7 @@
 
     /* --- Contenu principal --- */
     .container {
-      max-width: 1220px;
+      max-width: 1240px;
       margin: 20px auto 50px;
       padding: 0 16px;
     }
@@ -138,7 +138,7 @@
       margin: 0;
       font-size: 16px;
       color: var(--gold-bright);
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
     }
 
     .card-header span {
@@ -152,6 +152,10 @@
       gap: 14px;
     }
 
+    .field.full-width {
+      grid-column: 1 / -1;
+    }
+
     .field label {
       display: block;
       font-size: 11.5px;
@@ -163,7 +167,8 @@
     }
 
     .field input,
-    .field select {
+    .field select,
+    .field textarea {
       width: 100%;
       padding: 10px 12px;
       border-radius: 8px;
@@ -171,14 +176,22 @@
       background: var(--surface-2);
       color: #fff;
       font-size: 14px;
+      font-family: inherit;
     }
 
-    .field input::placeholder {
+    .field textarea {
+      min-height: 72px;
+      resize: vertical;
+    }
+
+    .field input::placeholder,
+    .field textarea::placeholder {
       color: #64748b;
     }
 
     .field input:focus,
-    .field select:focus {
+    .field select:focus,
+    .field textarea:focus {
       outline: none;
       border-color: var(--gold);
       box-shadow: 0 0 0 2px rgba(212, 164, 40, 0.2);
@@ -226,8 +239,10 @@
 
     .preview-label {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       margin-bottom: 10px;
       font-size: 13px;
       color: var(--muted);
@@ -243,18 +258,18 @@
     }
 
     /* =========================================================
-       DOCUMENT 1 : CONTRAT (CINÉACTE - PORTRAIT A4)
+       DOCUMENT 1 : CONTRAT (CINÉACTE - A4 PORTRAIT CALIBRÉ)
        ========================================================= */
     .doc-contract {
       width: 794px;
-      min-height: 1120px;
+      min-height: 1100px;
       margin: 0 auto;
       background: #ffffff;
       color: #111827;
-      padding: 46px 54px;
+      padding: 32px 42px;
       font-family: Arial, Helvetica, sans-serif;
-      font-size: 10.8pt;
-      line-height: 1.5;
+      font-size: 10pt;
+      line-height: 1.4;
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
       display: flex;
       flex-direction: column;
@@ -265,23 +280,23 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 2.5px solid #0f2342;
-      padding-bottom: 10px;
-      margin-bottom: 18px;
+      border-bottom: 2px solid #0f2342;
+      padding-bottom: 7px;
+      margin-bottom: 10px;
     }
 
     .contract-top .tag {
       background: #0f2342;
       color: #f5c542;
-      font-size: 10px;
+      font-size: 9pt;
       font-weight: bold;
-      letter-spacing: 1.5px;
-      padding: 5px 10px;
+      letter-spacing: 1.2px;
+      padding: 4px 9px;
       text-transform: uppercase;
     }
 
     .contract-top .prod-label {
-      font-size: 11px;
+      font-size: 10pt;
       font-weight: bold;
       color: #334155;
       text-transform: uppercase;
@@ -289,72 +304,76 @@
 
     .doc-contract h1 {
       text-align: center;
-      font-size: 17pt;
+      font-size: 14.5pt;
       text-transform: uppercase;
-      letter-spacing: 1px;
+      letter-spacing: 0.8px;
       color: #0f2342;
-      margin: 6px 0 18px;
+      margin: 4px 0 12px;
     }
 
     .contract-meta {
       background: #f8fafc;
       border: 1px solid #cbd5e1;
       border-left: 4px solid #0f2342;
-      padding: 12px 16px;
-      margin-bottom: 16px;
+      padding: 9px 13px;
+      margin-bottom: 11px;
     }
 
     .contract-meta p {
-      margin: 4px 0;
+      margin: 2.5px 0;
     }
 
     .doc-contract h3 {
-      font-size: 11pt;
+      font-size: 10pt;
       text-transform: uppercase;
       color: #0f2342;
       border-bottom: 1px solid #e2e8f0;
-      padding-bottom: 4px;
-      margin: 16px 0 8px;
+      padding-bottom: 3px;
+      margin: 11px 0 5px;
     }
 
     .doc-contract p {
-      margin: 6px 0;
+      margin: 3.5px 0;
+    }
+
+    .contract-footer-block {
+      margin-top: 10px;
     }
 
     .contract-sigs {
       display: flex;
       justify-content: space-between;
-      gap: 24px;
-      margin-top: 24px;
+      gap: 18px;
+      margin-top: 10px;
     }
 
     .contract-sig-box {
       flex: 1;
       border: 1px solid #94a3b8;
-      padding: 12px 14px;
-      min-height: 115px;
+      padding: 9px 12px;
+      min-height: 88px;
       background: #fcfcfd;
     }
 
     .contract-sig-box strong {
       color: #0f2342;
-      font-size: 10.5pt;
+      font-size: 9.8pt;
     }
 
     .contract-sig-box .sub {
       color: #475569;
-      font-size: 9.5pt;
+      font-size: 9pt;
     }
 
     .contract-sig-box .mention {
-      margin-top: 10px;
-      font-size: 9pt;
+      margin-top: 6px;
+      font-size: 8.5pt;
       font-style: italic;
       color: #64748b;
     }
 
     /* =========================================================
-       DOCUMENT 2 : ATTESTATION (CINÉATTEST - PAYSAGE A4)
+       DOCUMENT 2 : ATTESTATION (CINÉATTEST - A4 PAYSAGE)
        ========================================================= */
     .doc-attest {
       width: 1040px;
@@ -530,6 +549,142 @@
       margin-top: 26px;
     }
 
+    /* =========================================================
+       DOCUMENT 3 : COURRIER OFFICIEL (CINÉINFO - A4 PORTRAIT)
+       ========================================================= */
+    .doc-letter {
+      width: 794px;
+      min-height: 1100px;
+      margin: 0 auto;
+      background: #ffffff;
+      color: #111827;
+      padding: 36px 46px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 10.3pt;
+      line-height: 1.48;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .letter-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2.5px solid #0f2342;
+      padding-bottom: 10px;
+      margin-bottom: 18px;
+    }
+
+    .letter-banner .brand-pill {
+      background: #0f2342;
+      color: #f5c542;
+      font-weight: bold;
+      font-size: 9.5pt;
+      letter-spacing: 1.4px;
+      padding: 5px 10px;
+      text-transform: uppercase;
+    }
+
+    .letter-banner .ref-info {
+      text-align: right;
+      font-size: 9.5pt;
+      color: #475569;
+    }
+
+    .letter-addresses {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 18px;
+    }
+
+    .sender-box {
+      flex: 1;
+      font-size: 9.8pt;
+      color: #1e293b;
+    }
+
+    .recipient-box {
+      flex: 1;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #d4a428;
+      padding: 10px 14px;
+      font-size: 10pt;
+    }
+
+    .letter-date-place {
+      text-align: right;
+      font-size: 10pt;
+      color: #1e293b;
+      margin-bottom: 14px;
+    }
+
+    .letter-subject {
+      background: #f1f5f9;
+      border-left: 4px solid #0f2342;
+      padding: 9px 14px;
+      margin-bottom: 14px;
+      font-size: 10.3pt;
+    }
+
+    .letter-recap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 16px;
+      background: #fafbfc;
+      border: 1px solid #e2e8f0;
+      padding: 10px 14px;
+      margin: 12px 0 16px;
+      font-size: 9.8pt;
+    }
+
+    .letter-recap div strong {
+      color: #0f2342;
+    }
+
+    .letter-body p {
+      margin: 7px 0;
+    }
+
+    .letter-sign {
+      margin-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+    }
+
+    .letter-sign .note-box {
+      font-size: 8.8pt;
+      color: #64748b;
+      max-width: 340px;
+    }
+
+    .letter-sign .sig-zone {
+      min-width: 240px;
+      border-top: 1.5px solid #0f2342;
+      padding-top: 8px;
+      text-align: center;
+    }
+
+    .letter-sign .sig-zone strong {
+      color: #0f2342;
+      font-size: 10.5pt;
+    }
+
+    .letter-sign .sig-zone .sig-space {
+      height: 56px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      font-size: 8.8pt;
+      color: #64748b;
+      font-style: italic;
+    }
+
     .footer-note {
       text-align: center;
       font-size: 12px;
@@ -538,7 +693,7 @@
     }
 
     /* =========================================================
-       IMPRESSION (PORTRAIT OU PAYSAGE SELON L'ONGLET ACTIF)
+       IMPRESSION A4 CALIBRÉE (ZÉRO DÉBORDEMENT)
        ========================================================= */
     @media print {
       body {
@@ -556,24 +711,54 @@
         margin: 0 !important;
         padding: 0 !important;
         max-width: none !important;
+        width: 100% !important;
         overflow: visible !important;
       }
       .doc-contract,
+      .doc-letter {
+        box-shadow: none !important;
+        margin: 0 !important;
+        width: 100% !important;
+        min-height: auto !important;
+        height: auto !important;
+        padding: 4mm 6mm !important;
+        font-size: 9.6pt !important;
+        line-height: 1.35 !important;
+        page-break-inside: avoid;
+      }
+      .doc-contract h1 {
+        font-size: 13.5pt !important;
+        margin: 2px 0 8px !important;
+      }
+      .doc-contract h3 {
+        font-size: 9.6pt !important;
+        margin: 8px 0 4px !important;
+      }
+      .contract-meta {
+        padding: 7px 11px !important;
+        margin-bottom: 8px !important;
+      }
+      .contract-sigs {
+        margin-top: 8px !important;
+        gap: 14px !important;
+      }
+      .contract-sig-box {
+        min-height: 76px !important;
+        padding: 7px 10px !important;
+      }
       .doc-attest {
         box-shadow: none !important;
         margin: 0 !important;
         width: 100% !important;
+        min-height: 184mm !important;
         page-break-inside: avoid;
-      }
-      .doc-attest {
-        min-height: 185mm !important;
       }
     }
   </style>
   <style id="dynamic-page-style">
     @page {
       size: A4 portrait;
-      margin: 14mm;
+      margin: 10mm;
     }
   </style>
 </head>
@@ -583,38 +768,59 @@
       <div class="brand">
         <span class="brand-badge">STUDIO</span>
         <div class="brand-title">
-          <h1>CinéActe &amp; CinéAttest</h1>
-          <p>Générateur rapide de contrats et d'attestations • Signé Nathan CARER</p>
+          <h1>CinéActe • CinéAttest • CinéInfo</h1>
+          <p>Contrats, attestations &amp; courriers officiels • Signé Nathan CARER</p>
         </div>
       </div>
 
-      <nav class="tabs" aria-label="Choix du document">
+      <nav class="tabs" aria-label="Choix du module">
         <button id="tabContrat" class="tab-btn active" type="button" onclick="switchMode('contrat')">
           CinéActe (Contrat)
         </button>
         <button id="tabAttest" class="tab-btn" type="button" onclick="switchMode('attest')">
           CinéAttest (Attestation)
         </button>
+        <button id="tabInfo" class="tab-btn" type="button" onclick="switchMode('info')">
+          CinéInfo (Courrier officiel)
+        </button>
       </nav>
     </div>
   </header>
 
   <main class="container">
-    <!-- FORMULAIRE COMMUN + CHAMPS SPÉCIFIQUES -->
     <section class="card">
       <div class="card-header">
         <h2 id="formTitle">CinéActe — Nouveau contrat de tournage</h2>
-        <span id="formHint">Format A4 Portrait • Deux exemplaires</span>
+        <span id="formHint">Format A4 Portrait • Tient sur 1 page</span>
       </div>
 
       <div class="form-grid">
+        <!-- Modèle de courrier uniquement en mode CinéInfo -->
+        <div class="field info-only hidden full-width">
+          <label for="modeleCourrier">Type de courrier officiel prérempli</label>
+          <select id="modeleCourrier" onchange="applyLetterPreset()">
+            <option value="convocation">
+              1. Convocation / Avis officiel de tournage (dates, heures, lieu, rôle)
+            </option>
+            <option value="autorisation">
+              2. Demande d'autorisation de tournage / Accès à un lieu
+            </option>
+            <option value="parents">
+              3. Note d'information aux parents / représentant légal (mineur)
+            </option>
+            <option value="note_equipe">
+              4. Note d'information officielle équipe / partenaires
+            </option>
+          </select>
+        </div>
+
         <div class="field">
           <label for="projet">Nom du projet (court métrage / film)</label>
           <input id="projet" type="text" placeholder="Ex. : Ce qu'il en reste" />
         </div>
 
         <div class="field">
-          <label for="poste">Poste / Métier sur le tournage</label>
+          <label for="poste">Poste / Métier / Fonction</label>
           <select id="poste">
             <option value="acteur">Acteur / Comédien</option>
             <option value="figurant">Figurant / Silhouette</option>
@@ -626,12 +832,12 @@
 
         <div class="field">
           <label for="precision">Précision rôle / personnage / poste</label>
-          <input id="precision" type="text" placeholder="Ex. : Rôle de Léo, Perchman..." />
+          <input id="precision" type="text" placeholder="Ex. : Rôle principal, régie plateau..." />
         </div>
 
         <div class="field">
-          <label for="datesLieux">Dates et lieux de tournage</label>
-          <input id="datesLieux" type="text" placeholder="Ex. : 14 & 15 décembre — Lorient" />
+          <label for="datesLieux">Dates, heures et lieux de tournage</label>
+          <input id="datesLieux" type="text" placeholder="Ex. : 14/12 à 9h — Lorient" />
         </div>
 
         <div class="field">
@@ -640,18 +846,18 @@
         </div>
 
         <div class="field">
-          <label for="nom">Nom</label>
-          <input id="nom" type="text" placeholder="NOM" />
+          <label for="nom">Nom / Organisation destinataire</label>
+          <input id="nom" type="text" placeholder="NOM ou Destinataire" />
         </div>
 
-        <div class="field">
+        <div class="field contrat-attest-only">
           <label for="naissance">Date de naissance</label>
-          <input id="naissance" type="text" placeholder="Ex. : 15/04/2008" />
+          <input id="naissance" type="text" placeholder="Ex. : 15/04/2009" />
         </div>
 
-        <div class="field contrat-only">
-          <label for="adresse">Adresse postale</label>
-          <input id="adresse" type="text" placeholder="Adresse complète" />
+        <div class="field contrat-info-only">
+          <label for="adresse">Adresse postale / Coordonnées</label>
+          <input id="adresse" type="text" placeholder="Adresse ou coordonnées" />
         </div>
 
         <div class="field contrat-only">
@@ -679,6 +885,16 @@
           </select>
         </div>
 
+        <div class="field info-only hidden full-width">
+          <label for="objetCourrier">Objet du courrier</label>
+          <input id="objetCourrier" type="text" />
+        </div>
+
+        <div class="field info-only hidden full-width">
+          <label for="messagePerso">Informations complémentaires / Consignes (optionnel)</label>
+          <textarea id="messagePerso" placeholder="Ex. : Prévoir une tenue sombre, rendez-vous devant l'entrée principale..."></textarea>
+        </div>
+
         <div class="field">
           <label for="production">Nom de la production</label>
           <input id="production" type="text" value="La Production" />
@@ -700,7 +916,7 @@
           Imprimer / Enregistrer en PDF
         </button>
         <button class="btn btn-blue" type="button" onclick="nouvellePersonne()">
-          Personne suivante (garder le projet)
+          Personne / Destinataire suivant
         </button>
         <button class="btn btn-ghost" type="button" onclick="toutEffacer()">
           Tout effacer
@@ -708,14 +924,13 @@
       </div>
     </section>
 
-    <!-- APERÇU EN DIRECT -->
     <div class="preview-label">
-      <span id="previewInfo">Aperçu en direct — Contrat prêt à imprimer (A4 Portrait)</span>
-      <span>Astuce : sur téléphone, choisis « Enregistrer au format PDF » dans le menu d'impression</span>
+      <span id="previewInfo">Aperçu en direct — Contrat calibré A4 Portrait</span>
+      <span>Astuce : choisis « Enregistrer au format PDF » dans la fenêtre d'impression</span>
     </div>
 
     <div class="preview-scroll">
-      <!-- ==================== VUE CONTRAT ==================== -->
+      <!-- ==================== 1. CONTRAT (CINÉACTE) ==================== -->
       <article id="viewContrat" class="doc-contract">
         <div>
           <div class="contract-top">
@@ -728,7 +943,7 @@
           <div class="contract-meta">
             <p><strong>Projet audiovisuel :</strong> <span id="cProjet">À renseigner</span></p>
             <p><strong>Poste / Fonction :</strong> <span id="cPoste">Acteur / Comédien</span></p>
-            <p><strong>Dates et lieux prévus :</strong> <span id="cDates">À définir selon planning</span></p>
+            <p><strong>Dates, heures et lieux :</strong> <span id="cDates">À définir selon planning de tournage</span></p>
           </div>
 
           <h3>1. Identité du participant</h3>
@@ -753,8 +968,8 @@
           <p id="cDroits"></p>
         </div>
 
-        <div>
-          <p style="margin-bottom: 14px;">
+        <div class="contract-footer-block">
+          <p style="margin-bottom: 8px;">
             Fait à <strong id="cLieu">Lorient</strong>, le <strong id="cDate"></strong>,
             en deux exemplaires originaux.
           </p>
@@ -775,7 +990,7 @@
         </div>
       </article>
 
-      <!-- ==================== VUE ATTESTATION ==================== -->
+      <!-- ==================== 2. ATTESTATION (CINÉATTEST) ==================== -->
       <article id="viewAttest" class="doc-attest hidden">
         <div>
           <div class="cert-top">
@@ -825,10 +1040,69 @@
           </div>
         </div>
       </article>
+
+      <!-- ==================== 3. COURRIER OFFICIEL (CINÉINFO) ==================== -->
+      <article id="viewInfo" class="doc-letter hidden">
+        <div>
+          <div class="letter-banner">
+            <span class="brand-pill">CinéInfo • Courrier officiel</span>
+            <div class="ref-info">
+              <strong id="lProdTop">La Production</strong><br />
+              Réalisation : Nathan CARER
+            </div>
+          </div>
+
+          <div class="letter-addresses">
+            <div class="sender-box">
+              <strong>Expéditeur :</strong><br />
+              Nathan CARER — Réalisation / Direction<br />
+              Production : <span id="lProdExp">La Production</span><br />
+              Lieu d'émission : <span id="lLieuExp">Lorient</span>
+            </div>
+
+            <div class="recipient-box">
+              <strong>À l'attention de :</strong><br />
+              <span id="lDestNom">Prénom NOM / Destinataire</span><br />
+              <span id="lDestAdresse" style="color:#475569; font-size:9.3pt;"></span>
+            </div>
+          </div>
+
+          <div class="letter-date-place">
+            Fait à <strong id="lLieu">Lorient</strong>, le <strong id="lDate"></strong>.
+          </div>
+
+          <div class="letter-subject">
+            <strong>Objet :</strong> <span id="lObjet">Convocation officielle de tournage</span>
+          </div>
+
+          <div class="letter-recap">
+            <div><strong>Projet :</strong> <span id="lProjet">À renseigner</span></div>
+            <div><strong>Poste / Fonction :</strong> <span id="lPoste">Acteur / Comédien</span></div>
+            <div style="grid-column: 1 / -1;">
+              <strong>Dates, horaires et lieux :</strong> <span id="lDates">À préciser</span>
+            </div>
+          </div>
+
+          <div class="letter-body" id="lCorps"></div>
+        </div>
+
+        <div class="letter-sign">
+          <div class="note-box">
+            Document officiel d'information établi pour l'organisation du tournage du projet
+            <strong id="lProjetFoot">« À renseigner »</strong>.
+          </div>
+
+          <div class="sig-zone">
+            <strong>Nathan CARER</strong><br />
+            <span style="font-size:9pt; color:#475569;">Réalisation — <span id="lProdSig">La Production</span></span>
+            <div class="sig-space">Signature &amp; cachet</div>
+          </div>
+        </div>
+      </article>
     </div>
 
     <p class="footer-note">
-      CinéActe &amp; CinéAttest • Outil d'organisation de tournage pour projets indépendants et courts métrages.
+      CinéActe • CinéAttest • CinéInfo — Outil de production &amp; réalisation.
     </p>
   </main>
 
@@ -837,6 +1111,7 @@
       acteur: {
         titreContrat: "Acteur / Comédien",
         texteAttest: "en qualité d'Acteur / Comédien",
+        texteInfo: "Acteur / Comédien",
         mission:
           "Interpréter le rôle attribué selon les indications de la mise en scène, participer aux répétitions convenues ainsi qu'aux journées de tournage prévues.",
         droits:
@@ -845,6 +1120,7 @@
       figurant: {
         titreContrat: "Figurant / Silhouette",
         texteAttest: "en qualité de Figurant / Silhouette",
+        texteInfo: "Figurant / Silhouette",
         mission:
           "Participer aux scènes de figuration ou de silhouette selon les directives de la réalisation et de la régie sur le lieu de tournage.",
         droits:
@@ -853,6 +1129,7 @@
       regisseur: {
         titreContrat: "Régisseur général / plateau",
         texteAttest: "en qualité de Régisseur",
+        texteInfo: "Régisseur",
         mission:
           "Assurer l'organisation logistique du tournage, l'accueil de l'équipe sur les lieux de prise de vues, la gestion matérielle et le bon déroulement du plateau.",
         droits:
@@ -861,6 +1138,7 @@
       cameraman: {
         titreContrat: "Caméraman / Cadreur",
         texteAttest: "en qualité de Caméraman / Cadreur",
+        texteInfo: "Caméraman / Cadreur",
         mission:
           "Assurer le cadrage, les mouvements de caméra et la prise de vues image en accord avec les choix artistiques de la réalisation.",
         droits:
@@ -869,10 +1147,26 @@
       technique: {
         titreContrat: "Membre de l'équipe technique",
         texteAttest: "au sein de l'équipe technique",
+        texteInfo: "Équipe technique",
         mission:
           "Apporter son concours technique lors de la préparation et/ou du tournage du projet selon les indications de la réalisation.",
         droits:
           "Le participant autorise l'utilisation de son image ou de sa voix si elle apparaît dans le cadre du making-of ou de la promotion du projet."
+      }
+    };
+
+    const LETTER_PRESETS = {
+      convocation: {
+        objet: "Convocation officielle de tournage"
+      },
+      autorisation: {
+        objet: "Demande d'autorisation de tournage / Accès aux lieux"
+      },
+      parents: {
+        objet: "Information officielle relative à la participation au tournage"
+      },
+      note_equipe: {
+        objet: "Note d'information officielle — Organisation du tournage"
       }
     };
 
@@ -886,35 +1180,162 @@
       return `${dd}/${mm}/${yyyy}`;
     }
 
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function applyLetterPreset() {
+      const key = document.getElementById("modeleCourrier").value;
+      const preset = LETTER_PRESETS[key];
+      if (preset) {
+        document.getElementById("objetCourrier").value = preset.objet;
+      }
+      updateDocuments();
+    }
+
     function switchMode(mode) {
       currentMode = mode;
-      const isContrat = mode === "contrat";
 
-      document.getElementById("tabContrat").classList.toggle("active", isContrat);
-      document.getElementById("tabAttest").classList.toggle("active", !isContrat);
+      document.getElementById("tabContrat").classList.toggle("active", mode === "contrat");
+      document.getElementById("tabAttest").classList.toggle("active", mode === "attest");
+      document.getElementById("tabInfo").classList.toggle("active", mode === "info");
 
-      document.getElementById("viewContrat").classList.toggle("hidden", !isContrat);
-      document.getElementById("viewAttest").classList.toggle("hidden", isContrat);
+      document.getElementById("viewContrat").classList.toggle("hidden", mode !== "contrat");
+      document.getElementById("viewAttest").classList.toggle("hidden", mode !== "attest");
+      document.getElementById("viewInfo").classList.toggle("hidden", mode !== "info");
 
       document.querySelectorAll(".contrat-only").forEach((el) => {
-        el.classList.toggle("hidden", !isContrat);
+        el.classList.toggle("hidden", mode !== "contrat");
+      });
+      document.querySelectorAll(".contrat-attest-only").forEach((el) => {
+        el.classList.toggle("hidden", mode === "info");
+      });
+      document.querySelectorAll(".contrat-info-only").forEach((el) => {
+        el.classList.toggle("hidden", mode === "attest");
+      });
+      document.querySelectorAll(".info-only").forEach((el) => {
+        el.classList.toggle("hidden", mode !== "info");
       });
 
-      document.getElementById("formTitle").textContent = isContrat
-        ? "CinéActe — Nouveau contrat de tournage"
-        : "CinéAttest — Nouvelle attestation officielle";
+      if (mode === "contrat") {
+        document.getElementById("formTitle").textContent = "CinéActe — Nouveau contrat de tournage";
+        document.getElementById("formHint").textContent = "Format A4 Portrait • Tient sur 1 page";
+        document.getElementById("previewInfo").textContent = "Aperçu en direct — Contrat calibré A4 Portrait";
+        document.getElementById("dynamic-page-style").textContent =
+          "@page { size: A4 portrait; margin: 10mm; }";
+      } else if (mode === "attest") {
+        document.getElementById("formTitle").textContent = "CinéAttest — Nouvelle attestation officielle";
+        document.getElementById("formHint").textContent = "Format A4 Paysage • Certificat officiel";
+        document.getElementById("previewInfo").textContent = "Aperçu en direct — Attestation A4 Paysage";
+        document.getElementById("dynamic-page-style").textContent =
+          "@page { size: A4 landscape; margin: 8mm; }";
+      } else {
+        document.getElementById("formTitle").textContent = "CinéInfo — Nouveau courrier officiel prérempli";
+        document.getElementById("formHint").textContent = "Format A4 Portrait • Convocation / Autorisation / Info";
+        document.getElementById("previewInfo").textContent = "Aperçu en direct — Courrier officiel A4 Portrait";
+        document.getElementById("dynamic-page-style").textContent =
+          "@page { size: A4 portrait; margin: 10mm; }";
+      }
+    }
 
-      document.getElementById("formHint").textContent = isContrat
-        ? "Format A4 Portrait • Deux exemplaires"
-        : "Format A4 Paysage • Certificat officiel";
+    function buildLetterBody(modelKey, ctx) {
+      const pProjet = `<strong>« ${escapeHtml(ctx.projet)} »</strong>`;
+      const pPoste = `<strong>${escapeHtml(ctx.posteLabel)}</strong>`;
+      const pDates = `<strong>${escapeHtml(ctx.datesLieux)}</strong>`;
+      const pDest = `<strong>${escapeHtml(ctx.destinataire)}</strong>`;
+      const extra = ctx.messagePerso
+        ? `<p><strong>Informations complémentaires :</strong> ${escapeHtml(ctx.messagePerso).replace(/\n/g, "<br>")}</p>`
+        : "";
 
-      document.getElementById("previewInfo").textContent = isContrat
-        ? "Aperçu en direct — Contrat prêt à imprimer (A4 Portrait)"
-        : "Aperçu en direct — Attestation prête à imprimer (A4 Paysage)";
+      if (modelKey === "autorisation") {
+        return `
+          <p>Madame, Monsieur,</p>
+          <p>
+            Dans le cadre de la préparation et de la réalisation du projet audiovisuel ${pProjet},
+            nous sollicitons l'autorisation de procéder à des prises de vues et à l'organisation du tournage
+            selon les indications suivantes : ${pDates}.
+          </p>
+          <p>
+            La mission concernée porte notamment sur le poste / rôle de ${pPoste}, sous la responsabilité
+            de <strong>Nathan CARER</strong> et de <strong>${escapeHtml(ctx.production)}</strong>.
+          </p>
+          <p>
+            Nous nous engageons à respecter les lieux, les horaires convenus, la sécurité des personnes et
+            des biens, ainsi que l'ensemble des consignes qui nous seront indiquées.
+          </p>
+          ${extra}
+          <p>
+            Nous restons à votre entière disposition pour tout complément d'information et vous remercions
+            par avance de l'attention portée à cette demande.
+          </p>
+        `;
+      }
 
-      document.getElementById("dynamic-page-style").textContent = isContrat
-        ? "@page { size: A4 portrait; margin: 14mm; }"
-        : "@page { size: A4 landscape; margin: 8mm; }";
+      if (modelKey === "parents") {
+        return `
+          <p>Madame, Monsieur,</p>
+          <p>
+            Par la présente, nous vous informons officiellement que ${pDest} est amené(e) à participer
+            au tournage du projet ${pProjet}, en qualité de ${pPoste}.
+          </p>
+          <p>
+            Le tournage est prévu aux dates, horaires et lieux suivants : ${pDates}. L'activité se déroule
+            sous la direction de <strong>Nathan CARER</strong> pour le compte de <strong>${escapeHtml(ctx.production)}</strong>.
+          </p>
+          <p>
+            Toutes les dispositions d'organisation, de ponctualité et de sécurité sur le plateau seront
+            appliquées tout au long de la présence de l'intéressé(e).
+          </p>
+          ${extra}
+          <p>
+            Nous restons disponibles pour échanger avec vous si nécessaire et vous prions d'agréer,
+            Madame, Monsieur, l'expression de nos salutations distinguées.
+          </p>
+        `;
+      }
+
+      if (modelKey === "note_equipe") {
+        return `
+          <p>Bonjour à toutes et à tous,</p>
+          <p>
+            Cette note officielle précise les modalités d'organisation relatives au projet ${pProjet}
+            pour la fonction / le rôle de ${pPoste}, à destination de ${pDest}.
+          </p>
+          <p>
+            Les dates, horaires et lieux retenus sont les suivants : ${pDates}. Chaque membre est invité
+            à se présenter à l'heure afin de garantir le bon déroulement des prises de vues.
+          </p>
+          ${extra}
+          <p>
+            Merci pour votre implication et votre sérieux dans la préparation de ce tournage.
+          </p>
+        `;
+      }
+
+      // Par défaut : convocation officielle de tournage
+      return `
+        <p>Bonjour ${pDest},</p>
+        <p>
+          Par le présent courrier officiel, vous êtes convié(e) à participer au tournage du projet
+          ${pProjet} en qualité de ${pPoste}.
+        </p>
+        <p>
+          Les dates, horaires et lieux de rendez-vous sont fixés comme suit : ${pDates}. Merci de
+          prévoir d'arriver en avance afin de faciliter l'accueil, le briefing et la mise en place.
+        </p>
+        <p>
+          En cas d'imprévu ou de modification d'horaire, merci d'en informer la réalisation /
+          la production dans les meilleurs délais.
+        </p>
+        ${extra}
+        <p>
+          Nous vous remercions pour votre participation et nous réjouissons de travailler avec vous sur ce projet.
+        </p>
+      `;
     }
 
     function updateDocuments() {
@@ -924,7 +1345,8 @@
       const precision = document.getElementById("precision").value.trim();
       const datesLieux = document.getElementById("datesLieux").value.trim();
       const prenom = document.getElementById("prenom").value.trim();
-      const nom = document.getElementById("nom").value.trim().toUpperCase();
+      const nom = document.getElementById("nom").value.trim();
+      const nomUpper = nom.toUpperCase();
       const naissance = document.getElementById("naissance").value.trim();
       const adresse = document.getElementById("adresse").value.trim();
       const contact = document.getElementById("contact").value.trim();
@@ -933,14 +1355,20 @@
       const production = document.getElementById("production").value.trim() || "La Production";
       const lieuFait = document.getElementById("lieuFait").value.trim() || "Lorient";
       const dateFait = document.getElementById("dateFait").value.trim() || formatToday();
+      const modeleCourrier = document.getElementById("modeleCourrier").value;
+      const objetCourrier = document.getElementById("objetCourrier").value.trim();
+      const messagePerso = document.getElementById("messagePerso").value.trim();
 
-      // Sauvegarde légère des préférences récurrentes
       try {
         localStorage.setItem("cine_production", production);
         localStorage.setItem("cine_lieu", lieuFait);
       } catch (e) {}
 
-      // Mise à jour Contrat (CinéActe)
+      const fullNomPrenom = nomUpper || prenom ? `${nomUpper} ${prenom}`.trim() : "NOM Prénom";
+      const fullPrenomNom = prenom || nomUpper ? `${prenom} ${nomUpper}`.trim() : "Prénom NOM";
+      const destinataireTexte = prenom || nom ? `${prenom} ${nom}`.trim() : "Destinataire";
+
+      // 1. Mise à jour Contrat (CinéActe)
       document.getElementById("cProdTop").textContent = production.toUpperCase();
       document.getElementById("cProdSig").textContent = production;
       document.getElementById("cProjet").textContent = projet || "À renseigner";
@@ -948,10 +1376,6 @@
         ? `${roleObj.titreContrat} — ${precision}`
         : roleObj.titreContrat;
       document.getElementById("cDates").textContent = datesLieux || "À définir selon planning de tournage";
-
-      const fullNomPrenom = nom || prenom ? `${nom} ${prenom}`.trim() : "NOM Prénom";
-      const fullPrenomNom = prenom || nom ? `${prenom} ${nom}`.trim() : "Prénom NOM";
-
       document.getElementById("cNomPrenom").textContent = fullNomPrenom;
       document.getElementById("cParticipantSig").textContent = fullPrenomNom;
       document.getElementById("cNaissance").textContent = naissance || "Non renseignée";
@@ -972,7 +1396,7 @@
       document.getElementById("cLieu").textContent = lieuFait;
       document.getElementById("cDate").textContent = dateFait;
 
-      // Mise à jour Attestation (CinéAttest)
+      // 2. Mise à jour Attestation (CinéAttest)
       document.getElementById("aProdTop").textContent = production.toUpperCase();
       document.getElementById("aProdSig").textContent = production;
       document.getElementById("aNomPrenom").textContent = fullPrenomNom;
@@ -993,6 +1417,35 @@
       document.getElementById("aDates").textContent = `Tournage effectué : ${datesLieux || "À renseigner"}`;
       document.getElementById("aLieu").textContent = lieuFait;
       document.getElementById("aDate").textContent = dateFait;
+
+      // 3. Mise à jour Courrier officiel (CinéInfo)
+      const posteInfo = precision
+        ? `${roleObj.texteInfo} (${precision})`
+        : roleObj.texteInfo;
+
+      document.getElementById("lProdTop").textContent = production;
+      document.getElementById("lProdExp").textContent = production;
+      document.getElementById("lProdSig").textContent = production;
+      document.getElementById("lLieuExp").textContent = lieuFait;
+      document.getElementById("lLieu").textContent = lieuFait;
+      document.getElementById("lDate").textContent = dateFait;
+      document.getElementById("lDestNom").textContent = destinataireTexte;
+      document.getElementById("lDestAdresse").textContent = adresse;
+      document.getElementById("lObjet").textContent =
+        objetCourrier || LETTER_PRESETS[modeleCourrier].objet;
+      document.getElementById("lProjet").textContent = projet || "À renseigner";
+      document.getElementById("lProjetFoot").textContent = `« ${projet || "À renseigner"} »`;
+      document.getElementById("lPoste").textContent = posteInfo;
+      document.getElementById("lDates").textContent = datesLieux || "À préciser";
+
+      document.getElementById("lCorps").innerHTML = buildLetterBody(modeleCourrier, {
+        projet: projet || "À renseigner",
+        posteLabel: posteInfo,
+        datesLieux: datesLieux || "À préciser",
+        destinataire: destinataireTexte,
+        production,
+        messagePerso
+      });
     }
 
     function imprimerDocument() {
@@ -1001,26 +1454,42 @@
     }
 
     function nouvellePersonne() {
-      ["precision", "prenom", "nom", "naissance", "adresse", "contact", "representant"].forEach(
-        (id) => {
-          document.getElementById(id).value = "";
-        }
-      );
+      [
+        "precision",
+        "prenom",
+        "nom",
+        "naissance",
+        "adresse",
+        "contact",
+        "representant",
+        "messagePerso"
+      ].forEach((id) => {
+        document.getElementById(id).value = "";
+      });
       updateDocuments();
     }
 
     function toutEffacer() {
-      ["projet", "precision", "datesLieux", "prenom", "nom", "naissance", "adresse", "contact", "representant"].forEach(
-        (id) => {
-          document.getElementById(id).value = "";
-        }
-      );
+      [
+        "projet",
+        "precision",
+        "datesLieux",
+        "prenom",
+        "nom",
+        "naissance",
+        "adresse",
+        "contact",
+        "representant",
+        "messagePerso"
+      ].forEach((id) => {
+        document.getElementById(id).value = "";
+      });
       document.getElementById("poste").selectedIndex = 0;
       document.getElementById("cadre").selectedIndex = 0;
-      updateDocuments();
+      document.getElementById("modeleCourrier").selectedIndex = 0;
+      applyLetterPreset();
     }
 
-    // Initialisation
     (function init() {
       document.getElementById("dateFait").value = formatToday();
       try {
@@ -1030,7 +1499,9 @@
         if (savedLieu) document.getElementById("lieuFait").value = savedLieu;
       } catch (e) {}
 
-      document.querySelectorAll("input, select").forEach((el) => {
+      applyLetterPreset();
+
+      document.querySelectorAll("input, select, textarea").forEach((el) => {
         el.addEventListener("input", updateDocuments);
         el.addEventListener("change", updateDocuments);
       });
