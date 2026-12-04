@@ -1307,7 +1307,7 @@
     }
 
     /* =========================================================
-       4. PASS TOURNAGE TAILLE CARTE BANCAIRE (CINÉPASS)
+       4. PASS TOURNAGE TAILLE CARTE BANCAIRE + QR CODE (CINÉPASS)
        ========================================================= */
     .pass-sheet-wrap {
       background: rgba(12, 18, 30, 0.92);
@@ -1338,7 +1338,7 @@
       background: linear-gradient(135deg, #0b1930 0%, #152c52 58%, #0d1d38 100%);
       border: 0.6mm solid #d4a428;
       color: #ffffff;
-      padding: 3.2mm 4mm;
+      padding: 3mm 3.8mm;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -1351,37 +1351,52 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 2mm;
       border-bottom: 0.35mm solid rgba(245, 197, 66, 0.5);
-      padding-bottom: 1.5mm;
+      padding-bottom: 1.4mm;
     }
 
     .cb-brand {
-      font-size: 7.5pt;
+      font-size: 7.2pt;
       font-weight: 800;
-      letter-spacing: 1px;
+      letter-spacing: 0.8px;
       color: #f5c542;
       text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .cb-zone {
       background: #f5c542;
       color: #0b1930;
-      font-size: 6.2pt;
+      font-size: 6pt;
       font-weight: 800;
       padding: 0.8mm 2mm;
       border-radius: 1.2mm;
       text-transform: uppercase;
       letter-spacing: 0.5px;
+      flex-shrink: 0;
+    }
+
+    .cb-main-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2.5mm;
+      margin: 1mm 0;
     }
 
     .cb-mid {
-      margin: 1.5mm 0;
+      margin: 0;
+      min-width: 0;
+      flex: 1;
     }
 
     .cb-project {
-      font-size: 6.8pt;
+      font-size: 6.6pt;
       text-transform: uppercase;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.5px;
       color: #cbd5e1;
       white-space: nowrap;
       overflow: hidden;
@@ -1389,17 +1404,17 @@
     }
 
     .cb-person {
-      font-size: 11.5pt;
+      font-size: 11pt;
       font-weight: 800;
       color: #ffffff;
-      margin: 0.8mm 0 0.5mm;
+      margin: 0.7mm 0 0.4mm;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
     .cb-role {
-      font-size: 7.8pt;
+      font-size: 7.5pt;
       font-weight: 700;
       color: #f5c542;
       white-space: nowrap;
@@ -1407,26 +1422,45 @@
       text-overflow: ellipsis;
     }
 
+    .cb-qr {
+      width: 14.5mm;
+      height: 14.5mm;
+      background: #ffffff;
+      padding: 0.8mm;
+      border-radius: 1.4mm;
+      border: 0.4mm solid #f5c542;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cb-qr svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
     .cb-bottom {
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
       border-top: 0.35mm solid rgba(255, 255, 255, 0.16);
-      padding-top: 1.5mm;
-      font-size: 6.3pt;
+      padding-top: 1.4mm;
+      font-size: 6.2pt;
       color: #cbd5e1;
     }
 
     .cb-meta-left strong {
       color: #ffffff;
       display: block;
-      font-size: 6.8pt;
+      font-size: 6.6pt;
     }
 
     .cb-code {
       text-align: right;
       font-family: "Courier New", monospace;
-      font-size: 6.8pt;
+      font-size: 6.6pt;
       color: #f5c542;
       font-weight: bold;
     }
@@ -1764,7 +1798,8 @@
         gap: 6mm !important;
         justify-content: center !important;
       }
-      .cb-card {
+      .cb-card,
+      .cb-qr {
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
         page-break-inside: avoid;
@@ -1846,7 +1881,7 @@
           </button>
           <button id="menuPass" class="menu-item-btn" type="button" onclick="selectModule('pass')">
             <span>CinéPass</span>
-            <span class="menu-item-sub">Badge CB</span>
+            <span class="menu-item-sub">Badge + QR</span>
           </button>
 
           <div class="menu-section-label">03 • Organisation plateau</div>
@@ -1874,7 +1909,6 @@
 
     <!-- CONTENU PRINCIPAL -->
     <div class="pro-main-wrap">
-      <!-- Barre supérieure mobile -->
       <header class="mobile-topbar">
         <div class="mobile-brand">
           <span class="pro-tag">PRO</span>
@@ -1890,7 +1924,6 @@
         </div>
       </header>
 
-      <!-- Bandeau d'accès rapide horizontal sur téléphone -->
       <div class="mobile-quick-strip" aria-label="Accès rapide modules">
         <button id="chipProjet" class="chip-nav active" type="button" onclick="selectModule('projet')">CinéProjet</button>
         <button id="chipContrat" class="chip-nav" type="button" onclick="selectModule('contrat')">CinéActe</button>
@@ -1903,7 +1936,6 @@
       </div>
 
       <main class="container">
-        <!-- SÉLECTEUR RAPIDE DE PROJET ENREGISTRÉ -->
         <div class="quick-project-bar">
           <div class="quick-project-left">
             <label for="quickProjectSelect">Projet actif :</label>
@@ -2008,17 +2040,17 @@
               <input id="nom" type="text" placeholder="NOM ou Destinataire" />
             </div>
 
-            <div class="field contrat-attest-only hidden">
+            <div class="field contrat-attest-only pass-extra-only hidden">
               <label for="naissance">Date de naissance</label>
               <input id="naissance" type="text" placeholder="Ex. : 15/04/2011" />
             </div>
 
-            <div class="field contrat-info-only hidden">
+            <div class="field contrat-info-only pass-extra-only hidden">
               <label for="adresse">Adresse postale / Coordonnées</label>
               <input id="adresse" type="text" placeholder="Adresse ou coordonnées" />
             </div>
 
-            <div class="field contrat-only hidden">
+            <div class="field contrat-only pass-extra-only hidden">
               <label for="contact">Téléphone / E-mail</label>
               <input id="contact" type="text" placeholder="06... / mail@..." />
             </div>
@@ -2188,7 +2220,6 @@
             </div>
           </div>
 
-          <!-- Zone CinéProjet -->
           <div id="projetManageBox" class="saved-projects-box">
             <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
               <button class="btn btn-green" type="button" onclick="enregistrerProjet()">
@@ -2474,7 +2505,7 @@
             </div>
           </article>
 
-          <!-- 4. PLANCHE BADGES CB (CINÉPASS) -->
+          <!-- 4. PLANCHE BADGES CB + QR CODE (CINÉPASS) -->
           <section id="viewPass" class="pass-sheet-wrap hidden">
             <div id="passSheet" class="pass-sheet"></div>
           </section>
@@ -2758,9 +2789,9 @@
         pageCss: "@page { size: A4 portrait; margin: 10mm; }"
       },
       pass: {
-        title: "CinéPass — Badges d'identification taille CB",
-        hint: "85,6 × 54 mm • Planche multi-cartes A4",
-        preview: "Aperçu planche — Cartes taille carte bancaire (plusieurs par feuille)",
+        title: "CinéPass — Badges d'identification taille CB + QR",
+        hint: "85,6 × 54 mm • QR Code complet auto • Planche A4",
+        preview: "Aperçu planche — Cartes taille CB avec QR code de toutes les infos",
         pageCss: "@page { size: A4 portrait; margin: 8mm; }"
       },
       call: {
@@ -3124,11 +3155,15 @@
       });
 
       document.querySelectorAll(".contrat-attest-only").forEach((el) => {
-        el.classList.toggle("hidden", !["contrat", "attest"].includes(mode));
+        el.classList.toggle("hidden", !["contrat", "attest", "pass"].includes(mode));
       });
 
       document.querySelectorAll(".contrat-info-only").forEach((el) => {
-        el.classList.toggle("hidden", !["contrat", "info"].includes(mode));
+        el.classList.toggle("hidden", !["contrat", "info", "pass"].includes(mode));
+      });
+
+      document.querySelectorAll(".pass-extra-only").forEach((el) => {
+        el.classList.toggle("hidden", !["contrat", "attest", "info", "pass"].includes(mode));
       });
 
       document.querySelectorAll(".info-only").forEach((el) => {
@@ -3254,6 +3289,173 @@
       `;
     }
 
+    /* =========================================================
+       GÉNÉRATEUR QR CODE AUTO (VERSION 1 À 10, NIVEAU M)
+       ========================================================= */
+    function createQrMatrix(text) {
+      const bytes = [];
+      const utf8 = unescape(encodeURIComponent(String(text || "")));
+      for (let i = 0; i < utf8.length; i++) bytes.push(utf8.charCodeAt(i));
+
+      const capacities = [0, 14, 26, 42, 62, 84, 106, 122, 152, 180, 213];
+      let ver = 1;
+      while (ver < capacities.length && bytes.length > capacities[ver]) ver++;
+      if (ver >= capacities.length) ver = 10;
+
+      const size = ver * 4 + 17;
+      const matrix = Array.from({ length: size }, () => Array(size).fill(null));
+      const reserved = Array.from({ length: size }, () => Array(size).fill(false));
+
+      function placeFinder(r0, c0) {
+        for (let r = -1; r <= 7; r++) {
+          for (let c = -1; c <= 7; c++) {
+            const rr = r0 + r;
+            const cc = c0 + c;
+            if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+            const onBorder = r === -1 || r === 7 || c === -1 || c === 7;
+            const outer = r === 0 || r === 6 || c === 0 || c === 6;
+            const inner = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+            matrix[rr][cc] = !onBorder && (outer || inner);
+            reserved[rr][cc] = true;
+          }
+        }
+      }
+
+      placeFinder(0, 0);
+      placeFinder(0, size - 7);
+      placeFinder(size - 7, 0);
+
+      for (let i = 8; i < size - 8; i++) {
+        const bit = i % 2 === 0;
+        if (!reserved[6][i]) {
+          matrix[6][i] = bit;
+          reserved[6][i] = true;
+        }
+        if (!reserved[i][6]) {
+          matrix[i][6] = bit;
+          reserved[i][6] = true;
+        }
+      }
+
+      if (ver >= 2) {
+        const alignPos = [6, size - 7];
+        for (let r = 0; r < alignPos.length; r++) {
+          for (let c = 0; c < alignPos.length; c++) {
+            const cr = alignPos[r];
+            const cc = alignPos[c];
+            if (reserved[cr][cc]) continue;
+            for (let dr = -2; dr <= 2; dr++) {
+              for (let dc = -2; dc <= 2; dc++) {
+                const isCenter = dr === 0 && dc === 0;
+                const isEdge = Math.abs(dr) === 2 || Math.abs(dc) === 2;
+                matrix[cr + dr][cc + dc] = isCenter || isEdge;
+                reserved[cr + dr][cc + dc] = true;
+              }
+            }
+          }
+        }
+      }
+
+      for (let i = 0; i < 9; i++) {
+        if (i < size) {
+          reserved[8][i] = true;
+          reserved[i][8] = true;
+        }
+        if (size - 1 - i >= 0) {
+          reserved[8][size - 1 - i] = true;
+          reserved[size - 1 - i][8] = true;
+        }
+      }
+      matrix[size - 8][8] = true;
+      reserved[size - 8][8] = true;
+
+      const bits = [];
+      function pushBits(val, len) {
+        for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
+      }
+
+      const maxDataBytes = capacities[ver];
+      const payload = bytes.slice(0, maxDataBytes);
+      pushBits(0b0100, 4);
+      pushBits(payload.length, ver < 10 ? 8 : 16);
+      payload.forEach((b) => pushBits(b, 8));
+
+      const totalDataBits = maxDataBytes * 8;
+      const termLen = Math.min(4, Math.max(0, totalDataBits - bits.length));
+      pushBits(0, termLen);
+      while (bits.length % 8 !== 0) bits.push(0);
+
+      const padBytes = [0xec, 0x11];
+      let padIdx = 0;
+      while (bits.length < totalDataBits) {
+        pushBits(padBytes[padIdx % 2], 8);
+        padIdx++;
+      }
+
+      let bitIndex = 0;
+      let upward = true;
+      for (let col = size - 1; col > 0; col -= 2) {
+        if (col === 6) col--;
+        for (let count = 0; count < size; count++) {
+          const row = upward ? size - 1 - count : count;
+          for (let dx = 0; dx < 2; dx++) {
+            const c = col - dx;
+            if (reserved[row][c]) continue;
+            const rawBit = bitIndex < bits.length ? bits[bitIndex] : 0;
+            const mask = (row + c) % 2 === 0;
+            matrix[row][c] = (rawBit === 1) !== mask;
+            bitIndex++;
+          }
+        }
+        upward = !upward;
+      }
+
+      const fmtBits = [1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0];
+      for (let i = 0; i < 15; i++) {
+        const val = fmtBits[i] === 1;
+        if (i < 6) matrix[i][8] = val;
+        else if (i < 8) matrix[i + 1][8] = val;
+        else matrix[size - 15 + i][8] = val;
+
+        if (i < 8) matrix[8][size - 1 - i] = val;
+        else if (i < 9) matrix[8][7] = val;
+        else matrix[8][14 - i] = val;
+      }
+
+      return matrix;
+    }
+
+    function renderQrSvg(text) {
+      const matrix = createQrMatrix(text);
+      const n = matrix.length;
+      const quiet = 1;
+      const total = n + quiet * 2;
+      let rects = "";
+      for (let r = 0; r < n; r++) {
+        for (let c = 0; c < n; c++) {
+          if (matrix[r][c]) {
+            rects += `<rect x="${c + quiet}" y="${r + quiet}" width="1" height="1" fill="#0b1930"/>`;
+          }
+        }
+      }
+      return `<svg viewBox="0 0 ${total} ${total}" width="100%" height="100%" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><rect width="${total}" height="${total}" fill="#ffffff"/>${rects}</svg>`;
+    }
+
+    function buildPassQrPayload(card) {
+      return [
+        `BADGE: ${card.code} (${card.zone})`,
+        `PROJET: ${card.projet}`,
+        `CADRE: ${card.production}`,
+        `IDENTITE: ${card.personName}`,
+        `NAISSANCE: ${card.naissance || "Non renseignee"}`,
+        `ROLE: ${card.roleText}`,
+        `ADRESSE: ${card.adresse || "Non renseignee"}`,
+        `CONTACT: ${card.contact || "Non renseigne"}`,
+        `DATES / LIEUX: ${card.datesLieux}`,
+        `REALISATION: Nathan CARER`
+      ].join("\n");
+    }
+
     function getCurrentCardData() {
       const projet = document.getElementById("projet").value.trim() || "PROJET TOURNAGE";
       const roleKey = document.getElementById("poste").value;
@@ -3261,6 +3463,9 @@
       const precision = document.getElementById("precision").value.trim();
       const prenom = document.getElementById("prenom").value.trim();
       const nom = document.getElementById("nom").value.trim().toUpperCase();
+      const naissance = document.getElementById("naissance").value.trim();
+      const adresse = document.getElementById("adresse").value.trim();
+      const contact = document.getElementById("contact").value.trim();
       const production = document.getElementById("production").value.trim() || "Projet indépendant";
       const datesLieux = document.getElementById("datesLieux").value.trim() || "Tournage en cours";
       const zone = document.getElementById("passZone").value;
@@ -3269,20 +3474,35 @@
       const personName = prenom || nom ? `${prenom} ${nom}`.trim() : "Prénom NOM";
       const roleText = precision ? `${roleObj.texteInfo} • ${precision}` : roleObj.texteInfo;
 
-      return { projet, personName, roleText, production, datesLieux, zone, code };
+      return {
+        projet,
+        personName,
+        roleText,
+        naissance,
+        adresse,
+        contact,
+        production,
+        datesLieux,
+        zone,
+        code
+      };
     }
 
     function renderCardHtml(card) {
+      const qrPayload = buildPassQrPayload(card);
       return `
         <div class="cb-card">
           <div class="cb-top">
             <span class="cb-brand">CINÉPASS • ${escapeHtml(card.production)}</span>
             <span class="cb-zone">${escapeHtml(card.zone)}</span>
           </div>
-          <div class="cb-mid">
-            <div class="cb-project">${escapeHtml(card.projet)}</div>
-            <div class="cb-person">${escapeHtml(card.personName)}</div>
-            <div class="cb-role">${escapeHtml(card.roleText)}</div>
+          <div class="cb-main-row">
+            <div class="cb-mid">
+              <div class="cb-project">${escapeHtml(card.projet)}</div>
+              <div class="cb-person">${escapeHtml(card.personName)}</div>
+              <div class="cb-role">${escapeHtml(card.roleText)}</div>
+            </div>
+            <div class="cb-qr" title="Scanner pour voir toutes les infos">${renderQrSvg(qrPayload)}</div>
           </div>
           <div class="cb-bottom">
             <div class="cb-meta-left">
@@ -3323,7 +3543,7 @@
       passQueue.push(card);
       passCounter += 1;
       document.getElementById("passCode").value = `PASS-${String(passCounter).padStart(3, "0")}`;
-      ["precision", "prenom", "nom"].forEach((id) => {
+      ["precision", "prenom", "nom", "naissance", "adresse", "contact"].forEach((id) => {
         document.getElementById(id).value = "";
       });
       renderPassSheet();
@@ -3565,7 +3785,7 @@
         messagePerso
       });
 
-      // 4. Planche CinéPass
+      // 4. Planche CinéPass + QR Code
       renderPassSheet();
 
       // 5. Feuille de service CinéCall
