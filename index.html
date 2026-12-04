@@ -4,26 +4,33 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CinéActe Studio — WorkStation Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js"></script>
   <style>
     :root {
-      --chassis-bg: #030509;
-      --chassis-panel: #080c14;
-      --chassis-elevated: #0d1320;
-      --chassis-input: #11192a;
-      --chassis-line: rgba(245, 197, 66, 0.22);
-      --chassis-line-soft: rgba(148, 163, 184, 0.16);
-      --glow-gold: rgba(245, 197, 66, 0.18);
-      --glow-blue: rgba(59, 130, 246, 0.14);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --navy: #0f2342;
-      --navy-light: #1e3a68;
-      --gold: #d4a428;
-      --gold-bright: #f5c542;
-      --accent: #3b82f6;
+      --bg-base: #060911;
+      --bg-surface: #0c1220;
+      --bg-elevated: #121b2e;
+      --bg-input: #0a101d;
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --border-accent: rgba(245, 197, 66, 0.34);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --gold: #f5c542;
+      --gold-dark: #c99716;
+      --blue: #3b82f6;
       --emerald: #10b981;
       --rose: #ef4444;
-      --sidebar-w: 268px;
+      --navy: #0f2342;
+      --navy-light: #1e3a68;
+      --sidebar-w: 270px;
+      --radius-lg: 16px;
+      --radius-md: 11px;
+      --radius-sm: 8px;
+      --shadow-card: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.03) inset;
     }
 
     * {
@@ -34,19 +41,18 @@
     body {
       margin: 0;
       padding: 0;
-      background-color: var(--chassis-bg);
-      color: var(--text);
-      font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       min-height: 100vh;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
     body {
       background-image:
-        radial-gradient(ellipse 75% 45% at 50% -8%, var(--glow-gold), transparent 65%),
-        radial-gradient(ellipse 55% 40% at 88% 18%, var(--glow-blue), transparent 60%),
-        radial-gradient(ellipse 50% 45% at 12% 85%, rgba(245, 197, 66, 0.08), transparent 65%),
-        linear-gradient(180deg, #050811 0%, #030509 100%);
+        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(245, 197, 66, 0.11), transparent 65%),
+        radial-gradient(ellipse 50% 40% at 90% 15%, rgba(59, 130, 246, 0.09), transparent 60%);
     }
 
     .hidden {
@@ -54,7 +60,7 @@
     }
 
     /* =========================================================
-       ÉCRAN DE VERROUILLAGE CHÂSSIS NOIR RAYONNANT
+       ÉCRAN DE VERROUILLAGE
        ========================================================= */
     .lock-screen {
       min-height: 100vh;
@@ -66,91 +72,94 @@
 
     .lock-card {
       width: 100%;
-      max-width: 430px;
-      background: linear-gradient(165deg, rgba(16, 23, 38, 0.96), rgba(6, 9, 16, 0.98));
-      border: 1px solid var(--chassis-line);
-      border-top: 3px solid var(--gold-bright);
-      border-radius: 18px;
-      padding: 30px 24px;
-      box-shadow:
-        0 0 0 1px rgba(255, 255, 255, 0.03) inset,
-        0 0 42px rgba(245, 197, 66, 0.14),
-        0 26px 60px rgba(0, 0, 0, 0.85);
+      max-width: 420px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-accent);
+      border-top: 3px solid var(--gold);
+      border-radius: var(--radius-lg);
+      padding: 32px 26px;
+      box-shadow: var(--shadow-card);
     }
 
     .lock-badge {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       background: rgba(245, 197, 66, 0.12);
-      color: var(--gold-bright);
-      border: 1px solid rgba(245, 197, 66, 0.4);
-      font-size: 10.5px;
-      font-weight: 800;
-      letter-spacing: 1.5px;
+      color: var(--gold);
+      border: 1px solid rgba(245, 197, 66, 0.32);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       padding: 5px 10px;
       border-radius: 999px;
-      margin-bottom: 12px;
-      box-shadow: 0 0 16px rgba(245, 197, 66, 0.18);
+      margin-bottom: 14px;
     }
 
     .lock-card h1 {
-      margin: 0 0 6px;
-      font-size: 22px;
-      color: #fff;
+      margin: 0 0 8px;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
     }
 
     .lock-card p {
-      margin: 0 0 18px;
+      margin: 0 0 20px;
       font-size: 13.5px;
-      color: var(--muted);
-      line-height: 1.45;
+      color: var(--text-muted);
+      line-height: 1.5;
     }
 
     .lock-input {
       width: 100%;
       padding: 12px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--chassis-line-soft);
-      background: var(--chassis-input);
-      color: #fff;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-input);
+      color: var(--text-main);
       font-size: 15px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
     .lock-input:focus {
       outline: none;
-      border-color: var(--gold-bright);
-      box-shadow: 0 0 0 3px rgba(245, 197, 66, 0.2);
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(245, 197, 66, 0.16);
     }
 
     .lock-remember {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
       font-size: 13px;
       color: #cbd5e1;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
       cursor: pointer;
     }
 
     .lock-remember input {
-      accent-color: var(--gold-bright);
+      accent-color: var(--gold);
       width: 16px;
       height: 16px;
-      cursor: pointer;
     }
 
     .lock-btn {
       width: 100%;
       border: none;
-      border-radius: 10px;
+      border-radius: var(--radius-sm);
       padding: 12px 16px;
       font-size: 14.5px;
-      font-weight: 800;
-      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
-      color: #050811;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: #060911;
       cursor: pointer;
-      box-shadow: 0 0 24px rgba(245, 197, 66, 0.35);
+      transition: filter 0.15s ease;
+    }
+
+    .lock-btn:hover {
+      filter: brightness(1.06);
     }
 
     .lock-error {
@@ -159,12 +168,12 @@
       color: #fca5a5;
       background: rgba(239, 68, 68, 0.14);
       border: 1px solid rgba(239, 68, 68, 0.35);
-      padding: 9px 12px;
-      border-radius: 8px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
     }
 
     /* =========================================================
-       ARCHITECTURE LOGICIEL PRO (SIDEBAR PC + BARRE MOBILE)
+       ARCHITECTURE LOGICIEL PRO
        ========================================================= */
     .software-shell {
       display: flex;
@@ -175,9 +184,8 @@
     .pro-sidebar {
       width: var(--sidebar-w);
       flex-shrink: 0;
-      background: linear-gradient(180deg, rgba(10, 15, 26, 0.98) 0%, rgba(5, 8, 15, 0.99) 100%);
-      border-right: 1px solid var(--chassis-line);
-      box-shadow: 4px 0 32px rgba(0, 0, 0, 0.65), 1px 0 18px rgba(245, 197, 66, 0.07);
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border-subtle);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -186,13 +194,12 @@
       left: 0;
       bottom: 0;
       z-index: 40;
-      transition: transform 0.22s ease;
+      transition: transform 0.2s ease;
     }
 
     .sidebar-brand {
-      padding: 18px 16px 14px;
-      border-bottom: 1px solid var(--chassis-line-soft);
-      background: radial-gradient(circle at top left, rgba(245, 197, 66, 0.14), transparent 70%);
+      padding: 20px 18px 16px;
+      border-bottom: 1px solid var(--border-subtle);
     }
 
     .sidebar-brand-top {
@@ -200,58 +207,66 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .pro-tag {
-      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
-      color: #050811;
+      background: var(--gold);
+      color: #060911;
       font-size: 10px;
-      font-weight: 900;
-      letter-spacing: 1.3px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      padding: 4px 8px;
+      padding: 3px 8px;
       border-radius: 6px;
-      box-shadow: 0 0 14px rgba(245, 197, 66, 0.35);
     }
 
-    .status-dot {
-      font-size: 10.5px;
+    .sync-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.12);
       color: #6ee7b7;
-      font-weight: 700;
+      border: 1px solid rgba(16, 185, 129, 0.28);
+    }
+
+    .sync-pill.local-only {
+      background: rgba(148, 163, 184, 0.12);
+      color: #cbd5e1;
+      border-color: rgba(148, 163, 184, 0.25);
     }
 
     .sidebar-brand h2 {
       margin: 0;
-      font-size: 16.5px;
-      color: #fff;
-      letter-spacing: 0.3px;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
     }
 
     .sidebar-brand p {
-      margin: 3px 0 0;
-      font-size: 11.5px;
-      color: var(--muted);
+      margin: 4px 0 0;
+      font-size: 12px;
+      color: var(--text-muted);
     }
 
     .sidebar-nav {
-      padding: 12px 10px;
+      padding: 14px 12px;
       overflow-y: auto;
       flex: 1;
     }
 
     .menu-section-label {
-      font-size: 10px;
-      font-weight: 800;
+      font-size: 10.5px;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 1.1px;
-      color: var(--gold);
-      padding: 10px 8px 5px;
-      margin-top: 6px;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+      padding: 12px 10px 6px;
     }
 
     .menu-section-label:first-child {
-      margin-top: 0;
+      padding-top: 2px;
     }
 
     .menu-item-btn {
@@ -263,61 +278,62 @@
       border: 1px solid transparent;
       background: transparent;
       color: #cbd5e1;
-      padding: 9px 11px;
-      border-radius: 9px;
-      font-size: 13px;
-      font-weight: 700;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      font-weight: 600;
       text-align: left;
       cursor: pointer;
       margin-bottom: 3px;
-      transition: all 0.14s ease;
+      transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
     }
 
     .menu-item-btn:hover {
       background: rgba(255, 255, 255, 0.04);
       color: #fff;
-      border-color: rgba(148, 163, 184, 0.16);
     }
 
     .menu-item-btn.active {
-      background: linear-gradient(90deg, rgba(245, 197, 66, 0.2), rgba(245, 197, 66, 0.06));
-      color: var(--gold-bright);
-      border-color: rgba(245, 197, 66, 0.45);
-      box-shadow: 0 0 18px rgba(245, 197, 66, 0.12);
+      background: rgba(245, 197, 66, 0.13);
+      color: var(--gold);
+      border-color: rgba(245, 197, 66, 0.35);
     }
 
     .menu-item-sub {
-      font-size: 10px;
+      font-size: 10.5px;
       font-weight: 600;
-      color: var(--muted);
-      text-transform: uppercase;
+      color: var(--text-dim);
+      font-family: "JetBrains Mono", monospace;
     }
 
     .menu-item-btn.active .menu-item-sub {
-      color: rgba(245, 197, 66, 0.8);
+      color: var(--gold);
     }
 
     .sidebar-footer {
-      padding: 12px;
-      border-top: 1px solid var(--chassis-line-soft);
-      background: rgba(4, 7, 13, 0.85);
+      padding: 14px 12px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
-    .btn-lock-side {
+    .btn-side {
       width: 100%;
-      border: 1px solid var(--chassis-line-soft);
-      background: var(--chassis-elevated);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
       color: #e2e8f0;
       padding: 9px 12px;
-      border-radius: 9px;
+      border-radius: var(--radius-sm);
       font-size: 12.5px;
-      font-weight: 700;
+      font-weight: 600;
       cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease;
     }
 
-    .btn-lock-side:hover {
-      border-color: var(--gold-bright);
-      color: var(--gold-bright);
+    .btn-side:hover {
+      border-color: var(--gold);
+      color: var(--gold);
     }
 
     .pro-main-wrap {
@@ -333,11 +349,10 @@
       position: sticky;
       top: 0;
       z-index: 35;
-      background: rgba(6, 9, 17, 0.96);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--chassis-line);
-      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.7), 0 1px 16px rgba(245, 197, 66, 0.09);
-      padding: 10px 14px;
+      background: rgba(12, 18, 32, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 11px 14px;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
@@ -351,7 +366,7 @@
 
     .mobile-brand strong {
       font-size: 15px;
-      color: #fff;
+      font-weight: 800;
     }
 
     .mobile-actions {
@@ -361,31 +376,31 @@
     }
 
     .btn-menu-mobile {
-      border: 1px solid rgba(245, 197, 66, 0.45);
+      border: 1px solid var(--border-accent);
       background: rgba(245, 197, 66, 0.12);
-      color: var(--gold-bright);
-      padding: 7px 11px;
-      border-radius: 8px;
+      color: var(--gold);
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
       font-size: 12.5px;
-      font-weight: 800;
+      font-weight: 700;
       cursor: pointer;
     }
 
     .btn-lock-mobile {
-      border: 1px solid var(--chassis-line-soft);
-      background: var(--chassis-elevated);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
       color: #e2e8f0;
       padding: 7px 10px;
-      border-radius: 8px;
+      border-radius: var(--radius-sm);
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 600;
       cursor: pointer;
     }
 
     .mobile-quick-strip {
       display: none;
-      background: rgba(8, 12, 22, 0.95);
-      border-bottom: 1px solid var(--chassis-line-soft);
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
       padding: 8px 12px;
       gap: 6px;
       overflow-x: auto;
@@ -394,28 +409,30 @@
     }
 
     .chip-nav {
-      border: 1px solid var(--chassis-line-soft);
-      background: var(--chassis-elevated);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
       color: #cbd5e1;
-      padding: 6px 11px;
+      padding: 6px 12px;
       border-radius: 999px;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 600;
       cursor: pointer;
       flex-shrink: 0;
     }
 
     .chip-nav.active {
-      background: var(--gold-bright);
-      color: #050811;
-      border-color: var(--gold-bright);
+      background: var(--gold);
+      color: #060911;
+      border-color: var(--gold);
+      font-weight: 700;
     }
 
     .sidebar-backdrop {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.72);
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(2px);
       z-index: 38;
     }
 
@@ -424,31 +441,30 @@
     }
 
     /* =========================================================
-       CONTENEUR, BANDEAU PROJET RAPIDE & CARTES RAYONNANTES
+       CONTENEUR & CARTES
        ========================================================= */
     .container {
       width: 100%;
-      max-width: 1220px;
-      margin: 22px auto 56px;
-      padding: 0 20px;
+      max-width: 1200px;
+      margin: 24px auto 60px;
+      padding: 0 22px;
     }
 
-    .quick-project-bar {
-      background: linear-gradient(145deg, rgba(13, 19, 32, 0.95), rgba(7, 11, 20, 0.97));
-      border: 1px solid var(--chassis-line-soft);
-      border-left: 3px solid var(--emerald);
-      border-radius: 14px;
-      padding: 12px 16px;
-      margin-bottom: 18px;
+    .top-utility-bar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), 0 0 20px rgba(16, 185, 129, 0.06);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 13px 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
 
-    .quick-project-left {
+    .top-utility-left {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -457,41 +473,41 @@
       min-width: 0;
     }
 
-    .quick-project-left label {
-      font-size: 11px;
-      font-weight: 800;
+    .top-utility-left label {
+      font-size: 11.5px;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.7px;
-      color: #6ee7b7;
+      letter-spacing: 0.06em;
+      color: var(--gold);
     }
 
-    .quick-project-left select {
-      min-width: 210px;
+    .top-utility-left select {
+      min-width: 220px;
       max-width: 100%;
       flex: 1;
       padding: 8px 12px;
-      border-radius: 9px;
-      border: 1px solid var(--chassis-line-soft);
-      background: var(--chassis-input);
-      color: #fff;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-input);
+      color: var(--text-main);
       font-size: 13.5px;
     }
 
-    .quick-project-status {
+    .top-utility-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
       font-size: 12px;
-      color: var(--muted);
+      color: var(--text-muted);
     }
 
     .card {
-      background: linear-gradient(160deg, rgba(13, 19, 32, 0.96) 0%, rgba(6, 9, 17, 0.98) 100%);
-      border: 1px solid var(--chassis-line);
-      border-radius: 16px;
-      padding: 22px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 24px;
       margin-bottom: 22px;
-      box-shadow:
-        0 0 0 1px rgba(255, 255, 255, 0.025) inset,
-        0 0 36px rgba(245, 197, 66, 0.07),
-        0 20px 46px rgba(0, 0, 0, 0.75);
+      box-shadow: var(--shadow-card);
     }
 
     .card-header {
@@ -499,44 +515,49 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 16px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--chassis-line-soft);
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-subtle);
     }
 
     .card-header h2 {
       margin: 0;
-      font-size: 16.5px;
-      color: var(--gold-bright);
-      text-shadow: 0 0 18px rgba(245, 197, 66, 0.25);
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
     }
 
     .pill-info {
-      background: rgba(17, 25, 42, 0.95);
-      border: 1px solid var(--chassis-line-soft);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
       color: #cbd5e1;
       font-size: 11.5px;
-      padding: 5px 11px;
+      font-weight: 600;
+      padding: 5px 12px;
       border-radius: 999px;
     }
 
     .section-subtitle {
       grid-column: 1 / -1;
       font-size: 11px;
-      font-weight: 800;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.9px;
-      color: var(--gold-bright);
-      border-bottom: 1px dashed rgba(245, 197, 66, 0.25);
-      padding-bottom: 5px;
-      margin-top: 6px;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 6px;
+      margin-top: 8px;
+    }
+
+    .section-subtitle:first-child {
+      margin-top: 0;
     }
 
     .form-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+      gap: 15px;
     }
 
     .field.full-width {
@@ -545,10 +566,8 @@
 
     .field label {
       display: block;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
+      font-size: 11.5px;
+      font-weight: 600;
       color: #cbd5e1;
       margin-bottom: 6px;
     }
@@ -558,106 +577,100 @@
     .field textarea {
       width: 100%;
       padding: 10px 12px;
-      border-radius: 9px;
-      border: 1px solid var(--chassis-line-soft);
-      background: var(--chassis-input);
-      color: #fff;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-input);
+      color: var(--text-main);
       font-size: 14px;
       font-family: inherit;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
     .field textarea {
-      min-height: 72px;
+      min-height: 76px;
       resize: vertical;
     }
 
     .field input::placeholder,
     .field textarea::placeholder {
-      color: #64748b;
+      color: var(--text-dim);
     }
 
     .field input:focus,
     .field select:focus,
     .field textarea:focus {
       outline: none;
-      border-color: var(--gold-bright);
-      box-shadow: 0 0 0 3px rgba(245, 197, 66, 0.18);
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(245, 197, 66, 0.15);
     }
 
     .checkbox-row {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
       padding-top: 8px;
     }
 
     .checkbox-row input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
-      accent-color: var(--gold-bright);
+      width: 17px;
+      height: 17px;
+      accent-color: var(--gold);
       cursor: pointer;
     }
 
     .checkbox-row label {
       margin: 0 !important;
-      text-transform: none !important;
       font-size: 13px !important;
       cursor: pointer;
     }
 
     /* =========================================================
-       BIBLIOTHÈQUE DES PROJETS ENREGISTRÉS (CINÉPROJET)
+       BIBLIOTHÈQUE DES PROJETS & SYNCHRO CLOUD
        ========================================================= */
     .saved-projects-box {
-      margin-top: 18px;
-      padding-top: 16px;
-      border-top: 1px solid var(--chassis-line-soft);
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-subtle);
     }
 
     .saved-projects-box h3 {
-      margin: 0 0 10px;
-      font-size: 13px;
+      margin: 0 0 12px;
+      font-size: 12.5px;
+      font-weight: 700;
       color: #e2e8f0;
       text-transform: uppercase;
-      letter-spacing: 0.7px;
+      letter-spacing: 0.06em;
     }
 
     .projects-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
       gap: 12px;
     }
 
     .project-item {
-      background: rgba(12, 18, 31, 0.95);
-      border: 1px solid var(--chassis-line-soft);
-      border-radius: 12px;
-      padding: 13px 14px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 10px;
-      transition: all 0.15s ease;
-    }
-
-    .project-item:hover {
-      border-color: rgba(245, 197, 66, 0.35);
     }
 
     .project-item.selected {
-      border-color: var(--gold-bright);
-      box-shadow: 0 0 22px rgba(245, 197, 66, 0.14);
+      border-color: var(--gold);
+      box-shadow: 0 0 0 1px rgba(245, 197, 66, 0.35);
     }
 
     .project-item-format {
       display: inline-block;
-      background: rgba(59, 130, 246, 0.16);
+      background: rgba(59, 130, 246, 0.15);
       color: #93c5fd;
-      border: 1px solid rgba(59, 130, 246, 0.35);
+      border: 1px solid rgba(59, 130, 246, 0.3);
       font-size: 10.5px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
+      font-weight: 700;
       padding: 2px 8px;
       border-radius: 999px;
       margin-bottom: 6px;
@@ -665,30 +678,58 @@
 
     .project-item-title {
       font-size: 15px;
-      font-weight: 800;
+      font-weight: 700;
       color: #fff;
       margin: 0 0 4px;
     }
 
     .project-item-meta {
       font-size: 12px;
-      color: var(--muted);
-      line-height: 1.4;
+      color: var(--text-muted);
+      line-height: 1.45;
     }
 
     .project-item-actions {
       display: flex;
-      flex-wrap: wrap;
       gap: 6px;
       padding-top: 8px;
-      border-top: 1px solid rgba(148, 163, 184, 0.14);
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .sync-box {
+      margin-top: 22px;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .sync-box h4 {
+      margin: 0 0 6px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .sync-box p {
+      margin: 0 0 12px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .sync-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
     }
 
     .btn-sm {
-      padding: 6px 10px;
+      padding: 6px 11px;
       font-size: 12px;
       border-radius: 7px;
-      font-weight: 700;
+      font-weight: 600;
       border: none;
       cursor: pointer;
     }
@@ -699,9 +740,9 @@
     }
 
     .btn-del {
-      background: rgba(239, 68, 68, 0.16);
+      background: rgba(239, 68, 68, 0.14);
       color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.38);
+      border: 1px solid rgba(239, 68, 68, 0.3);
     }
 
     .btn-del:hover {
@@ -713,14 +754,14 @@
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-top: 18px;
-      padding-top: 14px;
-      border-top: 1px solid var(--chassis-line-soft);
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-subtle);
     }
 
     .btn {
       border: none;
-      border-radius: 9px;
+      border-radius: var(--radius-sm);
       padding: 10px 16px;
       font-size: 13.5px;
       font-weight: 700;
@@ -728,7 +769,11 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      transition: transform 0.06s ease;
+      transition: filter 0.15s ease, transform 0.06s ease;
+    }
+
+    .btn:hover {
+      filter: brightness(1.05);
     }
 
     .btn:active {
@@ -736,13 +781,12 @@
     }
 
     .btn-gold {
-      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
-      color: #050811;
-      box-shadow: 0 0 20px rgba(245, 197, 66, 0.25);
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: #060911;
     }
 
     .btn-blue {
-      background: var(--accent);
+      background: var(--blue);
       color: #fff;
     }
 
@@ -752,9 +796,9 @@
     }
 
     .btn-ghost {
-      background: var(--chassis-elevated);
+      background: var(--bg-elevated);
       color: #e2e8f0;
-      border: 1px solid var(--chassis-line-soft);
+      border: 1px solid var(--border-subtle);
     }
 
     .preview-label {
@@ -765,43 +809,63 @@
       gap: 8px;
       margin-bottom: 10px;
       font-size: 12.5px;
-      color: var(--muted);
+      color: var(--text-muted);
     }
 
     .preview-scroll {
       overflow-x: auto;
-      padding-bottom: 14px;
+      padding-bottom: 16px;
       -webkit-overflow-scrolling: touch;
     }
 
     /* =========================================================
-       0. COURRIER OFFICIEL COMPLET DE PROJET (CINÉPROJET — 18 PARAGRAPHES)
+       DOCUMENTS IMPRIMABLES (CINÉPROJET, CINÉACTE, CINÉATTEST, CINÉINFO)
        ========================================================= */
-    .doc-project-letter {
+    .doc-project-letter,
+    .doc-contract,
+    .doc-letter,
+    .doc-call,
+    .doc-location,
+    .doc-gear {
       width: 794px;
-      min-height: 1120px;
+      min-height: 1100px;
       margin: 0 auto;
       background: #ffffff;
       color: #111827;
       padding: 36px 46px;
       font-family: Arial, Helvetica, sans-serif;
-      font-size: 9.8pt;
-      line-height: 1.46;
-      box-shadow: 0 0 40px rgba(245, 197, 66, 0.12), 0 20px 50px rgba(0, 0, 0, 0.75);
+      font-size: 10pt;
+      line-height: 1.45;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
     }
 
-    .proj-letter-banner {
+    .doc-contract,
+    .doc-letter,
+    .doc-location,
+    .doc-gear {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .proj-letter-banner,
+    .contract-top,
+    .letter-banner,
+    .loc-banner {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 2.5px solid #0f2342;
+      border-bottom: 2.5px solid var(--navy);
       padding-bottom: 10px;
       margin-bottom: 14px;
     }
 
-    .proj-letter-badge {
-      background: #0f2342;
-      color: #f5c542;
+    .proj-letter-badge,
+    .contract-top .tag,
+    .letter-banner .brand-pill,
+    .loc-banner .badge {
+      background: var(--navy);
+      color: var(--gold);
       font-size: 9pt;
       font-weight: bold;
       letter-spacing: 1.2px;
@@ -809,13 +873,15 @@
       text-transform: uppercase;
     }
 
-    .proj-letter-meta {
+    .proj-letter-meta,
+    .letter-banner .ref-info {
       text-align: right;
       font-size: 9pt;
       color: #475569;
     }
 
-    .proj-letter-head {
+    .proj-letter-head,
+    .letter-addresses {
       display: flex;
       justify-content: space-between;
       gap: 20px;
@@ -823,29 +889,39 @@
       font-size: 9.5pt;
     }
 
-    .proj-letter-box {
+    .proj-letter-box,
+    .recipient-box {
       flex: 1;
       background: #f8fafc;
       border: 1px solid #cbd5e1;
-      border-left: 4px solid #d4a428;
+      border-left: 4px solid #c99716;
       padding: 9px 12px;
     }
 
-    .proj-letter-subject {
+    .sender-box {
+      flex: 1;
+      font-size: 9.6pt;
+      color: #1e293b;
+    }
+
+    .proj-letter-subject,
+    .letter-subject {
       background: #f1f5f9;
-      border-left: 4px solid #0f2342;
+      border-left: 4px solid var(--navy);
       padding: 9px 14px;
       margin-bottom: 14px;
       font-size: 10pt;
     }
 
-    .proj-letter-paragraphs p {
-      margin: 0 0 9px;
+    .proj-letter-paragraphs p,
+    .letter-body p {
+      margin: 0 0 8.5px;
       text-align: justify;
     }
 
-    .proj-letter-sign {
-      margin-top: 20px;
+    .proj-letter-sign,
+    .letter-sign {
+      margin-top: 18px;
       padding-top: 12px;
       border-top: 1px solid #cbd5e1;
       display: flex;
@@ -854,21 +930,18 @@
       gap: 20px;
     }
 
-    .proj-sig-card {
-      min-width: 250px;
+    .proj-sig-card,
+    .letter-sign .sig-zone {
+      min-width: 245px;
       border: 1px solid #94a3b8;
       background: #fcfcfd;
       padding: 10px 14px;
       text-align: center;
     }
 
-    .proj-sig-card strong {
-      color: #0f2342;
-      font-size: 10.5pt;
-    }
-
-    .proj-sig-space {
-      height: 56px;
+    .proj-sig-space,
+    .letter-sign .sig-space {
+      height: 52px;
       display: flex;
       align-items: flex-end;
       justify-content: center;
@@ -877,64 +950,19 @@
       color: #64748b;
     }
 
-    /* =========================================================
-       1. CONTRAT (CINÉACTE - PLEINE PAGE A4 PORTRAIT)
-       ========================================================= */
-    .doc-contract {
-      width: 794px;
-      min-height: 1120px;
-      margin: 0 auto;
-      background: #ffffff;
-      color: #111827;
-      padding: 36px 46px;
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: 10.2pt;
-      line-height: 1.44;
-      box-shadow: 0 0 40px rgba(245, 197, 66, 0.12), 0 20px 50px rgba(0, 0, 0, 0.75);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .contract-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 2.5px solid #0f2342;
-      padding-bottom: 8px;
-      margin-bottom: 12px;
-    }
-
-    .contract-top .tag {
-      background: #0f2342;
-      color: #f5c542;
-      font-size: 9.2pt;
-      font-weight: bold;
-      letter-spacing: 1.2px;
-      padding: 4px 10px;
-      text-transform: uppercase;
-    }
-
-    .contract-top .prod-label {
-      font-size: 10.2pt;
-      font-weight: bold;
-      color: #334155;
-      text-transform: uppercase;
-    }
-
     .doc-contract h1 {
       text-align: center;
       font-size: 15.5pt;
       text-transform: uppercase;
       letter-spacing: 0.8px;
-      color: #0f2342;
+      color: var(--navy);
       margin: 6px 0 14px;
     }
 
     .contract-meta {
       background: #f8fafc;
       border: 1px solid #cbd5e1;
-      border-left: 4px solid #0f2342;
+      border-left: 4px solid var(--navy);
       padding: 10px 14px;
       margin-bottom: 14px;
     }
@@ -946,18 +974,10 @@
     .doc-contract h3 {
       font-size: 10.3pt;
       text-transform: uppercase;
-      color: #0f2342;
+      color: var(--navy);
       border-bottom: 1px solid #e2e8f0;
       padding-bottom: 3px;
       margin: 14px 0 6px;
-    }
-
-    .doc-contract p {
-      margin: 4.5px 0;
-    }
-
-    .contract-footer-block {
-      margin-top: 14px;
     }
 
     .contract-sigs {
@@ -971,13 +991,8 @@
       flex: 1;
       border: 1px solid #94a3b8;
       padding: 10px 12px;
-      min-height: 96px;
+      min-height: 94px;
       background: #fcfcfd;
-    }
-
-    .contract-sig-box strong {
-      color: #0f2342;
-      font-size: 9.8pt;
     }
 
     .contract-sig-box .sub {
@@ -992,16 +1007,32 @@
       color: #64748b;
     }
 
-    /* =========================================================
-       2. ATTESTATION (CINÉATTEST - PAYSAGE A4)
-       ========================================================= */
+    .letter-date-place {
+      text-align: right;
+      font-size: 10pt;
+      color: #1e293b;
+      margin-bottom: 12px;
+    }
+
+    .letter-recap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 16px;
+      background: #fafbfc;
+      border: 1px solid #e2e8f0;
+      padding: 10px 14px;
+      margin: 12px 0 14px;
+      font-size: 9.8pt;
+    }
+
+    /* Attestation */
     .doc-attest {
       width: 1040px;
       min-height: 690px;
       margin: 0 auto;
       background: linear-gradient(135deg, #ffffff 0%, #fbfaf5 65%, #f2f6fc 100%);
       border: 5px solid var(--navy);
-      outline: 2px solid var(--gold);
+      outline: 2px solid var(--gold-dark);
       outline-offset: -12px;
       padding: 34px 52px;
       font-family: "Georgia", "Times New Roman", serif;
@@ -1009,27 +1040,26 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: 0 0 40px rgba(245, 197, 66, 0.12), 0 20px 50px rgba(0, 0, 0, 0.75);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
     }
 
     .cert-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 2px solid var(--gold);
+      border-bottom: 2px solid var(--gold-dark);
       padding-bottom: 12px;
     }
 
     .cert-badge {
       background: var(--navy);
-      color: var(--gold-bright);
+      color: var(--gold);
       font-family: Arial, sans-serif;
       font-size: 11px;
       font-weight: bold;
       letter-spacing: 2px;
       text-transform: uppercase;
       padding: 6px 14px;
-      border-radius: 3px;
     }
 
     .cert-prod {
@@ -1038,7 +1068,6 @@
       font-weight: bold;
       color: var(--navy-light);
       text-transform: uppercase;
-      letter-spacing: 1px;
     }
 
     .cert-title {
@@ -1049,7 +1078,7 @@
     .cert-title h2 {
       margin: 0;
       font-size: 31px;
-      letter-spacing: 2.5px;
+      letter-spacing: 2px;
       text-transform: uppercase;
       color: var(--navy);
     }
@@ -1080,7 +1109,7 @@
       font-weight: bold;
       color: var(--navy);
       margin: 6px 0 4px;
-      border-bottom: 2px solid var(--gold);
+      border-bottom: 2px solid var(--gold-dark);
       display: inline-block;
       padding: 0 24px 4px;
     }
@@ -1103,8 +1132,8 @@
     .cert-project {
       text-align: center;
       background: rgba(15, 35, 66, 0.05);
-      border-left: 5px solid var(--gold);
-      border-right: 5px solid var(--gold);
+      border-left: 5px solid var(--gold-dark);
+      border-right: 5px solid var(--gold-dark);
       padding: 10px 20px;
       margin: 0 auto 16px;
       max-width: 780px;
@@ -1115,7 +1144,6 @@
       font-weight: bold;
       color: var(--navy);
       text-transform: uppercase;
-      letter-spacing: 1px;
     }
 
     .cert-project .proj-dates {
@@ -1143,7 +1171,7 @@
       text-align: center;
       border-top: 1.5px solid var(--navy);
       padding-top: 10px;
-      min-height: 105px;
+      min-height: 100px;
     }
 
     .sig-box .role {
@@ -1151,7 +1179,6 @@
       font-size: 12px;
       font-weight: bold;
       text-transform: uppercase;
-      letter-spacing: 1px;
       color: var(--navy);
     }
 
@@ -1166,153 +1193,16 @@
       font-family: Arial, sans-serif;
       font-size: 11px;
       color: #64748b;
-      margin-top: 26px;
+      margin-top: 24px;
     }
 
     /* =========================================================
-       3. COURRIER OFFICIEL (CINÉINFO - A4 PORTRAIT)
-       ========================================================= */
-    .doc-letter {
-      width: 794px;
-      min-height: 1080px;
-      margin: 0 auto;
-      background: #ffffff;
-      color: #111827;
-      padding: 36px 46px;
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: 10.2pt;
-      line-height: 1.46;
-      box-shadow: 0 0 40px rgba(245, 197, 66, 0.12), 0 20px 50px rgba(0, 0, 0, 0.75);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .letter-banner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 2.5px solid #0f2342;
-      padding-bottom: 10px;
-      margin-bottom: 16px;
-    }
-
-    .letter-banner .brand-pill {
-      background: #0f2342;
-      color: #f5c542;
-      font-weight: bold;
-      font-size: 9.5pt;
-      letter-spacing: 1.4px;
-      padding: 5px 10px;
-      text-transform: uppercase;
-    }
-
-    .letter-banner .ref-info {
-      text-align: right;
-      font-size: 9.5pt;
-      color: #475569;
-    }
-
-    .letter-addresses {
-      display: flex;
-      justify-content: space-between;
-      gap: 24px;
-      margin-bottom: 16px;
-    }
-
-    .sender-box {
-      flex: 1;
-      font-size: 9.8pt;
-      color: #1e293b;
-    }
-
-    .recipient-box {
-      flex: 1;
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-      border-left: 4px solid #d4a428;
-      padding: 10px 14px;
-      font-size: 10pt;
-    }
-
-    .letter-date-place {
-      text-align: right;
-      font-size: 10pt;
-      color: #1e293b;
-      margin-bottom: 12px;
-    }
-
-    .letter-subject {
-      background: #f1f5f9;
-      border-left: 4px solid #0f2342;
-      padding: 9px 14px;
-      margin-bottom: 14px;
-      font-size: 10.3pt;
-    }
-
-    .letter-recap {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px 16px;
-      background: #fafbfc;
-      border: 1px solid #e2e8f0;
-      padding: 10px 14px;
-      margin: 12px 0 14px;
-      font-size: 9.8pt;
-    }
-
-    .letter-recap div strong {
-      color: #0f2342;
-    }
-
-    .letter-body p {
-      margin: 7px 0;
-      text-align: justify;
-    }
-
-    .letter-sign {
-      margin-top: 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 20px;
-    }
-
-    .letter-sign .note-box {
-      font-size: 8.8pt;
-      color: #64748b;
-      max-width: 340px;
-    }
-
-    .letter-sign .sig-zone {
-      min-width: 240px;
-      border-top: 1.5px solid #0f2342;
-      padding-top: 8px;
-      text-align: center;
-    }
-
-    .letter-sign .sig-zone strong {
-      color: #0f2342;
-      font-size: 10.5pt;
-    }
-
-    .letter-sign .sig-zone .sig-space {
-      height: 54px;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      font-size: 8.8pt;
-      color: #64748b;
-      font-style: italic;
-    }
-
-    /* =========================================================
-       4. PASS TOURNAGE TAILLE CARTE BANCAIRE + QR CODE (CINÉPASS)
+       CINÉPASS — BADGE CB + VRAI QR CODE SCANNABLE
        ========================================================= */
     .pass-sheet-wrap {
-      background: rgba(12, 18, 30, 0.92);
-      border: 1px dashed rgba(245, 197, 66, 0.35);
-      border-radius: 14px;
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-accent);
+      border-radius: var(--radius-lg);
       padding: 20px;
     }
 
@@ -1328,7 +1218,7 @@
       gap: 8mm;
       justify-content: center;
       align-content: start;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
     }
 
     .cb-card {
@@ -1338,11 +1228,10 @@
       background: linear-gradient(135deg, #0b1930 0%, #152c52 58%, #0d1d38 100%);
       border: 0.6mm solid #d4a428;
       color: #ffffff;
-      padding: 3mm 3.8mm;
+      padding: 2.8mm 3.4mm;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      position: relative;
       overflow: hidden;
       font-family: Arial, Helvetica, sans-serif;
     }
@@ -1352,14 +1241,14 @@
       justify-content: space-between;
       align-items: center;
       gap: 2mm;
-      border-bottom: 0.35mm solid rgba(245, 197, 66, 0.5);
-      padding-bottom: 1.4mm;
+      border-bottom: 0.35mm solid rgba(245, 197, 66, 0.45);
+      padding-bottom: 1.2mm;
     }
 
     .cb-brand {
-      font-size: 7.2pt;
+      font-size: 7pt;
       font-weight: 800;
-      letter-spacing: 0.8px;
+      letter-spacing: 0.7px;
       color: #f5c542;
       text-transform: uppercase;
       white-space: nowrap;
@@ -1370,12 +1259,11 @@
     .cb-zone {
       background: #f5c542;
       color: #0b1930;
-      font-size: 6pt;
+      font-size: 5.8pt;
       font-weight: 800;
-      padding: 0.8mm 2mm;
+      padding: 0.7mm 1.8mm;
       border-radius: 1.2mm;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
       flex-shrink: 0;
     }
 
@@ -1383,20 +1271,18 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 2.5mm;
-      margin: 1mm 0;
+      gap: 2.4mm;
+      margin: 0.8mm 0;
     }
 
     .cb-mid {
-      margin: 0;
       min-width: 0;
       flex: 1;
     }
 
     .cb-project {
-      font-size: 6.6pt;
+      font-size: 6.4pt;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
       color: #cbd5e1;
       white-space: nowrap;
       overflow: hidden;
@@ -1404,17 +1290,17 @@
     }
 
     .cb-person {
-      font-size: 11pt;
+      font-size: 10.6pt;
       font-weight: 800;
       color: #ffffff;
-      margin: 0.7mm 0 0.4mm;
+      margin: 0.6mm 0 0.3mm;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
     .cb-role {
-      font-size: 7.5pt;
+      font-size: 7.2pt;
       font-weight: 700;
       color: #f5c542;
       white-space: nowrap;
@@ -1423,11 +1309,11 @@
     }
 
     .cb-qr {
-      width: 14.5mm;
-      height: 14.5mm;
+      width: 17.5mm;
+      height: 17.5mm;
       background: #ffffff;
-      padding: 0.8mm;
-      border-radius: 1.4mm;
+      padding: 1mm;
+      border-radius: 1.5mm;
       border: 0.4mm solid #f5c542;
       flex-shrink: 0;
       display: flex;
@@ -1435,9 +1321,10 @@
       justify-content: center;
     }
 
-    .cb-qr svg {
-      width: 100%;
-      height: 100%;
+    .cb-qr canvas,
+    .cb-qr img {
+      width: 100% !important;
+      height: 100% !important;
       display: block;
     }
 
@@ -1446,23 +1333,35 @@
       justify-content: space-between;
       align-items: flex-end;
       border-top: 0.35mm solid rgba(255, 255, 255, 0.16);
-      padding-top: 1.4mm;
-      font-size: 6.2pt;
+      padding-top: 1.2mm;
+      font-size: 6pt;
       color: #cbd5e1;
     }
 
     .cb-meta-left strong {
       color: #ffffff;
       display: block;
-      font-size: 6.6pt;
+      font-size: 6.4pt;
     }
 
     .cb-code {
       text-align: right;
-      font-family: "Courier New", monospace;
-      font-size: 6.6pt;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 6.4pt;
       color: #f5c542;
-      font-weight: bold;
+      font-weight: 700;
+    }
+
+    .qr-debug-box {
+      margin-top: 14px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px;
+      color: #cbd5e1;
+      white-space: pre-wrap;
     }
 
     .queue-bar {
@@ -1473,8 +1372,8 @@
     }
 
     .queue-chip {
-      background: var(--chassis-input);
-      border: 1px solid var(--chassis-line-soft);
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
       color: #e2e8f0;
       padding: 5px 10px;
       border-radius: 999px;
@@ -1490,39 +1389,14 @@
       color: #f87171;
       font-weight: bold;
       cursor: pointer;
-      padding: 0 2px;
     }
 
-    /* =========================================================
-       5, 6, 7. CALL SHEET, LIEUX & MATOS
-       ========================================================= */
-    .doc-call,
-    .doc-location,
-    .doc-gear {
-      width: 794px;
-      min-height: 1080px;
-      margin: 0 auto;
-      background: #ffffff;
-      color: #0f172a;
-      padding: 34px 42px;
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: 10pt;
-      line-height: 1.42;
-      box-shadow: 0 0 40px rgba(245, 197, 66, 0.12), 0 20px 50px rgba(0, 0, 0, 0.75);
-    }
-
-    .doc-location,
-    .doc-gear {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
+    /* Call sheet, lieux, matos */
     .call-header {
-      background: #0f2342;
+      background: var(--navy);
       color: #ffffff;
       padding: 14px 18px;
-      border-bottom: 4px solid #d4a428;
+      border-bottom: 4px solid #c99716;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -1532,8 +1406,7 @@
     .call-header h2 {
       margin: 0;
       font-size: 15pt;
-      letter-spacing: 1px;
-      color: #f5c542;
+      color: var(--gold);
       text-transform: uppercase;
     }
 
@@ -1560,8 +1433,7 @@
       display: block;
       font-size: 8.5pt;
       text-transform: uppercase;
-      color: #0f2342;
-      letter-spacing: 0.5px;
+      color: var(--navy);
       margin-bottom: 3px;
     }
 
@@ -1573,8 +1445,8 @@
     }
 
     .call-table th {
-      background: #0f2342;
-      color: #f5c542;
+      background: var(--navy);
+      color: var(--gold);
       text-align: left;
       padding: 7px 10px;
       font-size: 8.8pt;
@@ -1592,30 +1464,11 @@
 
     .call-notes {
       border: 1px solid #cbd5e1;
-      border-left: 4px solid #d4a428;
+      border-left: 4px solid #c99716;
       background: #fffbeb;
       padding: 10px 14px;
       margin-bottom: 14px;
       font-size: 9.6pt;
-    }
-
-    .loc-banner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 2.5px solid #0f2342;
-      padding-bottom: 10px;
-      margin-bottom: 14px;
-    }
-
-    .loc-banner .badge {
-      background: #0f2342;
-      color: #f5c542;
-      font-size: 9pt;
-      font-weight: bold;
-      letter-spacing: 1.2px;
-      padding: 5px 10px;
-      text-transform: uppercase;
     }
 
     .doc-location h2,
@@ -1623,7 +1476,7 @@
       text-align: center;
       font-size: 15pt;
       text-transform: uppercase;
-      color: #0f2342;
+      color: var(--navy);
       margin: 6px 0 14px;
     }
 
@@ -1680,13 +1533,10 @@
     .footer-note {
       text-align: center;
       font-size: 12px;
-      color: var(--muted);
-      margin-top: 20px;
+      color: var(--text-dim);
+      margin-top: 22px;
     }
 
-    /* =========================================================
-       ADAPTATION TÉLÉPHONE / TABLETTE (< 920px)
-       ========================================================= */
     @media (max-width: 920px) {
       .pro-sidebar {
         transform: translateX(-100%);
@@ -1704,12 +1554,11 @@
         display: flex;
       }
       .container {
-        margin: 14px auto 44px;
+        margin: 14px auto 48px;
         padding: 0 12px;
       }
       .card {
         padding: 16px 14px;
-        border-radius: 14px;
       }
       .btn {
         flex: 1 1 auto;
@@ -1717,9 +1566,6 @@
       }
     }
 
-    /* =========================================================
-       IMPRESSION CALIBRÉE
-       ========================================================= */
     @media print {
       body {
         background: #fff !important;
@@ -1729,9 +1575,10 @@
       .sidebar-backdrop,
       .mobile-topbar,
       .mobile-quick-strip,
-      .quick-project-bar,
+      .top-utility-bar,
       .card,
       .preview-label,
+      .qr-debug-box,
       .footer-note,
       .no-print {
         display: none !important;
@@ -1748,26 +1595,8 @@
         width: 100% !important;
         overflow: visible !important;
       }
-      .doc-project-letter {
-        box-shadow: none !important;
-        margin: 0 !important;
-        width: 100% !important;
-        min-height: auto !important;
-        padding: 4mm 6mm !important;
-        font-size: 9.3pt !important;
-        line-height: 1.4 !important;
-      }
-      .doc-contract {
-        box-shadow: none !important;
-        margin: 0 !important;
-        width: 100% !important;
-        min-height: 271mm !important;
-        height: 271mm !important;
-        padding: 4mm 6mm !important;
-        font-size: 10.2pt !important;
-        line-height: 1.44 !important;
-        page-break-inside: avoid;
-      }
+      .doc-project-letter,
+      .doc-contract,
       .doc-letter,
       .doc-call,
       .doc-location,
@@ -1777,8 +1606,6 @@
         width: 100% !important;
         min-height: auto !important;
         padding: 4mm 6mm !important;
-        font-size: 9.7pt !important;
-        line-height: 1.38 !important;
         page-break-inside: avoid;
       }
       .doc-attest {
@@ -1817,9 +1644,9 @@
   <!-- ==================== ÉCRAN DE CONNEXION ==================== -->
   <div id="lockScreen" class="lock-screen">
     <form class="lock-card" onsubmit="verifierMotDePasse(event)">
-      <span class="lock-badge">WorkStation • Châssis Noir</span>
-      <h1>CinéActe Studio</h1>
-      <p>Entre le mot de passe pour ouvrir l'espace logiciel (projets, documents officiels et organisation plateau).</p>
+      <span class="lock-badge">CinéActe Studio • WorkStation</span>
+      <h1>Connexion Studio</h1>
+      <p>Accède à tes projets, contrats, attestations, courriers, badges QR et feuilles de tournage.</p>
 
       <input
         id="passInput"
@@ -1832,10 +1659,10 @@
 
       <label class="lock-remember">
         <input id="rememberDevice" type="checkbox" checked />
-        <span>Garder l'accès sur cet appareil</span>
+        <span>Garder la session active sur cet appareil</span>
       </label>
 
-      <button class="lock-btn" type="submit">Déverrouiller le studio</button>
+      <button class="lock-btn" type="submit">Déverrouiller</button>
 
       <div id="lockError" class="lock-error hidden">
         Mot de passe incorrect. Réessaie.
@@ -1847,33 +1674,32 @@
   <div id="appContent" class="software-shell hidden">
     <div id="sidebarBackdrop" class="sidebar-backdrop" onclick="toggleMobileMenu(false)"></div>
 
-    <!-- MENU LATÉRAL LOGICIEL PRO -->
-    <aside id="proSidebar" class="pro-sidebar" aria-label="Menu principal logiciel">
+    <aside id="proSidebar" class="pro-sidebar" aria-label="Navigation principale">
       <div>
         <div class="sidebar-brand">
           <div class="sidebar-brand-top">
-            <span class="pro-tag">CINÉACTE PRO</span>
-            <span class="status-dot">● ACTIF</span>
+            <span class="pro-tag">CINÉACTE</span>
+            <span id="syncStatusPill" class="sync-pill local-only">Local</span>
           </div>
           <h2>CinéActe Studio</h2>
-          <p>Réalisation : Nathan CARER • PC &amp; Mobile</p>
+          <p>Réalisation : Nathan CARER</p>
         </div>
 
         <nav class="sidebar-nav">
-          <div class="menu-section-label">01 • Gestion des projets</div>
+          <div class="menu-section-label">Projets</div>
           <button id="menuProjet" class="menu-item-btn active" type="button" onclick="selectModule('projet')">
             <span>CinéProjet</span>
             <span class="menu-item-sub">18 §</span>
           </button>
 
-          <div class="menu-section-label">02 • Documents &amp; Badges</div>
+          <div class="menu-section-label">Documents &amp; Pass</div>
           <button id="menuContrat" class="menu-item-btn" type="button" onclick="selectModule('contrat')">
             <span>CinéActe</span>
             <span class="menu-item-sub">Contrat</span>
           </button>
           <button id="menuAttest" class="menu-item-btn" type="button" onclick="selectModule('attest')">
             <span>CinéAttest</span>
-            <span class="menu-item-sub">Certificat</span>
+            <span class="menu-item-sub">Attestation</span>
           </button>
           <button id="menuInfo" class="menu-item-btn" type="button" onclick="selectModule('info')">
             <span>CinéInfo</span>
@@ -1881,10 +1707,10 @@
           </button>
           <button id="menuPass" class="menu-item-btn" type="button" onclick="selectModule('pass')">
             <span>CinéPass</span>
-            <span class="menu-item-sub">Badge + QR</span>
+            <span class="menu-item-sub">Pass + QR</span>
           </button>
 
-          <div class="menu-section-label">03 • Organisation plateau</div>
+          <div class="menu-section-label">Plateau</div>
           <button id="menuCall" class="menu-item-btn" type="button" onclick="selectModule('call')">
             <span>CinéCall</span>
             <span class="menu-item-sub">Service</span>
@@ -1895,19 +1721,21 @@
           </button>
           <button id="menuMatos" class="menu-item-btn" type="button" onclick="selectModule('matos')">
             <span>CinéMatos</span>
-            <span class="menu-item-sub">Inventaire</span>
+            <span class="menu-item-sub">Matériel</span>
           </button>
         </nav>
       </div>
 
       <div class="sidebar-footer">
-        <button class="btn-lock-side" type="button" onclick="verrouillerSession()">
-          Verrouiller la session
+        <button class="btn-side" type="button" onclick="synchroniserCloud(true)">
+          Synchroniser PC ↔ Téléphone
+        </button>
+        <button class="btn-side" type="button" onclick="verrouillerSession()">
+          Verrouiller
         </button>
       </div>
     </aside>
 
-    <!-- CONTENU PRINCIPAL -->
     <div class="pro-main-wrap">
       <header class="mobile-topbar">
         <div class="mobile-brand">
@@ -1924,7 +1752,7 @@
         </div>
       </header>
 
-      <div class="mobile-quick-strip" aria-label="Accès rapide modules">
+      <div class="mobile-quick-strip" aria-label="Accès rapide">
         <button id="chipProjet" class="chip-nav active" type="button" onclick="selectModule('projet')">CinéProjet</button>
         <button id="chipContrat" class="chip-nav" type="button" onclick="selectModule('contrat')">CinéActe</button>
         <button id="chipAttest" class="chip-nav" type="button" onclick="selectModule('attest')">CinéAttest</button>
@@ -1936,29 +1764,32 @@
       </div>
 
       <main class="container">
-        <div class="quick-project-bar">
-          <div class="quick-project-left">
+        <div class="top-utility-bar">
+          <div class="top-utility-left">
             <label for="quickProjectSelect">Projet actif :</label>
             <select id="quickProjectSelect" onchange="selectionnerProjetDepuisListe(this.value)">
-              <option value="">— Choisir un projet enregistré pour préremplir —</option>
+              <option value="">— Choisir un projet enregistré —</option>
             </select>
             <button class="btn-sm btn-load" type="button" onclick="selectModule('projet')">
-              CinéProjet
+              Gérer les projets
             </button>
           </div>
-          <div id="quickProjectStatus" class="quick-project-status">
-            Aucun projet sélectionné
+          <div class="top-utility-right">
+            <span id="quickProjectStatus">0 projet enregistré</span>
+            <button class="btn-sm btn-del" type="button" onclick="synchroniserCloud(true)">
+              Sync Cloud
+            </button>
           </div>
         </div>
 
         <section class="card">
           <div class="card-header">
             <h2 id="formTitle">CinéProjet — Enregistrer &amp; gérer un projet</h2>
-            <span id="formHint" class="pill-info">Sauvegarde permanente • Courrier officiel 18 paragraphes</span>
+            <span id="formHint" class="pill-info">Courrier officiel 18 paragraphes • Synchro multi-appareils</span>
           </div>
 
           <div class="form-grid">
-            <div class="section-subtitle">1. Projet &amp; Format</div>
+            <div class="section-subtitle">1. Projet &amp; Informations générales</div>
 
             <div class="field">
               <label for="projet">Nom du projet</label>
@@ -1994,20 +1825,20 @@
 
             <div class="field projet-only">
               <label for="dureeEstimee">Durée estimée / Format cible</label>
-              <input id="dureeEstimee" type="text" placeholder="Ex. : 3 min • Format festival / 16:9" />
+              <input id="dureeEstimee" type="text" placeholder="Ex. : 3 min • 16:9" />
             </div>
 
             <div class="field projet-only">
               <label for="destinataireProjet">Destinataire du courrier projet</label>
-              <input id="destinataireProjet" type="text" placeholder="Ex. : Partenaire, lieu, équipe, festival..." />
+              <input id="destinataireProjet" type="text" placeholder="Ex. : Partenaire, organisme, lieu..." />
             </div>
 
             <div class="field projet-only full-width">
-              <label for="synopsisProjet">Synopsis / Intention artistique &amp; notes de projet</label>
-              <textarea id="synopsisProjet" placeholder="Résume l'histoire, l'ambiance visuelle et les objectifs du projet..."></textarea>
+              <label for="synopsisProjet">Synopsis / Intention artistique</label>
+              <textarea id="synopsisProjet" placeholder="Résume l'histoire, l'ambiance et l'intention du projet..."></textarea>
             </div>
 
-            <div class="section-subtitle core-person-subtitle hidden">2. Personne / Rôle / Tournage</div>
+            <div class="section-subtitle core-person-subtitle hidden">2. Personne, Rôle &amp; Coordonnées</div>
 
             <div class="field core-person-field hidden">
               <label for="poste">Poste / Métier / Fonction</label>
@@ -2027,7 +1858,7 @@
 
             <div class="field core-person-field">
               <label for="datesLieux">Dates, heures et lieux de tournage</label>
-              <input id="datesLieux" type="text" placeholder="Ex. : 14/12 à 9h — Lorient" />
+              <input id="datesLieux" type="text" placeholder="Ex. : 12/12 à 9h — Lorient" />
             </div>
 
             <div class="field core-person-field hidden">
@@ -2037,17 +1868,17 @@
 
             <div class="field core-person-field hidden">
               <label for="nom">Nom / Destinataire</label>
-              <input id="nom" type="text" placeholder="NOM ou Destinataire" />
+              <input id="nom" type="text" placeholder="NOM" />
             </div>
 
             <div class="field contrat-attest-only pass-extra-only hidden">
               <label for="naissance">Date de naissance</label>
-              <input id="naissance" type="text" placeholder="Ex. : 15/04/2011" />
+              <input id="naissance" type="text" placeholder="Ex. : 01/09/2011" />
             </div>
 
             <div class="field contrat-info-only pass-extra-only hidden">
-              <label for="adresse">Adresse postale / Coordonnées</label>
-              <input id="adresse" type="text" placeholder="Adresse ou coordonnées" />
+              <label for="adresse">Adresse postale</label>
+              <input id="adresse" type="text" placeholder="Rue, code postal, ville" />
             </div>
 
             <div class="field contrat-only pass-extra-only hidden">
@@ -2085,7 +1916,7 @@
 
             <!-- CinéInfo -->
             <div class="field info-only hidden full-width">
-              <label for="modeleCourrier">Modèle de courrier officiel prérempli</label>
+              <label for="modeleCourrier">Modèle de courrier officiel</label>
               <select id="modeleCourrier" onchange="applyLetterPreset()">
                 <option value="convocation">1. Convocation / Avis officiel de tournage</option>
                 <option value="autorisation">2. Demande d'autorisation de tournage / Accès lieu</option>
@@ -2100,7 +1931,7 @@
             </div>
 
             <div class="field info-only hidden full-width">
-              <label for="messagePerso">Informations complémentaires / Consignes (optionnel)</label>
+              <label for="messagePerso">Informations complémentaires / Consignes</label>
               <textarea id="messagePerso" placeholder="Ex. : Tenue sombre demandée, rendez-vous à l'entrée..."></textarea>
             </div>
 
@@ -2135,22 +1966,22 @@
 
             <div class="field call-only hidden">
               <label for="callLieu">Lieu principal du jour</label>
-              <input id="callLieu" type="text" placeholder="Ex. : Port-Louis / Lorient" />
+              <input id="callLieu" type="text" placeholder="Ex. : Lorient" />
             </div>
 
             <div class="field call-only hidden">
               <label for="callRepli">Lieu de repli / Contact régie</label>
-              <input id="callRepli" type="text" placeholder="Ex. : Repli intérieur + téléphone" />
+              <input id="callRepli" type="text" placeholder="Repli / téléphone" />
             </div>
 
             <div class="field call-only hidden">
-              <label for="callPersonne">Personne convoquée (à ajouter)</label>
+              <label for="callPersonne">Personne convoquée</label>
               <input id="callPersonne" type="text" placeholder="Prénom NOM" />
             </div>
 
             <div class="field call-only hidden">
               <label for="callRole">Rôle / Poste</label>
-              <input id="callRole" type="text" placeholder="Ex. : Acteur principal / Caméraman" />
+              <input id="callRole" type="text" placeholder="Ex. : Acteur / Caméraman" />
             </div>
 
             <div class="field call-only hidden">
@@ -2165,13 +1996,13 @@
 
             <div class="field call-only hidden full-width">
               <label for="callConsignes">Consignes générales &amp; sécurité du jour</label>
-              <textarea id="callConsignes" placeholder="Ex. : Briefing général à 8h45, respect des zones..."></textarea>
+              <textarea id="callConsignes" placeholder="Briefing, sécurité, consignes plateau..."></textarea>
             </div>
 
             <!-- CinéLieux -->
             <div class="field lieux-only hidden">
               <label for="locNom">Nom du lieu / décor</label>
-              <input id="locNom" type="text" placeholder="Ex. : Salle / Façade / Café" />
+              <input id="locNom" type="text" placeholder="Ex. : Salle / Façade" />
             </div>
 
             <div class="field lieux-only hidden">
@@ -2191,7 +2022,7 @@
 
             <div class="field lieux-only hidden full-width">
               <label for="locZones">Zones autorisées &amp; conditions d'accès</label>
-              <textarea id="locZones" placeholder="Ex. : Accès salle et cour, stationnement, remise en état..."></textarea>
+              <textarea id="locZones" placeholder="Accès autorisés, stationnement, remise en état..."></textarea>
             </div>
 
             <!-- CinéMatos -->
@@ -2216,25 +2047,53 @@
 
             <div class="field matos-only hidden">
               <label for="matosRemarque">Responsable / Remarque</label>
-              <input id="matosRemarque" type="text" placeholder="Ex. : Batterie pleine, sac n°2" />
+              <input id="matosRemarque" type="text" placeholder="Batterie, sac, remarque..." />
             </div>
           </div>
 
           <div id="projetManageBox" class="saved-projects-box">
-            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px;">
               <button class="btn btn-green" type="button" onclick="enregistrerProjet()">
                 Enregistrer / Mettre à jour ce projet
               </button>
               <span id="projetSaveFeedback" style="font-size:12.5px; color:#6ee7b7;"></span>
             </div>
 
-            <h3>Projets enregistrés (conservés même après fermeture du site)</h3>
+            <h3>Projets enregistrés</h3>
             <div id="projectsGrid" class="projects-grid"></div>
+
+            <div class="sync-box">
+              <h4>Synchronisation PC ↔ Téléphone (Cloud)</h4>
+              <p>
+                Pour retrouver tes projets, pass, feuilles de service, lieux et matériel entre ton PC et ton téléphone,
+                configure un Bin JSONBin.io (JSONBin.io → créer un Bin vide → copier l'ID du Bin et ta X-Master-Key).
+                Une fois enregistré ici sur chaque appareil, la synchro se fait automatiquement.
+              </p>
+              <div class="sync-grid">
+                <div class="field">
+                  <label for="syncBinId">JSONBin ID</label>
+                  <input id="syncBinId" type="text" placeholder="Ex. : 675a1234..." />
+                </div>
+                <div class="field">
+                  <label for="syncApiKey">JSONBin X-Master-Key</label>
+                  <input id="syncApiKey" type="password" placeholder="$2a$10$..." />
+                </div>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+                <button class="btn btn-blue" type="button" onclick="sauvegarderConfigCloud()">
+                  Enregistrer &amp; Synchroniser maintenant
+                </button>
+                <button class="btn btn-ghost" type="button" onclick="telechargerDepuisCloud()">
+                  Télécharger depuis le Cloud
+                </button>
+                <span id="syncFeedback" style="font-size:12px; color:#93c5fd;"></span>
+              </div>
+            </div>
           </div>
 
           <div id="passQueueBox" class="hidden" style="margin-top: 16px;">
             <label style="display:block; font-size:11.5px; font-weight:700; text-transform:uppercase; color:#cbd5e1; margin-bottom:6px;">
-              Planche multi-cartes (regrouper plusieurs cartes CB sur une feuille A4)
+              Planche multi-cartes (plusieurs cartes CB sur une feuille A4)
             </label>
             <div style="display:flex; flex-wrap:wrap; gap:8px;">
               <button class="btn btn-green" type="button" onclick="ajouterCartePlanche()">
@@ -2270,7 +2129,7 @@
               Imprimer / Enregistrer en PDF
             </button>
             <button class="btn btn-blue" type="button" onclick="nouvellePersonne()">
-              Nouvelle fiche (garder le projet)
+              Nouvelle fiche
             </button>
             <button class="btn btn-ghost" type="button" onclick="toutEffacer()">
               Tout effacer
@@ -2279,42 +2138,44 @@
         </section>
 
         <div class="preview-label">
-          <span id="previewInfo">Aperçu en direct — Courrier officiel détaillé de présentation du projet (18 paragraphes)</span>
-          <span>PDF / Impression via le menu d'impression</span>
+          <span id="previewInfo">Aperçu en direct</span>
+          <span>Impression / PDF via le navigateur</span>
         </div>
 
         <div class="preview-scroll">
-          <!-- 0. COURRIER OFFICIEL COMPLET DE PROJET (CINÉPROJET — 18 PARAGRAPHES) -->
+          <!-- 0. CINÉPROJET -->
           <article id="viewProjet" class="doc-project-letter">
-            <div class="proj-letter-banner">
-              <span class="proj-letter-badge">CinéProjet • Courrier officiel de présentation</span>
-              <div class="proj-letter-meta">
-                <strong>Réalisation : Nathan CARER</strong><br />
-                Cadre : <span id="pProdTop">Projet indépendant — Nathan CARER</span>
+            <div>
+              <div class="proj-letter-banner">
+                <span class="proj-letter-badge">CinéProjet • Courrier officiel de présentation</span>
+                <div class="proj-letter-meta">
+                  <strong>Réalisation : Nathan CARER</strong><br />
+                  Cadre : <span id="pProdTop">Projet indépendant — Nathan CARER</span>
+                </div>
               </div>
-            </div>
 
-            <div class="proj-letter-head">
-              <div class="proj-letter-box">
-                <strong>Expéditeur :</strong><br />
-                Nathan CARER — Réalisateur / Créateur du projet<br />
-                Cadre : <span id="pProdExp">Projet indépendant — Nathan CARER</span><br />
-                Fait à : <span id="pLieuExp">Lorient</span>
+              <div class="proj-letter-head">
+                <div class="proj-letter-box">
+                  <strong>Expéditeur :</strong><br />
+                  Nathan CARER — Réalisation / Direction<br />
+                  Cadre : <span id="pProdExp">Projet indépendant — Nathan CARER</span><br />
+                  Fait à : <span id="pLieuExp">Lorient</span>
+                </div>
+                <div class="proj-letter-box">
+                  <strong>Destinataire :</strong><br />
+                  <span id="pDest">Destinataire / Partenaire / Équipe</span><br />
+                  <strong>Format :</strong> <span id="pFormatBadge">Court métrage</span><br />
+                  <strong>Date :</strong> <span id="pDate"></span>
+                </div>
               </div>
-              <div class="proj-letter-box">
-                <strong>Destinataire :</strong><br />
-                <span id="pDest">Destinataire / Partenaire / Équipe</span><br />
-                <strong>Format :</strong> <span id="pFormatBadge">Court métrage</span><br />
-                <strong>Date :</strong> <span id="pDate"></span>
+
+              <div class="proj-letter-subject">
+                <strong>Objet :</strong> Présentation officielle du projet <strong id="pObjetTitre">« À renseigner »</strong>
+                (<span id="pObjetFormat">Court métrage</span>)
               </div>
-            </div>
 
-            <div class="proj-letter-subject">
-              <strong>Objet :</strong> Présentation officielle du projet <strong id="pObjetTitre">« À renseigner »</strong>
-              (<span id="pObjetFormat">Court métrage</span>)
+              <div id="pParagraphs" class="proj-letter-paragraphs"></div>
             </div>
-
-            <div id="pParagraphs" class="proj-letter-paragraphs"></div>
 
             <div class="proj-letter-sign">
               <div style="font-size:8.8pt; color:#64748b; max-width:390px;">
@@ -2329,7 +2190,7 @@
             </div>
           </article>
 
-          <!-- 1. CONTRAT (CINÉACTE) -->
+          <!-- 1. CINÉACTE -->
           <article id="viewContrat" class="doc-contract hidden">
             <div>
               <div class="contract-top">
@@ -2367,7 +2228,7 @@
               <p id="cDroits"></p>
             </div>
 
-            <div class="contract-footer-block">
+            <div>
               <p style="margin-bottom: 8px;">
                 Fait à <strong id="cLieu">Lorient</strong>, le <strong id="cDate"></strong>,
                 en deux exemplaires originaux.
@@ -2395,7 +2256,7 @@
             </div>
           </article>
 
-          <!-- 2. ATTESTATION (CINÉATTEST) -->
+          <!-- 2. CINÉATTEST -->
           <article id="viewAttest" class="doc-attest hidden">
             <div>
               <div class="cert-top">
@@ -2446,7 +2307,7 @@
             </div>
           </article>
 
-          <!-- 3. COURRIER OFFICIEL (CINÉINFO) -->
+          <!-- 3. CINÉINFO -->
           <article id="viewInfo" class="doc-letter hidden">
             <div>
               <div class="letter-banner">
@@ -2492,7 +2353,7 @@
             </div>
 
             <div class="letter-sign">
-              <div class="note-box">
+              <div style="font-size:8.8pt; color:#64748b; max-width:340px;">
                 Document officiel d'information établi pour l'organisation du tournage du projet
                 <strong id="lProjetFoot">« À renseigner »</strong>.
               </div>
@@ -2505,12 +2366,13 @@
             </div>
           </article>
 
-          <!-- 4. PLANCHE BADGES CB + QR CODE (CINÉPASS) -->
+          <!-- 4. CINÉPASS -->
           <section id="viewPass" class="pass-sheet-wrap hidden">
             <div id="passSheet" class="pass-sheet"></div>
+            <div id="qrPayloadPreview" class="qr-debug-box"></div>
           </section>
 
-          <!-- 5. FEUILLE DE SERVICE (CINÉCALL) -->
+          <!-- 5. CINÉCALL -->
           <article id="viewCall" class="doc-call hidden">
             <div class="call-header">
               <div>
@@ -2565,12 +2427,12 @@
             </div>
           </article>
 
-          <!-- 6. FICHE & AUTORISATION LIEU (CINÉLIEUX) -->
+          <!-- 6. CINÉLIEUX -->
           <article id="viewLieux" class="doc-location hidden">
             <div>
               <div class="loc-banner">
                 <span class="badge">CinéLieux • Fiche &amp; Autorisation de lieu</span>
-                <strong id="locOutProd" style="color:#0f2342; font-size:9.5pt;">PROJET INDÉPENDANT — NATHAN CARER</strong>
+                <strong id="locOutProd" style="color:var(--navy); font-size:9.5pt;">PROJET INDÉPENDANT — NATHAN CARER</strong>
               </div>
 
               <h2>Autorisation &amp; fiche d'accueil de tournage</h2>
@@ -2583,7 +2445,7 @@
                 <p><strong>Propriétaire / Gestionnaire :</strong> <span id="locOutProprio">À renseigner</span></p>
               </div>
 
-              <h3 style="font-size:10.5pt; text-transform:uppercase; color:#0f2342; border-bottom:1px solid #e2e8f0; padding-bottom:4px;">
+              <h3 style="font-size:10.5pt; text-transform:uppercase; color:var(--navy); border-bottom:1px solid #e2e8f0; padding-bottom:4px;">
                 Conditions d'utilisation des lieux
               </h3>
               <p id="locOutZones">
@@ -2598,12 +2460,12 @@
               </p>
               <div class="loc-sigs">
                 <div class="loc-sig-box">
-                  <strong style="color:#0f2342;">Pour la réalisation / projet</strong><br />
+                  <strong style="color:var(--navy);">Pour la réalisation / projet</strong><br />
                   <span style="font-size:9pt; color:#475569;">Nathan CARER</span>
                   <div style="margin-top:26px; font-size:8.5pt; color:#64748b; font-style:italic;">Signature :</div>
                 </div>
                 <div class="loc-sig-box">
-                  <strong style="color:#0f2342;">Le propriétaire / gestionnaire du lieu</strong><br />
+                  <strong style="color:var(--navy);">Le propriétaire / gestionnaire du lieu</strong><br />
                   <span id="locOutProprioSig" style="font-size:9pt; color:#475569;"></span>
                   <div style="margin-top:26px; font-size:8.5pt; color:#64748b; font-style:italic;">Signature (« Lu et approuvé ») :</div>
                 </div>
@@ -2611,12 +2473,12 @@
             </div>
           </article>
 
-          <!-- 7. SORTIE & RETOUR MATÉRIEL (CINÉMATOS) -->
+          <!-- 7. CINÉMATOS -->
           <article id="viewMatos" class="doc-gear hidden">
             <div>
               <div class="loc-banner">
                 <span class="badge">CinéMatos • Suivi sortie &amp; retour</span>
-                <strong id="matosOutProd" style="color:#0f2342; font-size:9.5pt;">PROJET INDÉPENDANT — NATHAN CARER</strong>
+                <strong id="matosOutProd" style="color:var(--navy); font-size:9.5pt;">PROJET INDÉPENDANT — NATHAN CARER</strong>
               </div>
 
               <h2>Fiche de contrôle matériel de tournage</h2>
@@ -2653,7 +2515,7 @@
         </div>
 
         <p class="footer-note">
-          CinéActe Studio — WorkStation Pro • Réalisation : Nathan CARER
+          CinéActe Studio • Réalisation : Nathan CARER
         </p>
       </main>
     </div>
@@ -2662,8 +2524,8 @@
   <script>
     const STUDIO_PASS = "Cineact2026PassWord01";
     const AUTH_KEY = "cineacte_studio_unlocked_2026";
-    const PROJECTS_STORAGE_KEY = "cineacte_saved_projects_v1";
-    const SELECTED_PROJECT_KEY = "cineacte_selected_project_id_v1";
+    const WORKSPACE_STORAGE_KEY = "cineacte_workspace_v2";
+    const SYNC_CFG_KEY = "cineacte_sync_cfg_v1";
 
     function verifierMotDePasse(event) {
       event.preventDefault();
@@ -2672,9 +2534,7 @@
       if (input.value === STUDIO_PASS) {
         err.classList.add("hidden");
         if (document.getElementById("rememberDevice").checked) {
-          try {
-            localStorage.setItem(AUTH_KEY, "1");
-          } catch (e) {}
+          try { localStorage.setItem(AUTH_KEY, "1"); } catch (e) {}
         }
         deverrouillerUI();
       } else {
@@ -2686,14 +2546,12 @@
     function deverrouillerUI() {
       document.getElementById("lockScreen").classList.add("hidden");
       document.getElementById("appContent").classList.remove("hidden");
-      updateDocuments();
+      telechargerDepuisCloud(true).finally(() => updateDocuments());
     }
 
     function verrouillerSession() {
       toggleMobileMenu(false);
-      try {
-        localStorage.removeItem(AUTH_KEY);
-      } catch (e) {}
+      try { localStorage.removeItem(AUTH_KEY); } catch (e) {}
       document.getElementById("passInput").value = "";
       document.getElementById("lockError").classList.add("hidden");
       document.getElementById("appContent").classList.add("hidden");
@@ -2713,46 +2571,36 @@
         titreContrat: "Acteur / Comédien",
         texteAttest: "en qualité d'Acteur / Comédien",
         texteInfo: "Acteur / Comédien",
-        mission:
-          "Interpréter le rôle attribué selon les indications de la mise en scène, participer aux répétitions convenues ainsi qu'aux journées de tournage prévues.",
-        droits:
-          "Le participant cède, dans le cadre de ce projet, les droits d'exploitation de son image et de sa voix captées lors du tournage pour les projections, festivals, réseaux et supports de promotion liés au film."
+        mission: "Interpréter le rôle attribué selon les indications de la mise en scène, participer aux répétitions convenues ainsi qu'aux journées de tournage prévues.",
+        droits: "Le participant cède, dans le cadre de ce projet, les droits d'exploitation de son image et de sa voix captées lors du tournage pour les projections, festivals, réseaux et supports de promotion liés au film."
       },
       figurant: {
         titreContrat: "Figurant / Silhouette",
         texteAttest: "en qualité de Figurant / Silhouette",
         texteInfo: "Figurant / Silhouette",
-        mission:
-          "Participer aux scènes de figuration ou de silhouette selon les directives de la réalisation et de la régie sur le lieu de tournage.",
-        droits:
-          "Le participant autorise la captation et l'exploitation de son image et de sa voix dans le cadre du film, de sa promotion et de sa diffusion en festivals ou en ligne."
+        mission: "Participer aux scènes de figuration ou de silhouette selon les directives de la réalisation et de la régie sur le lieu de tournage.",
+        droits: "Le participant autorise la captation et l'exploitation de son image et de sa voix dans le cadre du film, de sa promotion et de sa diffusion en festivals ou en ligne."
       },
       regisseur: {
         titreContrat: "Régisseur général / plateau",
         texteAttest: "en qualité de Régisseur",
         texteInfo: "Régisseur",
-        mission:
-          "Assurer l'organisation logistique du tournage, l'accueil de l'équipe sur les lieux de prise de vues, la gestion matérielle et le bon déroulement du plateau.",
-        droits:
-          "Le participant autorise l'utilisation de son image ou de sa voix si elle apparaît incidemment dans le making-of ou les contenus liés à la promotion du projet."
+        mission: "Assurer l'organisation logistique du tournage, l'accueil de l'équipe sur les lieux de prise de vues, la gestion matérielle et le bon déroulement du plateau.",
+        droits: "Le participant autorise l'utilisation de son image ou de sa voix si elle apparaît incidemment dans le making-of ou les contenus liés à la promotion du projet."
       },
       cameraman: {
         titreContrat: "Caméraman / Cadreur",
         texteAttest: "en qualité de Caméraman / Cadreur",
         texteInfo: "Caméraman / Cadreur",
-        mission:
-          "Assurer le cadrage, les mouvements de caméra et la prise de vues image en accord avec les choix artistiques de la réalisation.",
-        droits:
-          "Les images captées dans le cadre du tournage sont intégralement rattachées au projet. Le participant autorise également l'usage de son image dans le cadre du making-of."
+        mission: "Assurer le cadrage, les mouvements de caméra et la prise de vues image en accord avec les choix artistiques de la réalisation.",
+        droits: "Les images captées dans le cadre du tournage sont intégralement rattachées au projet. Le participant autorise également l'usage de son image dans le cadre du making-of."
       },
       technique: {
         titreContrat: "Membre de l'équipe technique",
         texteAttest: "au sein de l'équipe technique",
         texteInfo: "Équipe technique",
-        mission:
-          "Apporter son concours technique lors de la préparation et/ou du tournage du projet selon les indications de la réalisation.",
-        droits:
-          "Le participant autorise l'utilisation de son image ou de sa voix si elle apparaît dans le cadre du making-of ou de la promotion du projet."
+        mission: "Apporter son concours technique lors de la préparation et/ou du tournage du projet selon les indications de la réalisation.",
+        droits: "Le participant autorise l'utilisation de son image ou de sa voix si elle apparaît dans le cadre du making-of ou de la promotion du projet."
       }
     };
 
@@ -2766,8 +2614,8 @@
     const MODE_META = {
       projet: {
         title: "CinéProjet — Enregistrer & gérer un projet",
-        hint: "Sauvegarde permanente • Courrier officiel 18 paragraphes",
-        preview: "Aperçu en direct — Courrier officiel détaillé de présentation du projet (18 paragraphes)",
+        hint: "Courrier officiel 18 paragraphes • Synchro PC ↔ Mobile",
+        preview: "Aperçu en direct — Courrier officiel de présentation du projet (18 paragraphes)",
         pageCss: "@page { size: A4 portrait; margin: 10mm; }"
       },
       contrat: {
@@ -2789,9 +2637,9 @@
         pageCss: "@page { size: A4 portrait; margin: 10mm; }"
       },
       pass: {
-        title: "CinéPass — Badges d'identification taille CB + QR",
+        title: "CinéPass — Badges taille CB + QR Code scannable",
         hint: "85,6 × 54 mm • QR Code complet auto • Planche A4",
-        preview: "Aperçu planche — Cartes taille CB avec QR code de toutes les infos",
+        preview: "Aperçu planche — Cartes taille CB avec QR code scannable",
         pageCss: "@page { size: A4 portrait; margin: 8mm; }"
       },
       call: {
@@ -2819,6 +2667,7 @@
     let selectedProjectId = "";
     let passQueue = [];
     let passCounter = 1;
+    let syncTimer = null;
 
     let callRows = [
       { heure: "08h30", personne: "Nathan CARER", role: "Réalisation", tenue: "Plateau" },
@@ -2832,10 +2681,7 @@
 
     function formatToday() {
       const d = new Date();
-      const dd = String(d.getDate()).padStart(2, "0");
-      const mm = String(d.getMonth() + 1).padStart(2, "0");
-      const yyyy = d.getFullYear();
-      return `${dd}/${mm}/${yyyy}`;
+      return `${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}/${d.getFullYear()}`;
     }
 
     function escapeHtml(str) {
@@ -2847,56 +2693,211 @@
     }
 
     function cleanSentence(str) {
-      return String(str || "")
-        .trim()
-        .replace(/\s+/g, " ")
-        .replace(/[.!?]+$/g, "");
+      return String(str || "").trim().replace(/\s+/g, " ").replace(/[.!?]+$/g, "");
     }
 
-    function loadProjectsFromStorage() {
+    /* =========================================================
+       STOCKAGE LOCAL + SYNCHRONISATION CLOUD (JSONBIN)
+       ========================================================= */
+    function getSyncConfig() {
       try {
-        const raw = localStorage.getItem(PROJECTS_STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed)) savedProjects = parsed;
-        }
-        selectedProjectId = localStorage.getItem(SELECTED_PROJECT_KEY) || "";
+        return JSON.parse(localStorage.getItem(SYNC_CFG_KEY) || "{}") || {};
       } catch (e) {
-        savedProjects = [];
+        return {};
       }
     }
 
-    function saveProjectsToStorage() {
+    function saveSyncConfig() {
+      const binId = document.getElementById("syncBinId").value.trim();
+      const apiKey = document.getElementById("syncApiKey").value.trim();
       try {
-        localStorage.setItem(PROJECTS_STORAGE_KEY, JSON.stringify(savedProjects));
-        localStorage.setItem(SELECTED_PROJECT_KEY, selectedProjectId || "");
+        localStorage.setItem(SYNC_CFG_KEY, JSON.stringify({ binId, apiKey }));
       } catch (e) {}
+      updateSyncBadge();
     }
 
+    function updateSyncBadge(textOverride) {
+      const cfg = getSyncConfig();
+      const pill = document.getElementById("syncStatusPill");
+      if (!pill) return;
+      if (textOverride) {
+        pill.textContent = textOverride;
+        pill.classList.remove("local-only");
+        return;
+      }
+      if (cfg.binId && cfg.apiKey) {
+        pill.textContent = "Cloud actif";
+        pill.classList.remove("local-only");
+      } else {
+        pill.textContent = "Local";
+        pill.classList.add("local-only");
+      }
+    }
+
+    function collectWorkspaceSnapshot() {
+      return {
+        updatedAt: Date.now(),
+        savedProjects,
+        selectedProjectId,
+        passQueue,
+        passCounter,
+        callRows,
+        matosRows,
+        fields: {
+          projet: document.getElementById("projet").value,
+          formatProjet: document.getElementById("formatProjet").value,
+          production: document.getElementById("production").value,
+          lieuFait: document.getElementById("lieuFait").value,
+          dateFait: document.getElementById("dateFait").value,
+          dureeEstimee: document.getElementById("dureeEstimee").value,
+          destinataireProjet: document.getElementById("destinataireProjet").value,
+          synopsisProjet: document.getElementById("synopsisProjet").value,
+          poste: document.getElementById("poste").value,
+          precision: document.getElementById("precision").value,
+          datesLieux: document.getElementById("datesLieux").value,
+          prenom: document.getElementById("prenom").value,
+          nom: document.getElementById("nom").value,
+          naissance: document.getElementById("naissance").value,
+          adresse: document.getElementById("adresse").value,
+          contact: document.getElementById("contact").value,
+          isMinor: document.getElementById("isMinor").checked,
+          representant: document.getElementById("representant").value,
+          cadre: document.getElementById("cadre").value,
+          modeleCourrier: document.getElementById("modeleCourrier").value,
+          objetCourrier: document.getElementById("objetCourrier").value,
+          messagePerso: document.getElementById("messagePerso").value,
+          passZone: document.getElementById("passZone").value,
+          passCode: document.getElementById("passCode").value,
+          callDate: document.getElementById("callDate").value,
+          callHeureGen: document.getElementById("callHeureGen").value,
+          callLieu: document.getElementById("callLieu").value,
+          callRepli: document.getElementById("callRepli").value,
+          callConsignes: document.getElementById("callConsignes").value,
+          locNom: document.getElementById("locNom").value,
+          locAdresse: document.getElementById("locAdresse").value,
+          locProprio: document.getElementById("locProprio").value,
+          locCreneaux: document.getElementById("locCreneaux").value,
+          locZones: document.getElementById("locZones").value
+        }
+      };
+    }
+
+    function applyWorkspaceSnapshot(snap) {
+      if (!snap || typeof snap !== "object") return;
+      if (Array.isArray(snap.savedProjects)) savedProjects = snap.savedProjects;
+      if (typeof snap.selectedProjectId === "string") selectedProjectId = snap.selectedProjectId;
+      if (Array.isArray(snap.passQueue)) passQueue = snap.passQueue;
+      if (typeof snap.passCounter === "number") passCounter = snap.passCounter;
+      if (Array.isArray(snap.callRows)) callRows = snap.callRows;
+      if (Array.isArray(snap.matosRows)) matosRows = snap.matosRows;
+
+      const f = snap.fields || {};
+      Object.entries(f).forEach(([id, val]) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (el.type === "checkbox") el.checked = Boolean(val);
+        else if (typeof val === "string") el.value = val;
+      });
+
+      renderProjectsUI();
+      updateDocuments();
+    }
+
+    function saveWorkspaceLocal() {
+      const snap = collectWorkspaceSnapshot();
+      try {
+        localStorage.setItem(WORKSPACE_STORAGE_KEY, JSON.stringify(snap));
+      } catch (e) {}
+      scheduleCloudPush();
+    }
+
+    function scheduleCloudPush() {
+      const cfg = getSyncConfig();
+      if (!cfg.binId || !cfg.apiKey) return;
+      clearTimeout(syncTimer);
+      syncTimer = setTimeout(() => {
+        synchroniserCloud(false);
+      }, 900);
+    }
+
+    async function synchroniserCloud(showMessage) {
+      const cfg = getSyncConfig();
+      const fb = document.getElementById("syncFeedback");
+      if (!cfg.binId || !cfg.apiKey) {
+        if (showMessage && fb) fb.textContent = "Renseigne l'ID du Bin et la clé X-Master-Key pour activer la synchro.";
+        return;
+      }
+      updateSyncBadge("Synchro...");
+      try {
+        const snap = collectWorkspaceSnapshot();
+        const res = await fetch(`https://api.jsonbin.io/v3/b/${encodeURIComponent(cfg.binId)}`, {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+            "X-Master-Key": cfg.apiKey
+          },
+          body: JSON.stringify(snap)
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        updateSyncBadge("Cloud OK");
+        if (showMessage && fb) fb.textContent = "Synchronisé dans le Cloud (accessible sur PC et téléphone).";
+      } catch (err) {
+        updateSyncBadge("Erreur sync");
+        if (showMessage && fb) fb.textContent = `Erreur de synchronisation : ${err.message}`;
+      }
+    }
+
+    async function telechargerDepuisCloud(silent = false) {
+      const cfg = getSyncConfig();
+      const fb = document.getElementById("syncFeedback");
+      if (!cfg.binId || !cfg.apiKey) return;
+      try {
+        const res = await fetch(`https://api.jsonbin.io/v3/b/${encodeURIComponent(cfg.binId)}/latest`, {
+          headers: { "X-Master-Key": cfg.apiKey }
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        const remote = json && json.record;
+        const localRaw = localStorage.getItem(WORKSPACE_STORAGE_KEY);
+        const local = localRaw ? JSON.parse(localRaw) : null;
+        if (remote && (!local || (remote.updatedAt || 0) >= (local.updatedAt || 0))) {
+          localStorage.setItem(WORKSPACE_STORAGE_KEY, JSON.stringify(remote));
+          applyWorkspaceSnapshot(remote);
+          if (!silent && fb) fb.textContent = "Données chargées depuis le Cloud.";
+        }
+        updateSyncBadge("Cloud OK");
+      } catch (err) {
+        if (!silent && fb) fb.textContent = `Lecture Cloud impossible : ${err.message}`;
+      }
+    }
+
+    function sauvegarderConfigCloud() {
+      saveSyncConfig();
+      synchroniserCloud(true);
+    }
+
+    /* =========================================================
+       GESTION DES PROJETS
+       ========================================================= */
     function renderProjectsUI() {
       const select = document.getElementById("quickProjectSelect");
       const statusEl = document.getElementById("quickProjectStatus");
       const gridEl = document.getElementById("projectsGrid");
 
-      const currentOptions = ['<option value="">— Choisir un projet enregistré pour préremplir —</option>'];
+      const opts = ['<option value="">— Choisir un projet enregistré —</option>'];
       savedProjects.forEach((p) => {
         const sel = p.id === selectedProjectId ? " selected" : "";
-        currentOptions.push(
-          `<option value="${escapeHtml(p.id)}"${sel}>${escapeHtml(p.nom)} (${escapeHtml(p.format)})</option>`
-        );
+        opts.push(`<option value="${escapeHtml(p.id)}"${sel}>${escapeHtml(p.nom)} (${escapeHtml(p.format)})</option>`);
       });
-      select.innerHTML = currentOptions.join("");
+      select.innerHTML = opts.join("");
 
       const activeProj = savedProjects.find((p) => p.id === selectedProjectId);
-      if (activeProj) {
-        statusEl.textContent = `Actif : ${activeProj.nom} • ${activeProj.format} (${savedProjects.length})`;
-      } else {
-        statusEl.textContent = `${savedProjects.length} projet(s) enregistré(s)`;
-      }
+      statusEl.textContent = activeProj
+        ? `Actif : ${activeProj.nom} (${savedProjects.length})`
+        : `${savedProjects.length} projet(s)`;
 
       if (savedProjects.length === 0) {
-        gridEl.innerHTML =
-          "<p style='color:#94a3b8; font-size:13px; margin:0;'>Aucun projet enregistré pour le moment. Remplis les champs ci-dessus et clique sur « Enregistrer / Mettre à jour ce projet ».</p>";
+        gridEl.innerHTML = "<p style='color:#94a3b8; font-size:13px; margin:0;'>Aucun projet enregistré pour l'instant.</p>";
         return;
       }
 
@@ -2910,13 +2911,13 @@
                 <h4 class="project-item-title">${escapeHtml(p.nom)}</h4>
                 <div class="project-item-meta">
                   <strong>Cadre :</strong> ${escapeHtml(p.production || "Projet indépendant — Nathan CARER")}<br />
-                  <strong>Lieux / Dates :</strong> ${escapeHtml(p.datesLieux || "À préciser")}<br />
+                  <strong>Dates / Lieux :</strong> ${escapeHtml(p.datesLieux || "À préciser")}<br />
                   <strong>Ville :</strong> ${escapeHtml(p.lieuFait || "Lorient")}
                 </div>
               </div>
               <div class="project-item-actions">
                 <button class="btn-sm btn-load" type="button" onclick="chargerProjet('${escapeHtml(p.id)}')">
-                  Utiliser / Préremplir
+                  Charger
                 </button>
                 <button class="btn-sm btn-del" type="button" onclick="supprimerProjet('${escapeHtml(p.id)}')">
                   Supprimer
@@ -2931,15 +2932,13 @@
     function enregistrerProjet() {
       const nom = document.getElementById("projet").value.trim();
       if (!nom) {
-        document.getElementById("projetSaveFeedback").textContent =
-          "Indique d'abord un nom de projet avant d'enregistrer.";
+        document.getElementById("projetSaveFeedback").textContent = "Indique d'abord un nom de projet.";
         document.getElementById("projet").focus();
         return;
       }
 
       const format = document.getElementById("formatProjet").value;
-      const production =
-        document.getElementById("production").value.trim() || "Projet indépendant — Nathan CARER";
+      const production = document.getElementById("production").value.trim() || "Projet indépendant — Nathan CARER";
       const lieuFait = document.getElementById("lieuFait").value.trim() || "Lorient";
       const dateFait = document.getElementById("dateFait").value.trim() || formatToday();
       const dureeEstimee = document.getElementById("dureeEstimee").value.trim();
@@ -2947,12 +2946,12 @@
       const synopsis = document.getElementById("synopsisProjet").value.trim();
       const datesLieux = document.getElementById("datesLieux").value.trim();
 
-      const existingIndex = savedProjects.findIndex(
+      const idx = savedProjects.findIndex(
         (p) => p.id === selectedProjectId || p.nom.toLowerCase() === nom.toLowerCase()
       );
 
-      const projectObj = {
-        id: existingIndex >= 0 ? savedProjects[existingIndex].id : `proj_${Date.now()}`,
+      const proj = {
+        id: idx >= 0 ? savedProjects[idx].id : `proj_${Date.now()}`,
         nom,
         format,
         production,
@@ -2964,56 +2963,38 @@
         datesLieux
       };
 
-      if (existingIndex >= 0) {
-        savedProjects[existingIndex] = projectObj;
-      } else {
-        savedProjects.unshift(projectObj);
-      }
+      if (idx >= 0) savedProjects[idx] = proj;
+      else savedProjects.unshift(proj);
 
-      selectedProjectId = projectObj.id;
-      saveProjectsToStorage();
+      selectedProjectId = proj.id;
+      saveWorkspaceLocal();
       renderProjectsUI();
       updateDocuments();
-
-      document.getElementById("projetSaveFeedback").textContent =
-        `Projet « ${nom} » enregistré et prêt pour tous les documents et fiches plateau.`;
+      document.getElementById("projetSaveFeedback").textContent = `Projet « ${nom} » enregistré.`;
     }
 
     function chargerProjet(id) {
       const proj = savedProjects.find((p) => p.id === id);
       if (!proj) return;
-
       selectedProjectId = proj.id;
-      saveProjectsToStorage();
-
       document.getElementById("projet").value = proj.nom || "";
       document.getElementById("formatProjet").value = proj.format || "Court métrage";
-      document.getElementById("production").value =
-        proj.production || "Projet indépendant — Nathan CARER";
+      document.getElementById("production").value = proj.production || "Projet indépendant — Nathan CARER";
       document.getElementById("lieuFait").value = proj.lieuFait || "Lorient";
       if (proj.dateFait) document.getElementById("dateFait").value = proj.dateFait;
       document.getElementById("dureeEstimee").value = proj.dureeEstimee || "";
       document.getElementById("destinataireProjet").value = proj.destinataire || "";
       document.getElementById("synopsisProjet").value = proj.synopsis || "";
       document.getElementById("datesLieux").value = proj.datesLieux || "";
-
-      if (proj.datesLieux && !document.getElementById("callLieu").value.trim()) {
-        document.getElementById("callLieu").value = proj.datesLieux;
-      }
-      if (proj.datesLieux && !document.getElementById("locCreneaux").value.trim()) {
-        document.getElementById("locCreneaux").value = proj.datesLieux;
-      }
-
+      saveWorkspaceLocal();
       renderProjectsUI();
       updateDocuments();
-      document.getElementById("projetSaveFeedback").textContent =
-        `Projet « ${proj.nom} » chargé : les formulaires sont préremplis.`;
     }
 
     function selectionnerProjetDepuisListe(id) {
       if (!id) {
         selectedProjectId = "";
-        saveProjectsToStorage();
+        saveWorkspaceLocal();
         renderProjectsUI();
         return;
       }
@@ -3023,19 +3004,19 @@
     function supprimerProjet(id) {
       const proj = savedProjects.find((p) => p.id === id);
       if (!proj) return;
-      if (!confirm(`Supprimer définitivement le projet « ${proj.nom} » ?`)) return;
-
+      if (!confirm(`Supprimer le projet « ${proj.nom} » ?`)) return;
       savedProjects = savedProjects.filter((p) => p.id !== id);
       if (selectedProjectId === id) {
         selectedProjectId = savedProjects.length > 0 ? savedProjects[0].id : "";
       }
-      saveProjectsToStorage();
+      saveWorkspaceLocal();
       renderProjectsUI();
       updateDocuments();
-      document.getElementById("projetSaveFeedback").textContent =
-        `Projet « ${proj.nom} » supprimé.`;
     }
 
+    /* =========================================================
+       COURRIER OFFICIEL PROJET (18 PARAGRAPHES) & COURRIERS INFO
+       ========================================================= */
     function formatFormatLabel(fmt) {
       const map = {
         "Court métrage": "un court métrage",
@@ -3061,10 +3042,8 @@
       const syn = cleanSentence(ctx.synopsis);
 
       const salutation = dest ? `Bonjour ${escapeHtml(dest)},` : "Bonjour,";
-
       const isAnimation = fmtRaw.toLowerCase().includes("anim");
-      const isDocOrClip =
-        fmtRaw.toLowerCase().includes("documentaire") || fmtRaw.toLowerCase().includes("clip");
+      const isDocOrClip = fmtRaw.toLowerCase().includes("documentaire") || fmtRaw.toLowerCase().includes("clip");
 
       const p4 = duree
         ? `Le format retenu est ${fmtArticle}, avec une durée et un cadre technique définis comme suit : <strong>${escapeHtml(duree)}</strong>.`
@@ -3119,83 +3098,8 @@
     function applyLetterPreset() {
       const key = document.getElementById("modeleCourrier").value;
       const preset = LETTER_PRESETS[key];
-      if (preset) {
-        document.getElementById("objetCourrier").value = preset.objet;
-      }
+      if (preset) document.getElementById("objetCourrier").value = preset.objet;
       updateDocuments();
-    }
-
-    function selectModule(mode) {
-      currentMode = mode;
-      toggleMobileMenu(false);
-
-      const modes = ["projet", "contrat", "attest", "info", "pass", "call", "lieux", "matos"];
-      modes.forEach((k) => {
-        const menuBtn = document.getElementById(`menu${k.charAt(0).toUpperCase() + k.slice(1)}`);
-        const chipBtn = document.getElementById(`chip${k.charAt(0).toUpperCase() + k.slice(1)}`);
-        const viewEl = document.getElementById(`view${k.charAt(0).toUpperCase() + k.slice(1)}`);
-        if (menuBtn) menuBtn.classList.toggle("active", k === mode);
-        if (chipBtn) chipBtn.classList.toggle("active", k === mode);
-        if (viewEl) viewEl.classList.toggle("hidden", k !== mode);
-      });
-
-      document.querySelectorAll(".projet-only").forEach((el) => {
-        el.classList.toggle("hidden", mode !== "projet");
-      });
-
-      const showPersonBlock = ["contrat", "attest", "info", "pass"].includes(mode);
-      document.querySelector(".core-person-subtitle").classList.toggle("hidden", !showPersonBlock);
-      document.querySelectorAll(".core-person-field").forEach((el) => {
-        const keepVisibleInProjet = mode === "projet" && el.querySelector("#datesLieux");
-        el.classList.toggle("hidden", !showPersonBlock && !keepVisibleInProjet);
-      });
-
-      document.querySelectorAll(".contrat-only").forEach((el) => {
-        el.classList.toggle("hidden", mode !== "contrat");
-      });
-
-      document.querySelectorAll(".contrat-attest-only").forEach((el) => {
-        el.classList.toggle("hidden", !["contrat", "attest", "pass"].includes(mode));
-      });
-
-      document.querySelectorAll(".contrat-info-only").forEach((el) => {
-        el.classList.toggle("hidden", !["contrat", "info", "pass"].includes(mode));
-      });
-
-      document.querySelectorAll(".pass-extra-only").forEach((el) => {
-        el.classList.toggle("hidden", !["contrat", "attest", "info", "pass"].includes(mode));
-      });
-
-      document.querySelectorAll(".info-only").forEach((el) => {
-        el.classList.toggle("hidden", mode !== "info");
-      });
-
-      document.querySelectorAll(".pass-only").forEach((el) => {
-        el.classList.toggle("hidden", mode !== "pass");
-      });
-
-      document.querySelectorAll(".call-only").forEach((el) => {
-        el.classList.toggle("hidden", mode !== "call");
-      });
-
-      document.querySelectorAll(".lieux-only").forEach((el) => {
-        el.classList.toggle("hidden", mode !== "lieux");
-      });
-
-      document.querySelectorAll(".matos-only").forEach((el) => {
-        el.classList.toggle("hidden", mode !== "matos");
-      });
-
-      document.getElementById("projetManageBox").classList.toggle("hidden", mode !== "projet");
-      document.getElementById("passQueueBox").classList.toggle("hidden", mode !== "pass");
-      document.getElementById("callAddBox").classList.toggle("hidden", mode !== "call");
-      document.getElementById("matosAddBox").classList.toggle("hidden", mode !== "matos");
-
-      const meta = MODE_META[mode];
-      document.getElementById("formTitle").textContent = meta.title;
-      document.getElementById("formHint").textContent = meta.hint;
-      document.getElementById("previewInfo").textContent = meta.preview;
-      document.getElementById("dynamic-page-style").textContent = meta.pageCss;
     }
 
     function buildLetterBody(modelKey, ctx) {
@@ -3211,22 +3115,11 @@
       if (modelKey === "autorisation") {
         return `
           <p>${hasNamedDest ? `Bonjour ${escapeHtml(destClean)},` : "Bonjour,"}</p>
-          <p>
-            Dans le cadre de la préparation et de la réalisation du projet ${pProjet}, nous sollicitons
-            l'autorisation de tourner et d'organiser la venue de l'équipe selon les repères suivants : ${pDates}.
-          </p>
-          <p>
-            La mission concernée porte notamment sur le poste de ${pPoste}, sous la responsabilité de
-            <strong>Nathan CARER</strong> (${escapeHtml(ctx.production)}).
-          </p>
-          <p>
-            Nous nous engageons à respecter les lieux, les horaires convenus, la sécurité des personnes
-            et des biens ainsi que toutes les consignes indiquées.
-          </p>
+          <p>Dans le cadre de la préparation et de la réalisation du projet ${pProjet}, nous sollicitons l'autorisation de tourner et d'organiser la venue de l'équipe selon les repères suivants : ${pDates}.</p>
+          <p>La mission concernée porte notamment sur le poste de ${pPoste}, sous la responsabilité de <strong>Nathan CARER</strong> (${escapeHtml(ctx.production)}).</p>
+          <p>Nous nous engageons à respecter les lieux, les horaires convenus, la sécurité des personnes et des biens ainsi que toutes les consignes indiquées.</p>
           ${extra}
-          <p>
-            Je reste à votre disposition pour tout complément d'information et vous remercie par avance pour votre réponse.
-          </p>
+          <p>Je reste à votre disposition pour tout complément d'information et vous remercie par avance pour votre réponse.</p>
         `;
       }
 
@@ -3234,225 +3127,97 @@
         const who = hasNamedDest ? `<strong>${escapeHtml(destClean)}</strong>` : "le participant concerné";
         return `
           <p>Bonjour,</p>
-          <p>
-            Par ce courrier, je vous informe que ${who} est amené(e) à participer au tournage du projet
-            ${pProjet} en qualité de ${pPoste}.
-          </p>
-          <p>
-            Les dates, horaires et lieux prévus sont les suivants : ${pDates}. L'ensemble se déroule
-            sous la direction de <strong>Nathan CARER</strong> (${escapeHtml(ctx.production)}).
-          </p>
-          <p>
-            L'organisation, la ponctualité et la sécurité sur le plateau sont encadrées tout au long de
-            la présence de chacun.
-          </p>
+          <p>Par ce courrier, je vous informe que ${who} est amené(e) à participer au tournage du projet ${pProjet} en qualité de ${pPoste}.</p>
+          <p>Les dates, horaires et lieux prévus sont les suivants : ${pDates}. L'ensemble se déroule sous la direction de <strong>Nathan CARER</strong> (${escapeHtml(ctx.production)}).</p>
+          <p>L'organisation, la ponctualité et la sécurité sur le plateau sont encadrées tout au long de la présence de chacun.</p>
           ${extra}
-          <p>
-            N'hésitez pas à me contacter si vous souhaitez des précisions complémentaires.
-          </p>
+          <p>N'hésitez pas à me contacter si vous souhaitez des précisions complémentaires.</p>
         `;
       }
 
       if (modelKey === "note_equipe") {
         return `
           <p>${hasNamedDest ? `Bonjour ${escapeHtml(destClean)},` : "Bonjour à toutes et à tous,"}</p>
-          <p>
-            Cette note précise les modalités d'organisation pour le projet ${pProjet} concernant le poste de ${pPoste}.
-          </p>
-          <p>
-            Les dates, horaires et lieux retenus sont les suivants : ${pDates}. Merci d'arriver à l'heure
-            prévue afin de lancer la journée dans de bonnes conditions.
-          </p>
+          <p>Cette note précise les modalités d'organisation pour le projet ${pProjet} concernant le poste de ${pPoste}.</p>
+          <p>Les dates, horaires et lieux retenus sont les suivants : ${pDates}. Merci d'arriver à l'heure prévue afin de lancer la journée dans de bonnes conditions.</p>
           ${extra}
-          <p>
-            Merci pour votre implication et votre sérieux sur ce projet.
-          </p>
+          <p>Merci pour votre implication et votre sérieux sur ce projet.</p>
         `;
       }
 
       return `
         <p>${hasNamedDest ? `Bonjour ${escapeHtml(destClean)},` : "Bonjour,"}</p>
-        <p>
-          Par ce courrier, vous êtes convié(e) à participer au tournage du projet ${pProjet} en tant que ${pPoste}.
-        </p>
-        <p>
-          Les dates, horaires et lieux de rendez-vous sont fixés comme suit : ${pDates}. Merci de prévoir
-          d'arriver un peu en avance pour l'accueil et le briefing.
-        </p>
-        <p>
-          En cas d'imprévu ou de changement d'horaire, merci de prévenir au plus vite.
-        </p>
+        <p>Par ce courrier, vous êtes convié(e) à participer au tournage du projet ${pProjet} en tant que ${pPoste}.</p>
+        <p>Les dates, horaires et lieux de rendez-vous sont fixés comme suit : ${pDates}. Merci de prévoir d'arriver un peu en avance pour l'accueil et le briefing.</p>
+        <p>En cas d'imprévu ou de changement d'horaire, merci de prévenir au plus vite.</p>
         ${extra}
-        <p>
-          Merci pour votre participation et à très vite sur le tournage.
-        </p>
+        <p>Merci pour votre participation et à très vite sur le tournage.</p>
       `;
     }
 
+    function selectModule(mode) {
+      currentMode = mode;
+      toggleMobileMenu(false);
+
+      const modes = ["projet", "contrat", "attest", "info", "pass", "call", "lieux", "matos"];
+      modes.forEach((k) => {
+        const cap = k.charAt(0).toUpperCase() + k.slice(1);
+        const menuBtn = document.getElementById(`menu${cap}`);
+        const chipBtn = document.getElementById(`chip${cap}`);
+        const viewEl = document.getElementById(`view${cap}`);
+        if (menuBtn) menuBtn.classList.toggle("active", k === mode);
+        if (chipBtn) chipBtn.classList.toggle("active", k === mode);
+        if (viewEl) viewEl.classList.toggle("hidden", k !== mode);
+      });
+
+      document.querySelectorAll(".projet-only").forEach((el) => el.classList.toggle("hidden", mode !== "projet"));
+
+      const showPersonBlock = ["contrat", "attest", "info", "pass"].includes(mode);
+      document.querySelector(".core-person-subtitle").classList.toggle("hidden", !showPersonBlock);
+      document.querySelectorAll(".core-person-field").forEach((el) => {
+        const keepInProjet = mode === "projet" && el.querySelector("#datesLieux");
+        el.classList.toggle("hidden", !showPersonBlock && !keepInProjet);
+      });
+
+      document.querySelectorAll(".contrat-only").forEach((el) => el.classList.toggle("hidden", mode !== "contrat"));
+      document.querySelectorAll(".contrat-attest-only, .contrat-info-only, .pass-extra-only").forEach((el) => {
+        el.classList.toggle("hidden", !["contrat", "attest", "info", "pass"].includes(mode));
+      });
+      document.querySelectorAll(".info-only").forEach((el) => el.classList.toggle("hidden", mode !== "info"));
+      document.querySelectorAll(".pass-only").forEach((el) => el.classList.toggle("hidden", mode !== "pass"));
+      document.querySelectorAll(".call-only").forEach((el) => el.classList.toggle("hidden", mode !== "call"));
+      document.querySelectorAll(".lieux-only").forEach((el) => el.classList.toggle("hidden", mode !== "lieux"));
+      document.querySelectorAll(".matos-only").forEach((el) => el.classList.toggle("hidden", mode !== "matos"));
+
+      document.getElementById("projetManageBox").classList.toggle("hidden", mode !== "projet");
+      document.getElementById("passQueueBox").classList.toggle("hidden", mode !== "pass");
+      document.getElementById("callAddBox").classList.toggle("hidden", mode !== "call");
+      document.getElementById("matosAddBox").classList.toggle("hidden", mode !== "matos");
+
+      const meta = MODE_META[mode];
+      document.getElementById("formTitle").textContent = meta.title;
+      document.getElementById("formHint").textContent = meta.hint;
+      document.getElementById("previewInfo").textContent = meta.preview;
+      document.getElementById("dynamic-page-style").textContent = meta.pageCss;
+
+      if (mode === "pass") renderPassSheet();
+    }
+
     /* =========================================================
-       GÉNÉRATEUR QR CODE AUTO (VERSION 1 À 10, NIVEAU M)
+       CINÉPASS + VRAI QR CODE SCANNABLE (LIBRAIRIE QRCode)
        ========================================================= */
-    function createQrMatrix(text) {
-      const bytes = [];
-      const utf8 = unescape(encodeURIComponent(String(text || "")));
-      for (let i = 0; i < utf8.length; i++) bytes.push(utf8.charCodeAt(i));
-
-      const capacities = [0, 14, 26, 42, 62, 84, 106, 122, 152, 180, 213];
-      let ver = 1;
-      while (ver < capacities.length && bytes.length > capacities[ver]) ver++;
-      if (ver >= capacities.length) ver = 10;
-
-      const size = ver * 4 + 17;
-      const matrix = Array.from({ length: size }, () => Array(size).fill(null));
-      const reserved = Array.from({ length: size }, () => Array(size).fill(false));
-
-      function placeFinder(r0, c0) {
-        for (let r = -1; r <= 7; r++) {
-          for (let c = -1; c <= 7; c++) {
-            const rr = r0 + r;
-            const cc = c0 + c;
-            if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
-            const onBorder = r === -1 || r === 7 || c === -1 || c === 7;
-            const outer = r === 0 || r === 6 || c === 0 || c === 6;
-            const inner = r >= 2 && r <= 4 && c >= 2 && c <= 4;
-            matrix[rr][cc] = !onBorder && (outer || inner);
-            reserved[rr][cc] = true;
-          }
-        }
-      }
-
-      placeFinder(0, 0);
-      placeFinder(0, size - 7);
-      placeFinder(size - 7, 0);
-
-      for (let i = 8; i < size - 8; i++) {
-        const bit = i % 2 === 0;
-        if (!reserved[6][i]) {
-          matrix[6][i] = bit;
-          reserved[6][i] = true;
-        }
-        if (!reserved[i][6]) {
-          matrix[i][6] = bit;
-          reserved[i][6] = true;
-        }
-      }
-
-      if (ver >= 2) {
-        const alignPos = [6, size - 7];
-        for (let r = 0; r < alignPos.length; r++) {
-          for (let c = 0; c < alignPos.length; c++) {
-            const cr = alignPos[r];
-            const cc = alignPos[c];
-            if (reserved[cr][cc]) continue;
-            for (let dr = -2; dr <= 2; dr++) {
-              for (let dc = -2; dc <= 2; dc++) {
-                const isCenter = dr === 0 && dc === 0;
-                const isEdge = Math.abs(dr) === 2 || Math.abs(dc) === 2;
-                matrix[cr + dr][cc + dc] = isCenter || isEdge;
-                reserved[cr + dr][cc + dc] = true;
-              }
-            }
-          }
-        }
-      }
-
-      for (let i = 0; i < 9; i++) {
-        if (i < size) {
-          reserved[8][i] = true;
-          reserved[i][8] = true;
-        }
-        if (size - 1 - i >= 0) {
-          reserved[8][size - 1 - i] = true;
-          reserved[size - 1 - i][8] = true;
-        }
-      }
-      matrix[size - 8][8] = true;
-      reserved[size - 8][8] = true;
-
-      const bits = [];
-      function pushBits(val, len) {
-        for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
-      }
-
-      const maxDataBytes = capacities[ver];
-      const payload = bytes.slice(0, maxDataBytes);
-      pushBits(0b0100, 4);
-      pushBits(payload.length, ver < 10 ? 8 : 16);
-      payload.forEach((b) => pushBits(b, 8));
-
-      const totalDataBits = maxDataBytes * 8;
-      const termLen = Math.min(4, Math.max(0, totalDataBits - bits.length));
-      pushBits(0, termLen);
-      while (bits.length % 8 !== 0) bits.push(0);
-
-      const padBytes = [0xec, 0x11];
-      let padIdx = 0;
-      while (bits.length < totalDataBits) {
-        pushBits(padBytes[padIdx % 2], 8);
-        padIdx++;
-      }
-
-      let bitIndex = 0;
-      let upward = true;
-      for (let col = size - 1; col > 0; col -= 2) {
-        if (col === 6) col--;
-        for (let count = 0; count < size; count++) {
-          const row = upward ? size - 1 - count : count;
-          for (let dx = 0; dx < 2; dx++) {
-            const c = col - dx;
-            if (reserved[row][c]) continue;
-            const rawBit = bitIndex < bits.length ? bits[bitIndex] : 0;
-            const mask = (row + c) % 2 === 0;
-            matrix[row][c] = (rawBit === 1) !== mask;
-            bitIndex++;
-          }
-        }
-        upward = !upward;
-      }
-
-      const fmtBits = [1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0];
-      for (let i = 0; i < 15; i++) {
-        const val = fmtBits[i] === 1;
-        if (i < 6) matrix[i][8] = val;
-        else if (i < 8) matrix[i + 1][8] = val;
-        else matrix[size - 15 + i][8] = val;
-
-        if (i < 8) matrix[8][size - 1 - i] = val;
-        else if (i < 9) matrix[8][7] = val;
-        else matrix[8][14 - i] = val;
-      }
-
-      return matrix;
-    }
-
-    function renderQrSvg(text) {
-      const matrix = createQrMatrix(text);
-      const n = matrix.length;
-      const quiet = 1;
-      const total = n + quiet * 2;
-      let rects = "";
-      for (let r = 0; r < n; r++) {
-        for (let c = 0; c < n; c++) {
-          if (matrix[r][c]) {
-            rects += `<rect x="${c + quiet}" y="${r + quiet}" width="1" height="1" fill="#0b1930"/>`;
-          }
-        }
-      }
-      return `<svg viewBox="0 0 ${total} ${total}" width="100%" height="100%" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><rect width="${total}" height="${total}" fill="#ffffff"/>${rects}</svg>`;
-    }
-
     function buildPassQrPayload(card) {
       return [
-        `BADGE: ${card.code} (${card.zone})`,
-        `PROJET: ${card.projet}`,
-        `CADRE: ${card.production}`,
-        `IDENTITE: ${card.personName}`,
-        `NAISSANCE: ${card.naissance || "Non renseignee"}`,
-        `ROLE: ${card.roleText}`,
-        `ADRESSE: ${card.adresse || "Non renseignee"}`,
-        `CONTACT: ${card.contact || "Non renseigne"}`,
-        `DATES / LIEUX: ${card.datesLieux}`,
-        `REALISATION: Nathan CARER`
+        `Badge: ${card.code} (${card.zone})`,
+        `Projet: ${card.projet}`,
+        `Nom & Prenom: ${card.personName}`,
+        `Date de naissance: ${card.naissance || "Non renseignee"}`,
+        `Role: ${card.roleText}`,
+        `Adresse: ${card.adresse || "Non renseignee"}`,
+        `Contact: ${card.contact || "Non renseigne"}`,
+        `Dates / Lieux: ${card.datesLieux}`,
+        `Cadre: ${card.production}`,
+        `Realisation: Nathan CARER`
       ].join("\n");
     }
 
@@ -3474,23 +3239,17 @@
       const personName = prenom || nom ? `${prenom} ${nom}`.trim() : "Prénom NOM";
       const roleText = precision ? `${roleObj.texteInfo} • ${precision}` : roleObj.texteInfo;
 
-      return {
-        projet,
-        personName,
-        roleText,
-        naissance,
-        adresse,
-        contact,
-        production,
-        datesLieux,
-        zone,
-        code
-      };
+      return { projet, personName, roleText, naissance, adresse, contact, production, datesLieux, zone, code };
     }
 
-    function renderCardHtml(card) {
-      const qrPayload = buildPassQrPayload(card);
-      return `
+    function renderPassSheet() {
+      const currentCard = getCurrentCardData();
+      const cardsToRender = passQueue.length > 0 ? passQueue : [currentCard];
+      const sheet = document.getElementById("passSheet");
+
+      sheet.innerHTML = cardsToRender
+        .map(
+          (card, idx) => `
         <div class="cb-card">
           <div class="cb-top">
             <span class="cb-brand">CINÉPASS • ${escapeHtml(card.production)}</span>
@@ -3502,7 +3261,7 @@
               <div class="cb-person">${escapeHtml(card.personName)}</div>
               <div class="cb-role">${escapeHtml(card.roleText)}</div>
             </div>
-            <div class="cb-qr" title="Scanner pour voir toutes les infos">${renderQrSvg(qrPayload)}</div>
+            <div class="cb-qr" id="qrSlot_${idx}"></div>
           </div>
           <div class="cb-bottom">
             <div class="cb-meta-left">
@@ -3512,25 +3271,48 @@
             <div class="cb-code">${escapeHtml(card.code)}</div>
           </div>
         </div>
-      `;
-    }
+      `
+        )
+        .join("");
 
-    function renderPassSheet() {
-      const currentCard = getCurrentCardData();
-      const cardsToRender = passQueue.length > 0 ? passQueue : [currentCard];
-      document.getElementById("passSheet").innerHTML = cardsToRender.map(renderCardHtml).join("");
+      cardsToRender.forEach((card, idx) => {
+        const slot = document.getElementById(`qrSlot_${idx}`);
+        if (!slot) return;
+        const payload = buildPassQrPayload(card);
+        if (window.QRCode && typeof window.QRCode.toCanvas === "function") {
+          const canvas = document.createElement("canvas");
+          slot.appendChild(canvas);
+          window.QRCode.toCanvas(
+            canvas,
+            payload,
+            {
+              width: 180,
+              margin: 1,
+              errorCorrectionLevel: "M",
+              color: { dark: "#0b1930", light: "#ffffff" }
+            },
+            function (err) {
+              if (err) slot.textContent = "QR";
+            }
+          );
+        }
+      });
+
+      const previewBox = document.getElementById("qrPayloadPreview");
+      if (previewBox) {
+        previewBox.textContent = "Contenu encodé dans le QR code (carte active) :\n" + buildPassQrPayload(currentCard);
+      }
 
       const queueList = document.getElementById("queueList");
       if (passQueue.length === 0) {
-        queueList.innerHTML =
-          "<span style='font-size:12px; color:#94a3b8;'>Aperçu d'une carte unique — clique sur « + Ajouter cette carte à la planche » pour en regrouper plusieurs sur une même feuille.</span>";
+        queueList.innerHTML = "<span style='font-size:12px; color:#94a3b8;'>Carte unique affichée. Ajoute d'autres cartes pour remplir la planche A4.</span>";
       } else {
         queueList.innerHTML = passQueue
           .map(
             (item, idx) => `
           <span class="queue-chip">
             ${escapeHtml(item.code)} — ${escapeHtml(item.personName)} (${escapeHtml(item.zone)})
-            <button type="button" title="Retirer" onclick="retirerCartePlanche(${idx})">×</button>
+            <button type="button" onclick="retirerCartePlanche(${idx})">×</button>
           </span>
         `
           )
@@ -3539,23 +3321,25 @@
     }
 
     function ajouterCartePlanche() {
-      const card = getCurrentCardData();
-      passQueue.push(card);
+      passQueue.push(getCurrentCardData());
       passCounter += 1;
       document.getElementById("passCode").value = `PASS-${String(passCounter).padStart(3, "0")}`;
       ["precision", "prenom", "nom", "naissance", "adresse", "contact"].forEach((id) => {
         document.getElementById(id).value = "";
       });
+      saveWorkspaceLocal();
       renderPassSheet();
     }
 
     function retirerCartePlanche(index) {
       passQueue.splice(index, 1);
+      saveWorkspaceLocal();
       renderPassSheet();
     }
 
     function viderPlanche() {
       passQueue = [];
+      saveWorkspaceLocal();
       renderPassSheet();
     }
 
@@ -3576,26 +3360,29 @@
 
     function ajouterLigneCall() {
       const personne = document.getElementById("callPersonne").value.trim();
-      const role = document.getElementById("callRole").value.trim() || "Équipe";
-      const heure = document.getElementById("callHeurePers").value.trim() || "08h30";
-      const tenue = document.getElementById("callTenue").value.trim() || "—";
       if (!personne) return;
-      callRows.push({ heure, personne, role, tenue });
+      callRows.push({
+        heure: document.getElementById("callHeurePers").value.trim() || "08h30",
+        personne,
+        role: document.getElementById("callRole").value.trim() || "Équipe",
+        tenue: document.getElementById("callTenue").value.trim() || "—"
+      });
       document.getElementById("callPersonne").value = "";
       document.getElementById("callRole").value = "";
       document.getElementById("callTenue").value = "";
+      saveWorkspaceLocal();
       renderCallTable();
     }
 
-    function supprimerCall(index) {
-      callRows.splice(index, 1);
+    function supprimerCall(i) {
+      callRows.splice(i, 1);
+      saveWorkspaceLocal();
       renderCallTable();
     }
 
     function reinitialiserCallListe() {
-      callRows = [
-        { heure: "08h30", personne: "Nathan CARER", role: "Réalisation", tenue: "Plateau" }
-      ];
+      callRows = [{ heure: "08h30", personne: "Nathan CARER", role: "Réalisation", tenue: "Plateau" }];
+      saveWorkspaceLocal();
       renderCallTable();
     }
 
@@ -3619,23 +3406,28 @@
 
     function ajouterLigneMatos() {
       const item = document.getElementById("matosItem").value.trim();
-      const qte = document.getElementById("matosQte").value.trim() || "1";
-      const etat = document.getElementById("matosEtat").value;
-      const remarque = document.getElementById("matosRemarque").value.trim() || "—";
       if (!item) return;
-      matosRows.push({ item, qte, etat, remarque });
+      matosRows.push({
+        item,
+        qte: document.getElementById("matosQte").value.trim() || "1",
+        etat: document.getElementById("matosEtat").value,
+        remarque: document.getElementById("matosRemarque").value.trim() || "—"
+      });
       document.getElementById("matosItem").value = "";
       document.getElementById("matosRemarque").value = "";
+      saveWorkspaceLocal();
       renderMatosTable();
     }
 
-    function supprimerMatos(index) {
-      matosRows.splice(index, 1);
+    function supprimerMatos(i) {
+      matosRows.splice(i, 1);
+      saveWorkspaceLocal();
       renderMatosTable();
     }
 
     function reinitialiserMatosListe() {
       matosRows = [];
+      saveWorkspaceLocal();
       renderMatosTable();
     }
 
@@ -3659,31 +3451,23 @@
       const isMinor = document.getElementById("isMinor").checked;
       const representant = document.getElementById("representant").value.trim();
       const cadre = document.getElementById("cadre").value;
-      const production =
-        document.getElementById("production").value.trim() || "Projet indépendant — Nathan CARER";
+      const production = document.getElementById("production").value.trim() || "Projet indépendant — Nathan CARER";
       const lieuFait = document.getElementById("lieuFait").value.trim() || "Lorient";
       const dateFait = document.getElementById("dateFait").value.trim() || formatToday();
       const modeleCourrier = document.getElementById("modeleCourrier").value;
       const objetCourrier = document.getElementById("objetCourrier").value.trim();
       const messagePerso = document.getElementById("messagePerso").value.trim();
 
-      try {
-        localStorage.setItem("cine_production", production);
-        localStorage.setItem("cine_lieu", lieuFait);
-      } catch (e) {}
-
       const fullNomPrenom = nomUpper || prenom ? `${nomUpper} ${prenom}`.trim() : "NOM Prénom";
       const fullPrenomNom = prenom || nomUpper ? `${prenom} ${nomUpper}`.trim() : "Prénom NOM";
       const destinataireTexte = prenom || nom ? `${prenom} ${nom}`.trim() : "Destinataire";
 
-      // 0. Courrier officiel détaillé de projet (CinéProjet — 18 paragraphes)
-      const destProjetFinal =
-        destinataireProjet || (prenom || nom ? `${prenom} ${nom}`.trim() : "");
+      // 0. Courrier officiel 18 paragraphes
+      const destProjetFinal = destinataireProjet || (prenom || nom ? `${prenom} ${nom}`.trim() : "");
       document.getElementById("pProdTop").textContent = production;
       document.getElementById("pProdExp").textContent = production;
       document.getElementById("pLieuExp").textContent = lieuFait;
-      document.getElementById("pDest").textContent =
-        destProjetFinal || "Partenaire / Équipe / Organisme concerné";
+      document.getElementById("pDest").textContent = destProjetFinal || "Partenaire / Équipe / Organisme concerné";
       document.getElementById("pFormatBadge").textContent = formatProjet;
       document.getElementById("pDate").textContent = dateFait;
       document.getElementById("pObjetTitre").textContent = `« ${projet || "À renseigner"} »`;
@@ -3700,13 +3484,11 @@
         synopsis: synopsisProjet
       });
 
-      // 1. Contrat (CinéActe)
+      // 1. Contrat
       document.getElementById("cProdTop").textContent = production.toUpperCase();
       document.getElementById("cProdSig").textContent = production;
       document.getElementById("cProjet").textContent = projet || "À renseigner";
-      document.getElementById("cPoste").textContent = precision
-        ? `${roleObj.titreContrat} — ${precision}`
-        : roleObj.titreContrat;
+      document.getElementById("cPoste").textContent = precision ? `${roleObj.titreContrat} — ${precision}` : roleObj.titreContrat;
       document.getElementById("cDates").textContent = datesLieux || "À définir selon planning de tournage";
       document.getElementById("cNomPrenom").textContent = fullNomPrenom;
       document.getElementById("cParticipantSig").textContent = fullPrenomNom;
@@ -3718,7 +3500,6 @@
       const repRow = document.getElementById("cRepRow");
       const legalBox = document.getElementById("cLegalSigBox");
       const legalName = document.getElementById("cLegalSigName");
-
       if (representant) {
         document.getElementById("cRepresentant").textContent = representant;
         repRow.classList.remove("hidden");
@@ -3727,7 +3508,6 @@
         repRow.classList.add("hidden");
         legalName.textContent = isMinor ? "Parent / Tuteur légal" : "";
       }
-
       legalBox.classList.toggle("hidden", !showLegal);
 
       document.getElementById("cMission").textContent = roleObj.mission;
@@ -3736,11 +3516,10 @@
       document.getElementById("cLieu").textContent = lieuFait;
       document.getElementById("cDate").textContent = dateFait;
 
-      // 2. Attestation (CinéAttest)
+      // 2. Attestation
       document.getElementById("aProdTop").textContent = production.toUpperCase();
       document.getElementById("aProdSig").textContent = production;
       document.getElementById("aNomPrenom").textContent = fullPrenomNom;
-
       const aBirth = document.getElementById("aNaissance");
       if (naissance) {
         aBirth.textContent = `Né(e) le ${naissance}`;
@@ -3748,19 +3527,14 @@
       } else {
         aBirth.classList.add("hidden");
       }
-
-      document.getElementById("aRole").textContent = precision
-        ? `${roleObj.texteAttest} (${precision})`
-        : roleObj.texteAttest;
-
+      document.getElementById("aRole").textContent = precision ? `${roleObj.texteAttest} (${precision})` : roleObj.texteAttest;
       document.getElementById("aProjet").textContent = `« ${projet || "NOM DU PROJET"} »`;
       document.getElementById("aDates").textContent = `Tournage effectué : ${datesLieux || "À renseigner"}`;
       document.getElementById("aLieu").textContent = lieuFait;
       document.getElementById("aDate").textContent = dateFait;
 
-      // 3. Courrier officiel (CinéInfo)
+      // 3. Courrier CinéInfo
       const posteInfo = precision ? `${roleObj.texteInfo} (${precision})` : roleObj.texteInfo;
-
       document.getElementById("lProdTop").textContent = production;
       document.getElementById("lProdExp").textContent = production;
       document.getElementById("lProdSig").textContent = production;
@@ -3769,13 +3543,11 @@
       document.getElementById("lDate").textContent = dateFait;
       document.getElementById("lDestNom").textContent = destinataireTexte;
       document.getElementById("lDestAdresse").textContent = adresse;
-      document.getElementById("lObjet").textContent =
-        objetCourrier || LETTER_PRESETS[modeleCourrier].objet;
+      document.getElementById("lObjet").textContent = objetCourrier || LETTER_PRESETS[modeleCourrier].objet;
       document.getElementById("lProjet").textContent = projet || "À renseigner";
       document.getElementById("lProjetFoot").textContent = `« ${projet || "À renseigner"} »`;
       document.getElementById("lPoste").textContent = posteInfo;
       document.getElementById("lDates").textContent = datesLieux || "À préciser";
-
       document.getElementById("lCorps").innerHTML = buildLetterBody(modeleCourrier, {
         projet: projet || "À renseigner",
         posteLabel: posteInfo,
@@ -3785,49 +3557,40 @@
         messagePerso
       });
 
-      // 4. Planche CinéPass + QR Code
+      // 4. Pass QR
       renderPassSheet();
 
-      // 5. Feuille de service CinéCall
+      // 5. Call sheet
       document.getElementById("callOutProjet").textContent = projet || "À renseigner";
-      document.getElementById("callOutDate").textContent =
-        document.getElementById("callDate").value.trim() || dateFait;
-      document.getElementById("callOutHeure").textContent =
-        document.getElementById("callHeureGen").value.trim() || "08h30";
-      document.getElementById("callOutLieu").textContent =
-        document.getElementById("callLieu").value.trim() || datesLieux || "À renseigner";
-      document.getElementById("callOutRepli").textContent =
-        document.getElementById("callRepli").value.trim() || "À préciser";
+      document.getElementById("callOutDate").textContent = document.getElementById("callDate").value.trim() || dateFait;
+      document.getElementById("callOutHeure").textContent = document.getElementById("callHeureGen").value.trim() || "08h30";
+      document.getElementById("callOutLieu").textContent = document.getElementById("callLieu").value.trim() || datesLieux || "À renseigner";
+      document.getElementById("callOutRepli").textContent = document.getElementById("callRepli").value.trim() || "À préciser";
       document.getElementById("callOutProd").textContent = production;
       document.getElementById("callOutFait").textContent = lieuFait;
       document.getElementById("callOutLieuBas").textContent = lieuFait;
       document.getElementById("callOutDateBas").textContent = dateFait;
-      const consignes = document.getElementById("callConsignes").value.trim();
       document.getElementById("callOutConsignes").textContent =
-        consignes || "Respect des horaires, consignes de sécurité sur le plateau et discrétion autour du tournage.";
+        document.getElementById("callConsignes").value.trim() ||
+        "Respect des horaires, consignes de sécurité sur le plateau et discrétion autour du tournage.";
       renderCallTable();
 
-      // 6. Fiche lieu CinéLieux
-      const locNom = document.getElementById("locNom").value.trim();
-      const locAdresse = document.getElementById("locAdresse").value.trim();
-      const locProprio = document.getElementById("locProprio").value.trim();
-      const locCreneaux = document.getElementById("locCreneaux").value.trim();
-      const locZones = document.getElementById("locZones").value.trim();
-
+      // 6. Lieux
       document.getElementById("locOutProd").textContent = production.toUpperCase();
       document.getElementById("locOutProjet").textContent = projet || "À renseigner";
-      document.getElementById("locOutNom").textContent = locNom || "À renseigner";
-      document.getElementById("locOutAdresse").textContent = locAdresse || "À renseigner";
-      document.getElementById("locOutCreneaux").textContent = locCreneaux || datesLieux || "À préciser";
+      document.getElementById("locOutNom").textContent = document.getElementById("locNom").value.trim() || "À renseigner";
+      document.getElementById("locOutAdresse").textContent = document.getElementById("locAdresse").value.trim() || "À renseigner";
+      document.getElementById("locOutCreneaux").textContent = document.getElementById("locCreneaux").value.trim() || datesLieux || "À préciser";
+      const locProprio = document.getElementById("locProprio").value.trim();
       document.getElementById("locOutProprio").textContent = locProprio || "À renseigner";
       document.getElementById("locOutProprioSig").textContent = locProprio || "";
       document.getElementById("locOutZones").textContent =
-        locZones ||
+        document.getElementById("locZones").value.trim() ||
         "L'équipe de tournage s'engage à respecter les zones autorisées, les horaires convenus, la sécurité des personnes et la remise en état des lieux à l'issue des prises de vues.";
       document.getElementById("locOutFait").textContent = lieuFait;
       document.getElementById("locOutDate").textContent = dateFait;
 
-      // 7. Fiche matériel CinéMatos
+      // 7. Matos
       document.getElementById("matosOutProd").textContent = production.toUpperCase();
       document.getElementById("matosOutProjet").textContent = projet || "À renseigner";
       document.getElementById("matosOutLieu").textContent = lieuFait;
@@ -3842,67 +3605,30 @@
 
     function nouvellePersonne() {
       [
-        "precision",
-        "prenom",
-        "nom",
-        "naissance",
-        "adresse",
-        "contact",
-        "representant",
-        "messagePerso",
-        "callPersonne",
-        "callRole",
-        "callTenue",
-        "locNom",
-        "locAdresse",
-        "locProprio",
-        "locCreneaux",
-        "locZones",
-        "matosItem",
-        "matosRemarque"
+        "precision", "prenom", "nom", "naissance", "adresse", "contact", "representant",
+        "messagePerso", "callPersonne", "callRole", "callTenue", "locNom", "locAdresse",
+        "locProprio", "locCreneaux", "locZones", "matosItem", "matosRemarque"
       ].forEach((id) => {
         const el = document.getElementById(id);
         if (el) el.value = "";
       });
       document.getElementById("isMinor").checked = false;
+      saveWorkspaceLocal();
       updateDocuments();
     }
 
     function toutEffacer() {
       [
-        "projet",
-        "dureeEstimee",
-        "destinataireProjet",
-        "synopsisProjet",
-        "precision",
-        "datesLieux",
-        "prenom",
-        "nom",
-        "naissance",
-        "adresse",
-        "contact",
-        "representant",
-        "messagePerso",
-        "callDate",
-        "callLieu",
-        "callRepli",
-        "callPersonne",
-        "callRole",
-        "callTenue",
-        "callConsignes",
-        "locNom",
-        "locAdresse",
-        "locProprio",
-        "locCreneaux",
-        "locZones",
-        "matosItem",
-        "matosRemarque"
+        "projet", "dureeEstimee", "destinataireProjet", "synopsisProjet", "precision",
+        "datesLieux", "prenom", "nom", "naissance", "adresse", "contact", "representant",
+        "messagePerso", "callDate", "callLieu", "callRepli", "callPersonne", "callRole",
+        "callTenue", "callConsignes", "locNom", "locAdresse", "locProprio", "locCreneaux",
+        "locZones", "matosItem", "matosRemarque"
       ].forEach((id) => {
         const el = document.getElementById(id);
         if (el) el.value = "";
       });
       selectedProjectId = "";
-      saveProjectsToStorage();
       document.getElementById("isMinor").checked = false;
       document.getElementById("formatProjet").selectedIndex = 0;
       document.getElementById("poste").selectedIndex = 0;
@@ -3912,51 +3638,45 @@
       document.getElementById("matosQte").value = "1";
       document.getElementById("matosEtat").selectedIndex = 0;
       passCounter = 1;
+      passQueue = [];
       document.getElementById("passCode").value = "PASS-001";
+      saveWorkspaceLocal();
       renderProjectsUI();
       applyLetterPreset();
     }
 
     (function init() {
       document.getElementById("dateFait").value = formatToday();
-      loadProjectsFromStorage();
+
+      const cfg = getSyncConfig();
+      if (cfg.binId) document.getElementById("syncBinId").value = cfg.binId;
+      if (cfg.apiKey) document.getElementById("syncApiKey").value = cfg.apiKey;
+      updateSyncBadge();
 
       try {
-        const savedProd = localStorage.getItem("cine_production");
-        const savedLieu = localStorage.getItem("cine_lieu");
-        if (savedProd) document.getElementById("production").value = savedProd;
-        if (savedLieu) document.getElementById("lieuFait").value = savedLieu;
+        const raw = localStorage.getItem(WORKSPACE_STORAGE_KEY);
+        if (raw) applyWorkspaceSnapshot(JSON.parse(raw));
       } catch (e) {}
-
-      if (selectedProjectId) {
-        const active = savedProjects.find((p) => p.id === selectedProjectId);
-        if (active) {
-          document.getElementById("projet").value = active.nom || "";
-          document.getElementById("formatProjet").value = active.format || "Court métrage";
-          document.getElementById("production").value =
-            active.production || "Projet indépendant — Nathan CARER";
-          document.getElementById("lieuFait").value = active.lieuFait || "Lorient";
-          document.getElementById("dureeEstimee").value = active.dureeEstimee || "";
-          document.getElementById("destinataireProjet").value = active.destinataire || "";
-          document.getElementById("synopsisProjet").value = active.synopsis || "";
-          document.getElementById("datesLieux").value = active.datesLieux || "";
-        }
-      }
 
       renderProjectsUI();
       applyLetterPreset();
 
       document.querySelectorAll("input, select, textarea").forEach((el) => {
-        el.addEventListener("input", updateDocuments);
-        el.addEventListener("change", updateDocuments);
+        if (el.id === "syncBinId" || el.id === "syncApiKey" || el.id === "passInput") return;
+        el.addEventListener("input", () => {
+          updateDocuments();
+          saveWorkspaceLocal();
+        });
+        el.addEventListener("change", () => {
+          updateDocuments();
+          saveWorkspaceLocal();
+        });
       });
 
       selectModule("projet");
 
       let alreadyUnlocked = false;
-      try {
-        alreadyUnlocked = localStorage.getItem(AUTH_KEY) === "1";
-      } catch (e) {}
+      try { alreadyUnlocked = localStorage.getItem(AUTH_KEY) === "1"; } catch (e) {}
 
       if (alreadyUnlocked) {
         deverrouillerUI();
